@@ -34,6 +34,11 @@ export function formatWhenShort(value: Date | string) {
   return `${shortDay.format(date)} · ${clock.format(date)}`
 }
 
+/** `SAT 12 DEC`, the date chip above an agenda panel. */
+export function formatDayChip(value: Date | string) {
+  return shortDay.format(new Date(value)).toUpperCase()
+}
+
 export function categoryLabel(slug: CategorySlug) {
   return CATEGORIES.find((category) => category.slug === slug)?.label ?? 'Activity'
 }

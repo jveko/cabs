@@ -24,12 +24,11 @@ function MyActivitiesPending() {
   return (
     <Page>
       <PageHeading kicker="Your plans" title="My activities" />
-      <div className="h-12 w-64 animate-pulse rounded-pill bg-tint" />
-      <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {Array.from({ length: 3 }, (_, index) => (
+      <div className="grid gap-6 min-[900px]:grid-cols-2">
+        {Array.from({ length: 2 }, (_, index) => (
           <div
             key={index}
-            className="h-[300px] animate-pulse rounded-group border border-line bg-surface"
+            className="h-[280px] animate-pulse rounded-panel border border-line bg-surface"
           />
         ))}
       </div>
