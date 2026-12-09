@@ -54,9 +54,18 @@ export function SectionTitle({ children, className }: { children: ReactNode; cla
 }
 
 /** White surface with a hairline border and a soft shadow. */
-export function Panel({ children, className }: { children: ReactNode; className?: string }) {
+export function Panel({
+  children,
+  className,
+  id,
+}: {
+  children: ReactNode
+  className?: string
+  id?: string
+}) {
   return (
     <div
+      id={id}
       className={cn(
         'rounded-panel border border-line bg-surface p-5 shadow-panel sm:p-6',
         className,

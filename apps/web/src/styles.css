@@ -141,6 +141,13 @@
   --text-hero: 76px;
 }
 
+/* Explore heading band: lilac→mint wash with a peach glow behind the title. */
+@utility view-head {
+  background:
+    radial-gradient(ellipse at 74% 25%, var(--peach), transparent 45%),
+    linear-gradient(110deg, var(--lilac), var(--mint));
+}
+
 /* Hero decoration: chunky ink outline and hard offset shadow. */
 @utility pop {
   box-shadow: 4px 4px 0 var(--ink);

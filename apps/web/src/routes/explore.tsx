@@ -2,7 +2,7 @@ import { CategorySlugSchema } from '@cabs/contract'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import * as z from 'zod'
 
-import { ActionButton } from '#/components/action'
+import { ActionAnchor, ActionButton } from '#/components/action'
 import { ActivityCardSkeleton } from '#/components/activity-card'
 import { ActivityList } from '#/components/activity-list'
 import { Page, PageHeading, Panel } from '#/components/page'
@@ -35,14 +35,9 @@ function Explore() {
 
   return (
     <Page>
-      <PageHeading
-        kicker="Explore"
-        title="Find your people."
-        titleClassName="text-primary"
-        description="Browse upcoming meetups in Jakarta."
-      />
+      <ExploreHero />
 
-      <Panel className="mb-7 flex flex-col gap-4">
+      <Panel id="explore-filters" className="mb-7 flex flex-col gap-4">
         <SearchBox value={q ?? ''} />
 
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -64,15 +59,28 @@ function Explore() {
   )
 }
 
+/** The canvas wraps the Explore heading in a lilac→mint band, not a plain heading. */
+function ExploreHero() {
+  return (
+    <section className="view-head mb-[26px] flex flex-wrap items-end justify-between gap-5 rounded-panel px-[22px] py-[26px] sm:rounded-[28px] sm:px-10 sm:py-[38px]">
+      <div className="max-w-[640px]">
+        <p className="m-0 mb-2 text-[12px] font-bold tracking-[0.14em] text-primary uppercase">
+          Explore
+        </p>
+        <h1 className="m-0 text-[clamp(32px,6vw,48px)]">Find your people.</h1>
+        <p className="m-0 mt-3 text-[15px] text-body">Browse upcoming meetups in Jakarta.</p>
+      </div>
+      <ActionAnchor href="#explore-filters" variant="outline">
+        Search &amp; filters
+      </ActionAnchor>
+    </section>
+  )
+}
+
 function ExplorePending() {
   return (
     <Page>
-      <PageHeading
-        kicker="Explore"
-        title="Find your people."
-        titleClassName="text-primary"
-        description="Browse upcoming meetups in Jakarta."
-      />
+      <ExploreHero />
       <ActivityList className="mt-4">
         {Array.from({ length: 6 }, (_, index) => (
           <li key={index}>
