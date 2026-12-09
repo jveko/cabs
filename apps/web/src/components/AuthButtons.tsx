@@ -3,18 +3,19 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 
 import { isClerkConfigured } from '#/lib/clerk-config'
+import { initials } from '#/lib/initials'
 import { orpc } from '#/orpc/client'
 
 const quiet =
-  'rounded-pill px-3 py-2 text-[13px] font-semibold text-body no-underline transition-colors hover:bg-tint hover:text-text'
+  'rounded-pill px-2.5 py-2 text-[14px] font-[650] text-body no-underline transition-colors hover:text-text sm:px-3'
 
 const loud =
-  'inline-flex items-center rounded-pill bg-text px-4 py-[9px] text-[13px] font-bold text-surface no-underline transition-colors hover:bg-primary'
+  'inline-flex min-h-11 items-center rounded-pill bg-primary px-4 text-[14px] font-[650] text-primary-foreground no-underline transition duration-150 hover:brightness-[.92] active:scale-[.97]'
 
 /**
  * Signed-in: Clerk's avatar menu (`current-user`). Signed-out: a quiet sign-in
- * link plus a loud join pill. With no Clerk keys the dev identity shows instead,
- * so the app keeps working without keys.
+ * link plus a loud sign-up pill. With no Clerk keys the dev identity shows
+ * instead, so the app keeps working without keys.
  */
 export default function AuthButtons() {
   if (!isClerkConfigured) return <DevIdentity />
@@ -37,7 +38,9 @@ export default function AuthButtons() {
       </Show>
       <Show when="signed-in">
         <span className="flex items-center" data-testid="current-user">
-          <UserButton />
+          <UserButton
+            appearance={{ elements: { userButtonAvatarBox: { width: 44, height: 44 } } }}
+          />
         </span>
       </Show>
     </div>
@@ -47,14 +50,17 @@ export default function AuthButtons() {
 /** Dev identity, resolved by the API from the header, cookie or `DEV_DEFAULT_USER`. */
 function DevIdentity() {
   const { data: me } = useQuery(orpc.me.get.queryOptions({ retry: false }))
+  const name = me ? me.name : 'Guest'
 
   return (
     <Link
       to="/profile"
-      className="rounded-pill border border-line bg-surface px-3.5 py-2 text-[13px] font-semibold no-underline transition-colors hover:bg-tint"
+      aria-label={name}
+      title={name}
+      className="grid size-11 place-items-center rounded-full bg-lilac text-[13px] font-[750] text-text no-underline transition-colors hover:brightness-[.97]"
       data-testid="current-user"
     >
-      {me ? me.name : 'Guest'}
+      {initials(name)}
     </Link>
   )
 }
