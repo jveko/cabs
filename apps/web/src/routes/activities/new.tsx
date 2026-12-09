@@ -1,10 +1,14 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-// Owned by FE-B (create form). See docs/HACKATHON.md task H1.
+import { CreateActivityForm } from '#/features/host/create-activity-form'
+
 export const Route = createFileRoute('/activities/new')({
+  head: () => ({
+    meta: [{ title: 'Create an activity — cabss.' }],
+  }),
   component: NewActivity,
 })
 
 function NewActivity() {
-  return <main className="page-wrap px-4 pt-14">TODO(FE-B): create activity form</main>
+  return <CreateActivityForm />
 }
