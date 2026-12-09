@@ -72,6 +72,20 @@ const store = new Map<string, MockActivity>(
   ]),
 )
 
+/**
+ * The mock only knows the seeded users. Anyone else (a Clerk session, a dev
+ * identity) is provisioned on first sight so writes do not come back with a
+ * missing host or participant.
+ */
+function person(id: string): User {
+  const known = users.get(id)
+  if (known) return known
+
+  const created: User = { id, name: 'New member', avatarUrl: null }
+  users.set(id, created)
+  return created
+}
+
 function toActivity(a: MockActivity): Activity {
   const { hostId, stored, participants, ...rest } = a
   const participantCount = participants.length + 1
@@ -82,14 +96,14 @@ function toActivity(a: MockActivity): Activity {
       { status: stored, startsAt: a.startsAt, capacity: a.capacity },
       participantCount,
     ),
-    host: users.get(hostId)!,
+    host: person(hostId),
   }
 }
 
 function toDetail(a: MockActivity, viewerId: string | null): ActivityDetail {
   return {
     ...toActivity(a),
-    participants: a.participants.map((p) => ({ user: users.get(p.userId)!, joinedAt: p.joinedAt })),
+    participants: a.participants.map((p) => ({ user: person(p.userId), joinedAt: p.joinedAt })),
     viewerIsHost: a.hostId === viewerId,
     viewerHasJoined: a.participants.some((p) => p.userId === viewerId),
   }
@@ -170,11 +184,7 @@ export const mockRouter = os.router({
     }),
   },
   me: {
-    get: authed.me.get.handler(({ context, errors }) => {
-      const user = users.get(context.userId)
-      if (!user) throw errors.UNAUTHORIZED()
-      return user
-    }),
+    get: authed.me.get.handler(({ context }) => person(context.userId)),
     activities: authed.me.activities.handler(({ input, context }) =>
       [...store.values()]
         .filter((a) =>
