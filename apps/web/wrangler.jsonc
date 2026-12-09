@@ -15,8 +15,7 @@
     {
       "binding": "DB",
       "database_name": "cabs-db",
-      // Replace with the id from `wrangler d1 create cabs-db` before the first remote deploy.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "2d68f45a-68c5-4d41-9a4d-8c9a41389d98",
       "migrations_dir": "../../packages/db/migrations",
     },
   ],
