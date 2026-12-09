@@ -1,11 +1,20 @@
 import { expect, test } from '@playwright/test'
 
-test('home lists upcoming seeded activities', async ({ page }) => {
+test('landing page pitches the product and shows featured meetups', async ({ page }) => {
   await page.goto('/')
 
-  await expect(page.getByRole('heading', { name: 'Upcoming activities' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Make a plan/ })).toBeVisible()
+  await expect(page.getByRole('link', { name: "See what's on" })).toBeVisible()
+  await expect(page.getByTestId('activity-card')).toHaveCount(3)
+})
+
+test('explore lists the seeded upcoming activities', async ({ page }) => {
+  await page.goto('/explore')
+
+  await expect(page.getByRole('heading', { name: 'Find your people.' })).toBeVisible()
+  await expect(page.getByTestId('activity-list')).toBeVisible()
   await expect(page.getByTestId('activity-card')).toHaveCount(4)
-  await expect(page.getByText('Indie night at the park')).toBeVisible()
+  await expect(page.getByText('Sunday morning 10k')).toBeVisible()
 })
 
 // QA: core journeys to cover as frontend lands them (see docs/HACKATHON.md).

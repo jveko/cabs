@@ -1,13 +1,16 @@
 import { createFileRoute } from '@tanstack/react-router'
 
+import { CreateActivityForm } from '#/features/host/create-activity-form'
 import { requireSignedIn } from '#/lib/auth-guard'
 
-// Owned by FE-B (create form). See docs/HACKATHON.md task H1.
 export const Route = createFileRoute('/activities/new')({
   beforeLoad: () => requireSignedIn(),
+  head: () => ({
+    meta: [{ title: 'Create an activity - cabss.' }],
+  }),
   component: NewActivity,
 })
 
 function NewActivity() {
-  return <main className="page-wrap px-4 pt-14">TODO(FE-B): create activity form</main>
+  return <CreateActivityForm />
 }

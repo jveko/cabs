@@ -1,32 +1,36 @@
 import { Show, SignInButton, SignUpButton, UserButton } from '@clerk/tanstack-react-start'
 import { useQuery } from '@tanstack/react-query'
+import { Link } from '@tanstack/react-router'
 
 import { isClerkConfigured } from '#/lib/clerk-config'
 import { orpc } from '#/orpc/client'
 
-/** Matches the pill links in the header. */
-const pill =
-  'inline-flex items-center gap-2 rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 py-1.5 text-sm font-semibold text-[var(--sea-ink)] no-underline shadow-[0_8px_24px_rgba(30,90,72,0.08)]'
+const quiet =
+  'rounded-pill px-3 py-2 text-[13px] font-semibold text-body no-underline transition-colors hover:bg-tint hover:text-text'
+
+const loud =
+  'inline-flex items-center rounded-pill bg-text px-4 py-[9px] text-[13px] font-bold text-surface no-underline transition-colors hover:bg-primary'
 
 /**
- * Signed-in: Clerk's avatar menu (`current-user`). Signed-out: sign-in/sign-up pills.
- * With no Clerk keys it shows the dev identity instead, so the app still works.
+ * Signed-in: Clerk's avatar menu (`current-user`). Signed-out: a quiet sign-in
+ * link plus a loud join pill. With no Clerk keys the dev identity shows instead,
+ * so the app keeps working without keys.
  */
 export default function AuthButtons() {
   if (!isClerkConfigured) return <DevIdentity />
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-1.5">
       <Show when="signed-out">
         <>
           <SignInButton>
-            <button type="button" className={pill}>
+            <button type="button" className={quiet}>
               Sign in
             </button>
           </SignInButton>
           <SignUpButton>
-            <button type="button" className={pill}>
-              Join
+            <button type="button" className={loud}>
+              Sign up
             </button>
           </SignUpButton>
         </>
@@ -45,8 +49,12 @@ function DevIdentity() {
   const { data: me } = useQuery(orpc.me.get.queryOptions({ retry: false }))
 
   return (
-    <span className="text-sm text-[var(--sea-ink-soft)]" data-testid="current-user">
+    <Link
+      to="/profile"
+      className="rounded-pill border border-line bg-surface px-3.5 py-2 text-[13px] font-semibold no-underline transition-colors hover:bg-tint"
+      data-testid="current-user"
+    >
       {me ? me.name : 'Guest'}
-    </span>
+    </Link>
   )
 }
