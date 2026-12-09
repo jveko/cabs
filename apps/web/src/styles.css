@@ -4,6 +4,7 @@
 @import 'shadcn/tailwind.css';
 
 @import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/dm-sans';
 @import '@fontsource-variable/fraunces';
 @import '@fontsource-variable/space-grotesk';
 
@@ -33,6 +34,20 @@
   --purple: #7950a1;
 
   --danger: #c13b2f;
+
+  /* Card surfaces, wash tints and quiet grounds from the canvas. */
+  --cardline: transparent;
+  --cardfooter: #ffffff;
+  --skywash: #dbeafe;
+  --honeywash: #ffe8b7;
+  --rosewash: #fadce9;
+  --sagewash: #d9eee7;
+  --plumwash: #ebe0ff;
+  --creamwash: #fcf0de;
+  --coolground: #edf2fa;
+  --warmground: #f5f0eb;
+  --greenground: #edf4f0;
+  --violetground: #f2eff9;
 
   /* shadcn bridge */
   --background: var(--canvas);
@@ -99,7 +114,7 @@
   --color-ring: var(--ring);
 
   /* interface font for chrome and body, playful display for headings */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display:
     'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
   /* hero decoration only */
@@ -120,25 +135,17 @@
 
   --shadow-card: 0 8px 24px rgba(25, 34, 53, 0.07);
   --shadow-panel: 0 8px 26px rgba(25, 34, 53, 0.05);
-  --shadow-nav: 0 2px 10px rgba(25, 34, 53, 0.05);
 
   --text-h1: 48px;
   --text-h2: 23px;
   --text-hero: 76px;
 }
 
-/* Header wash: translucent surface over the lilac canvas glow. */
-@utility header-wash {
-  background-color: color-mix(in oklab, var(--surface) 68%, var(--lilac));
-  border-bottom: 1px solid color-mix(in oklab, var(--lilac) 62%, var(--line));
-  backdrop-filter: blur(10px);
-}
-
-/* Pill container behind the header nav, and anything else that sits on the wash. */
-@utility nav-pill {
-  background-color: color-mix(in oklab, var(--surface) 85%, var(--lilac));
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-nav);
+/* Explore heading band: lilac→mint wash with a peach glow behind the title. */
+@utility view-head {
+  background:
+    radial-gradient(ellipse at 74% 25%, var(--peach), transparent 45%),
+    linear-gradient(110deg, var(--lilac), var(--mint));
 }
 
 /* Hero decoration: chunky ink outline and hard offset shadow. */
