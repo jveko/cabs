@@ -1,0 +1,3 @@
+# Copy to .dev.vars (gitignored). Overrides `vars` in wrangler.jsonc during local dev.
+API_MOCK=0
+DEV_DEFAULT_USER=u_alice
