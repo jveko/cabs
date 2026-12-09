@@ -16,7 +16,9 @@ const getORPCClient = createIsomorphicFn()
     }),
   )
   .client((): RouterClient<Router> => {
-    const link = new RPCLink({ url: `${window.location.origin}/api/rpc` })
+    // The Capacitor build has no same-origin API, so it targets the Worker via VITE_API_URL.
+    const origin = import.meta.env.VITE_API_URL ?? window.location.origin
+    const link = new RPCLink({ url: `${origin}/api/rpc` })
     return createORPCClient(link)
   })
 
