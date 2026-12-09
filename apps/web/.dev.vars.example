@@ -1,3 +1,7 @@
 # Copy to .dev.vars (gitignored). Overrides `vars` in wrangler.jsonc during local dev.
 API_MOCK=0
 DEV_DEFAULT_USER=u_alice
+
+# Clerk (optional). Leave empty to run on the dev identity above.
+CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=

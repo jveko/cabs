@@ -32,7 +32,7 @@ const handler = new OpenAPIHandler(apiRouter, {
 async function handle({ request }: { request: Request }) {
   const { response } = await handler.handle(request, {
     prefix: '/api',
-    context: createRequestContext(request.headers),
+    context: await createRequestContext(request.headers),
   })
   return response ?? new Response('Not Found', { status: 404 })
 }

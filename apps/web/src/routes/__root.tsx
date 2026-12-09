@@ -1,9 +1,11 @@
 import { HeadContent, Scripts, createRootRouteWithContext } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
+import { ClerkProvider } from '@clerk/tanstack-react-start'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import { Toaster } from '../components/ui/sonner'
+import { clerkPublishableKey } from '../lib/clerk-config'
 
 import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 
@@ -42,6 +44,28 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const shell = (
+    <>
+      <Header />
+      {children}
+      <Footer />
+      <Toaster />
+      <TanStackDevtools
+        config={{
+          position: 'bottom-right',
+        }}
+        plugins={[
+          {
+            name: 'Tanstack Router',
+            render: <TanStackRouterDevtoolsPanel />,
+          },
+          TanStackQueryDevtools,
+        ]}
+      />
+      <Scripts />
+    </>
+  )
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -49,23 +73,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(79,184,178,0.24)]">
-        <Header />
-        {children}
-        <Footer />
-        <Toaster />
-        <TanStackDevtools
-          config={{
-            position: 'bottom-right',
-          }}
-          plugins={[
-            {
-              name: 'Tanstack Router',
-              render: <TanStackRouterDevtoolsPanel />,
-            },
-            TanStackQueryDevtools,
-          ]}
-        />
-        <Scripts />
+        {/* Without a publishable key ClerkProvider throws, so fall back to plain children. */}
+        {clerkPublishableKey ? (
+          <ClerkProvider publishableKey={clerkPublishableKey}>{shell}</ClerkProvider>
+        ) : (
+          shell
+        )}
       </body>
     </html>
   )
