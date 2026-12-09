@@ -32,7 +32,7 @@ function Home() {
               <br />
               <span className="font-hero text-primary italic">people.</span>
             </h1>
-            <p className="mt-5 mb-8 max-w-[400px] text-[18px] text-body">
+            <p className="mt-5 mb-8 max-w-[365px] text-[18px] text-body">
               Find someone to run a 5K with, meet up before a gig, or get a group together for a
               sunrise hike.
             </p>
@@ -41,13 +41,13 @@ function Home() {
             </ActionLink>
           </div>
 
-          <div className="relative grid min-h-[430px] place-items-center px-5 pb-10 lg:min-h-[594px]">
+          <div className="relative grid min-h-[420px] place-items-center px-5 pb-10 lg:min-h-[560px]">
             <div
               className="pointer-events-none absolute top-[16%] left-[16%] hidden h-[330px] w-[330px] rotate-[-25deg] scale-x-[1.32] rounded-full border border-primary/20 lg:block"
               aria-hidden="true"
             />
 
-            <div className="relative z-10 mt-6 w-[320px] rotate-[5deg] rounded-[40px] bg-ink p-[10px] shadow-[0_24px_54px_rgba(25,34,53,0.28)]">
+            <div className="relative z-10 mt-6 w-[334px] rotate-[4deg] rounded-[42px] bg-ink p-[10px] shadow-[0_24px_54px_rgba(25,34,53,0.28)]">
               <div className="rounded-[32px] bg-surface px-3.5 py-4">
                 <p className="m-0 font-display text-[24px] leading-none font-extrabold tracking-[-0.03em]">
                   cabss.

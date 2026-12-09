@@ -148,16 +148,18 @@
     linear-gradient(110deg, var(--lilac), var(--mint));
 }
 
-/* Landing hero: lilac wash into a peach corner, like the canvas frame. */
+/* Landing hero: pale sky wash into lilac and peach, like the canvas frame. */
 @utility hero-band {
   background:
-    radial-gradient(ellipse 48% 62% at 92% 4%, var(--peach), transparent 62%),
-    radial-gradient(ellipse 40% 55% at 82% 96%, var(--mint), transparent 64%),
+    radial-gradient(ellipse 40% 55% at 86% 98%, var(--mint), transparent 62%),
+    radial-gradient(ellipse 46% 62% at 97% 6%, var(--peach), transparent 62%),
     linear-gradient(
       100deg,
-      var(--lilac) 0%,
-      color-mix(in oklab, var(--lilac) 32%, var(--surface)) 46%,
-      color-mix(in oklab, var(--peach) 42%, var(--surface)) 100%
+      var(--skywash) 0%,
+      var(--tint) 34%,
+      var(--lilac) 54%,
+      color-mix(in oklab, var(--canvas) 70%, var(--lilac)) 72%,
+      color-mix(in oklab, var(--peach) 62%, var(--surface)) 100%
     );
 }
 
