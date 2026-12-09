@@ -170,6 +170,34 @@ body,
   min-height: 100%;
 }
 
+/* Native-feel baseline for mobile web and the Capacitor app. */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+button,
+a,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+button,
+[role='button'] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* iOS zooms into inputs under 16px and never zooms back out. */
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
 body {
   margin: 0;
   color: var(--sea-ink);
@@ -224,8 +252,10 @@ a {
   text-underline-offset: 2px;
 }
 
-a:hover {
-  color: #246f76;
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    color: #246f76;
+  }
 }
 
 code {
@@ -283,9 +313,11 @@ pre code {
     0 4px 14px rgba(23, 58, 64, 0.06);
 }
 
-.feature-card:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in oklab, var(--lagoon-deep) 35%, var(--line));
+@media (hover: hover) and (pointer: fine) {
+  .feature-card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--lagoon-deep) 35%, var(--line));
+  }
 }
 
 button,
@@ -325,14 +357,22 @@ a {
   transition: transform 170ms ease;
 }
 
-.nav-link:hover,
 .nav-link.is-active {
   color: var(--sea-ink);
 }
 
-.nav-link:hover::after,
 .nav-link.is-active::after {
   transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover {
+    color: var(--sea-ink);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
 }
 
 .rise-in {

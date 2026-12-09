@@ -25,8 +25,13 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       },
       {
         name: 'viewport',
-        content: 'width=device-width, initial-scale=1',
+        // viewport-fit=cover lets the app paint under the notch; content pads back with env(safe-area-inset-*).
+        content:
+          'width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content',
       },
+      { name: 'color-scheme', content: 'light dark' },
+      { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#fbfff8' },
+      { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#0a1418' },
       {
         title: 'Cabs — find people for your next activity',
       },
