@@ -5,6 +5,7 @@ import { ActionLink } from '#/components/action'
 import { ActivityCard } from '#/components/activity-card'
 import { ActivityList } from '#/components/activity-list'
 import { SectionTitle } from '#/components/page'
+import { CategoryRail } from '#/features/discover/category-rail'
 import { categoryLabel, formatWhenShort } from '#/features/discover/format'
 import { orpc } from '#/orpc/client'
 
@@ -118,6 +119,10 @@ function Home() {
             </p>
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-[1180px] px-5 pt-8 sm:px-8">
+        <CategoryRail />
       </section>
 
       <section className="mx-auto w-full max-w-[1180px] px-5 py-12 sm:px-8 sm:py-14">
