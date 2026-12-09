@@ -1,50 +1,83 @@
-import { Link } from '@tanstack/react-router'
 import type { Activity } from '@cabs/contract'
+import { Link } from '@tanstack/react-router'
 
+import { coverFor } from '#/features/discover/cover'
 import { categoryLabel, formatWhenShort, statusLine } from '#/features/discover/format'
+import { initials } from '#/lib/initials'
 import { cn } from '#/lib/utils'
 
-const stickerTone: Record<Activity['status'], string> = {
-  open: 'bg-sun',
-  full: 'bg-pink',
-  cancelled: 'bg-muted-ink',
-  past: 'bg-muted-ink',
+function Face({ name, tone }: { name: string; tone: 'mint' | 'lilac' }) {
+  return (
+    <span
+      className={cn(
+        'grid size-[29px] shrink-0 place-items-center rounded-full text-[10px] font-bold text-text ring-2 ring-surface',
+        tone === 'mint' ? 'bg-mint' : 'bg-lilac',
+      )}
+      aria-hidden="true"
+    >
+      {initials(name)}
+    </span>
+  )
 }
 
 export function ActivityCard({ activity }: { activity: Activity }) {
+  const closed = activity.status === 'cancelled' || activity.status === 'past'
+  const others = Math.max(activity.participantCount - 1, 0)
+
   return (
     <Link
       to="/activities/$activityId"
       params={{ activityId: activity.id }}
-      className="group block rounded-card border-2 border-ink bg-cream p-3.5 text-left no-underline pop-sm transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:pop"
+      className="group flex h-full flex-col overflow-hidden rounded-group border border-line bg-surface no-underline shadow-card transition-shadow duration-200 hover:shadow-panel"
       data-testid="activity-card"
     >
-      <div className="flex items-start justify-between gap-2">
-        <p className="m-0 text-[13px] font-bold">
-          {categoryLabel(activity.category)} · {statusLine(activity)}
-        </p>
-        <span
+      <div className="p-3 pb-0">
+        <img
+          src={coverFor(activity.category)}
+          alt=""
+          loading="lazy"
           className={cn(
-            'rounded-pill border-2 border-ink px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider',
-            stickerTone[activity.status],
+            'h-[175px] w-full rounded-[17px] object-cover [object-position:center_38%]',
+            closed && 'opacity-60 grayscale',
           )}
-        >
-          {activity.status === 'open' ? 'Open' : activity.status}
-        </span>
+        />
       </div>
 
-      <h3 className="mt-1 mb-1.5 font-display text-[19px] leading-tight font-extrabold">
-        {activity.title}
-      </h3>
+      <div className="px-4 pt-3">
+        <p className="m-0 text-[12px] font-semibold text-body">
+          {categoryLabel(activity.category)} · {statusLine(activity)}
+        </p>
+        <h3 className="mt-1 mb-1.5 text-[18px] leading-[1.18] font-extrabold tracking-[-0.02em] text-text">
+          {activity.title}
+        </h3>
+        <p className="m-0 text-[13px] text-body">
+          {formatWhenShort(activity.startsAt)} · {activity.locationName}
+        </p>
+        <p className="m-0 text-[13px] text-body">Organized by {activity.host.name}</p>
+      </div>
 
-      <p className="m-0 text-[13px] text-ink-soft">
-        {formatWhenShort(activity.startsAt)} · {activity.locationName}
-      </p>
-      <p className="m-0 text-[13px] text-ink-soft">Organized by {activity.host.name}</p>
+      <div className="mt-auto flex items-center justify-between px-4 pt-4 pb-3">
+        <div className="flex items-center">
+          <Face name={activity.host.name} tone="mint" />
+          {others > 0 ? (
+            <span className="grid size-[29px] shrink-0 place-items-center rounded-full bg-lilac text-[10px] font-bold text-text ring-2 ring-surface -ml-[7px]">
+              +{others}
+            </span>
+          ) : null}
+        </div>
+        <span className="text-[13px] font-bold text-primary">View group ›</span>
+      </div>
     </Link>
   )
 }
 
 export function ActivityCardSkeleton() {
-  return <div className="h-[132px] animate-pulse rounded-card border-2 border-ink/20 bg-cream/70" />
+  return (
+    <div className="overflow-hidden rounded-group border border-line bg-surface p-3 shadow-card">
+      <div className="h-[175px] w-full animate-pulse rounded-[17px] bg-tint" />
+      <div className="mt-4 h-3 w-24 animate-pulse rounded-pill bg-tint" />
+      <div className="mt-2 h-5 w-3/4 animate-pulse rounded-pill bg-tint" />
+      <div className="mt-2 mb-4 h-3 w-1/2 animate-pulse rounded-pill bg-tint" />
+    </div>
+  )
 }
