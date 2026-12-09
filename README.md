@@ -11,6 +11,7 @@ join until the seats are filled.
 | Layer      | Choice                                                                                            |
 | ---------- | ------------------------------------------------------------------------------------------------- |
 | Runtime    | Cloudflare Workers (edge), local dev in workerd via `@cloudflare/vite-plugin`                     |
+| Mobile     | Capacitor 9 (iOS + Android) bundling an SPA build of the same web app                             |
 | App        | TanStack Start (React 19, SSR) + TanStack Router, Query, Form                                     |
 | API        | oRPC, contract-first (`@orpc/contract`), with RPC at `/api/rpc` and REST + OpenAPI docs at `/api` |
 | Validation | Zod 4                                                                                             |
@@ -44,6 +45,7 @@ apps/web               TanStack Start app, deployed as a Worker; mounts the oRPC
   src/features         feature folders (discover/, host/)
   src/components/ui    shadcn components (Base UI)
   e2e                  Playwright tests
+apps/mobile            Capacitor shell (ios/, android/). Bundles the SPA build of apps/web from www/
 packages/contract      oRPC contract + Zod schemas + typed errors. The FE ↔ BE boundary
 packages/api           contract implementation on D1 (router) + in-memory mock (mockRouter)
 packages/db            Drizzle schema, migrations, seed.sql
@@ -97,6 +99,26 @@ contract, so frontend work doesn't wait for the D1 implementation. Its state res
 
 **Adding UI components.** Run `cd apps/web && bunx --bun shadcn@latest add <component>`. The components use Base UI
 primitives (`@base-ui/react`), not Radix.
+
+## Mobile (Capacitor)
+
+The iOS and Android apps run the **same web UI** (same routes, shadcn components and design tokens). They bundle a
+client-only build of `apps/web` (TanStack Start SPA mode) and call the deployed Worker API.
+
+```bash
+bun run ios          # build SPA → cap sync → run in the iOS simulator (needs Xcode)
+bun run android      # same for Android (needs Android Studio + SDK)
+bun --filter mobile open:ios        # open the native project in Xcode
+```
+
+How it fits together:
+
+- `bun --filter web build:mobile` runs `vite build --mode mobile`. That emits `dist/client/index.html` (the SPA shell)
+  and reads `apps/web/.env.mobile` for `VITE_API_URL`, the Worker origin.
+- `apps/mobile` copies that output into `www/`, and `cap sync` copies it into both native projects.
+- The Worker allows CORS only from the app origins (`capacitor://localhost` on iOS, `https://localhost` on Android).
+  See `apps/web/src/routes/api.rpc.$.ts`.
+- The app has no server of its own, so data must go through oRPC. `createServerFn` calls would fail inside the app.
 
 ## Deploying
 

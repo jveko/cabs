@@ -31,6 +31,9 @@ Running a single package: `bun --filter @cabs/api test`, `bun --filter web typec
     (`API_MOCK`) and builds the request context.
   - `src/orpc/client.ts` is isomorphic: in-process `createRouterClient` on the server, `RPCLink` in the browser.
   - `orpc` there gives TanStack Query helpers.
+- `apps/mobile`: Capacitor shell for iOS + Android. It bundles the SPA build of `apps/web` (`build:mobile`, Vite mode
+  `mobile`) and calls the Worker at `VITE_API_URL`. `ios/` and `android/` are native projects. Edit them only for
+  native config (permissions, icons, plugins).
 
 ## Rules
 
@@ -58,6 +61,16 @@ Running a single package: `bun --filter @cabs/api test`, `bun --filter web typec
   Radix. The `cn` helper comes from shadcn's official `cn` package. That's intentional; don't swap it for clsx.
 - Import alias: `#/…` → `apps/web/src/…`.
 - Put `data-testid`s from the agreed list in `docs/HACKATHON.md` on interactive elements.
+
+**Mobile (Capacitor)**
+
+- Every screen must work as a client-only SPA. The app has no SSR and no server of its own.
+- Fetch data through oRPC only. **Never use `createServerFn` for data or auth guards**: inside the app it would call
+  `capacitor://localhost/_serverFn` and fail. Guard routes with client-side state instead.
+- Don't use `window.location.origin` for API calls. Use the `orpc` client, which honors `VITE_API_URL`.
+- If a new app origin needs API access, add it to `MOBILE_ORIGINS` in `routes/api.rpc.$.ts`.
+- Mobile-native CSS baseline lives in `styles.css`: gate `:hover` behind `@media (hover: hover) and (pointer: fine)`,
+  pad fixed UI with `env(safe-area-inset-*)`, and keep inputs ≥ 16px on touch.
 
 **Cloudflare / build**
 

@@ -225,8 +225,12 @@ the `dev_user` cookie, or `DEV_DEFAULT_USER`. Clerk is the Sprint 3 stretch goal
 **H3b: FE-B, UI**
 
 - `AuthButtons.tsx`: `<Show when="signed-out"><SignInButton /></Show>` and `<Show when="signed-in"><UserButton /></Show>`.
-- Protect `/activities/new` and `/me` with `beforeLoad`, using a server function that calls `auth()` and
-  `throw redirect({ to: '/' })` when the user isn't authenticated.
+- Protect `/activities/new` and `/me` on the **client** (e.g. Clerk's `useAuth()` / `<Show when="signed-out">`
+  plus a redirect). Don't use a `createServerFn` guard: the Capacitor app has no server, so it would fail there.
+  The API still enforces auth through `authed`.
+- Mobile: the app calls the API cross-origin, so it must send `Authorization: Bearer <token>` (from Clerk's
+  `getToken()`) instead of relying on cookies. Check that Clerk sign-in works inside the Capacitor WebView. Treat it
+  as a post-hackathon task if it doesn't.
 
 **B3: BE, server identity**
 
@@ -307,6 +311,6 @@ Never use `--no-verify` or `LEFTHOOK=0`. If a hook is wrong, fix the hook.
 ## After the hackathon (backlog)
 
 - Clerk webhooks → user sync; remove the dev identity from production builds.
-- Real `database_id` (`wrangler d1 create cabs-db`), `bun run db:migrate:remote`, `bun run deploy`.
+- Capacitor: real bundle id (currently `dev.cabs.app`), icons/splash, push notifications, Android build verified in CI.
 - Move to Cloudflare Vite plugin v2 (`cf migrate --bundler vite` → `cloudflare.config.ts`).
 - Realtime seat counts (Durable Objects + WebSocket), maps/geo search, chat per activity.
