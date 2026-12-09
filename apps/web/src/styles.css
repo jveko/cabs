@@ -3,61 +3,82 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
+@import '@fontsource-variable/bricolage-grotesque';
 @import '@fontsource-variable/fraunces';
 @import '@fontsource-variable/space-grotesk';
 
 /*
- * Retro meetup palette, taken from the Doop canvas (`cabs`, tokens --paper,
- * --ink, --sun, --pink, --purple, --white). Kids' book paper, fat ink outlines,
- * hard offset shadows.
+ * Cabss: a clean product UI on a light canvas with playful headings.
+ * Tokens come from the Doop canvas `R_ws3-SFO1`. The paper/ink retro palette is
+ * kept only for the landing hero decorations (phone mock, stickers, checker).
  */
 :root {
+  --canvas: #f2f4f8;
+  --surface: #ffffff;
+  --text: #192235;
+  --muted: #536079;
+  --line: #dce2ec;
+  --primary: #2853d5;
+  --tint: #e7edff;
+  --lilac: #dfdcff;
+  --mint: #dff7ec;
+  --peach: #ffe7de;
+
+  /* Hero decoration only. Never use these for page chrome. */
   --paper: #f8e9d3;
+  --cream: #fff8ec;
   --ink: #211b20;
-  --ink-soft: #5b4f45;
   --sun: #ffc744;
   --pink: #f49dbf;
   --purple: #7950a1;
-  --cream: #fff8ec;
-  --muted: #f0dfc4;
-  --danger: #b23a2f;
 
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --card: var(--cream);
-  --card-foreground: var(--ink);
-  --popover: var(--cream);
-  --popover-foreground: var(--ink);
-  --primary: var(--sun);
-  --primary-foreground: var(--ink);
-  --secondary: var(--cream);
-  --secondary-foreground: var(--ink);
-  --muted-foreground: var(--ink-soft);
-  --accent: var(--pink);
-  --accent-foreground: var(--ink);
+  --danger: #c13b2f;
+
+  /* shadcn bridge */
+  --background: var(--canvas);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary-foreground: #ffffff;
+  --secondary: var(--tint);
+  --secondary-foreground: var(--text);
+  --muted-foreground: var(--muted);
+  --accent: var(--tint);
+  --accent-foreground: var(--text);
   --destructive: var(--danger);
-  --destructive-foreground: var(--cream);
-  --border: var(--ink);
-  --input: color-mix(in oklab, var(--ink) 24%, transparent);
-  --ring: var(--purple);
+  --destructive-foreground: #ffffff;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--primary);
+  --chart-1: #2853d5;
+  --chart-2: #dfdcff;
+  --chart-3: #dff7ec;
+  --chart-4: #ffe7de;
+  --chart-5: #536079;
 
-  --radius: 20px;
-  --chart-1: #ffc744;
-  --chart-2: #f49dbf;
-  --chart-3: #7950a1;
-  --chart-4: #211b20;
-  --chart-5: #fff8ec;
+  --radius: 12px;
 }
 
 @theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-body: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-tint: var(--tint);
+  --color-lilac: var(--lilac);
+  --color-mint: var(--mint);
+  --color-peach: var(--peach);
+
   --color-paper: var(--paper);
   --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
   --color-sun: var(--sun);
   --color-pink: var(--pink);
   --color-purple: var(--purple);
-  --color-cream: var(--cream);
-  --color-muted-ink: var(--muted);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -65,11 +86,9 @@
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
+  --color-muted: var(--tint);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
@@ -79,25 +98,50 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Fraunces Variable', Georgia, serif;
-  --font-heading: var(--font-display);
+  /* interface font for chrome and body, playful display for headings */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display:
+    'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  /* hero decoration only */
+  --font-hero: 'Fraunces Variable', Georgia, serif;
+  --font-grotesk: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 20px;
+  --radius-group: 22px;
+  --radius-panel: 24px;
   --radius-pill: 999px;
   --radius-phone: 34px;
-  --radius-sm: calc(var(--radius) - 6px);
-  --radius-md: calc(var(--radius) - 4px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 14px);
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
 
-  --text-body: 17px;
-  --text-title: 28px;
-  --text-hero: 88px;
+  --shadow-card: 0 8px 24px rgba(25, 34, 53, 0.07);
+  --shadow-panel: 0 8px 26px rgba(25, 34, 53, 0.05);
+  --shadow-nav: 0 2px 10px rgba(25, 34, 53, 0.05);
+
+  --text-h1: 48px;
+  --text-h2: 23px;
+  --text-hero: 76px;
 }
 
+/* Header wash: translucent surface over the lilac canvas glow. */
+@utility header-wash {
+  background-color: color-mix(in oklab, var(--surface) 68%, var(--lilac));
+  border-bottom: 1px solid color-mix(in oklab, var(--lilac) 62%, var(--line));
+  backdrop-filter: blur(10px);
+}
+
+/* Pill container behind the header nav, and anything else that sits on the wash. */
+@utility nav-pill {
+  background-color: color-mix(in oklab, var(--surface) 85%, var(--lilac));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-nav);
+}
+
+/* Hero decoration: chunky ink outline and hard offset shadow. */
 @utility pop {
   box-shadow: 4px 4px 0 var(--ink);
 }
@@ -110,7 +154,7 @@
   box-shadow: 9px 9px 0 var(--ink);
 }
 
-/* Checkerboard strip that runs along the bottom of pink panels. */
+/* Checkerboard strip in the landing hero and the footer decoration. */
 @utility checker {
   background: conic-gradient(var(--ink) 25%, var(--paper) 0 50%, var(--ink) 0 75%, var(--paper) 0) 0
     0 / 20px 20px;
@@ -148,47 +192,66 @@
     @apply font-sans;
     color-scheme: light;
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
   }
 
   body {
-    @apply bg-paper text-ink antialiased;
-    font-size: var(--text-body);
-    line-height: 1.45;
+    @apply text-text;
+    background-color: var(--canvas);
+    background-image:
+      radial-gradient(
+        55% 55% at 2% 0%,
+        color-mix(in oklab, var(--lilac) 55%, transparent) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        64% 55% at 98% 0%,
+        color-mix(in oklab, var(--peach) 64%, transparent) 0%,
+        transparent 50%
+      );
+    background-repeat: no-repeat;
+    font-size: 15px;
+    line-height: 1.5;
     overflow-x: hidden;
   }
 
   h1,
   h2,
   h3 {
-    @apply font-display;
-    font-weight: 900;
-    letter-spacing: -0.01em;
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+    font-weight: 780;
+    letter-spacing: -0.052em;
+    line-height: 1.08;
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+    font-weight: 720;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
   }
 
   ::selection {
-    background: var(--sun);
-    color: var(--ink);
+    background: var(--tint);
+    color: var(--text);
   }
 
   :focus-visible {
-    outline: 3px solid var(--purple);
+    outline: 2px solid var(--primary);
     outline-offset: 2px;
   }
 
   a {
     color: inherit;
   }
-}
 
-/* Thin paper grain so large paper areas do not look flat on high-DPI screens. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.35;
-  background-image: radial-gradient(var(--ink) 0.5px, transparent 0.5px);
-  background-size: 6px 6px;
-  mask-image: radial-gradient(circle at 50% 0%, black, transparent 75%);
+  img {
+    max-width: 100%;
+  }
 }
