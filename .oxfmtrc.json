@@ -4,5 +4,11 @@
   "singleQuote": true,
   "trailingComma": "all",
   "printWidth": 100,
-  "ignorePatterns": ["**/routeTree.gen.ts", "**/worker-configuration.d.ts", "**/migrations/**"]
+  "ignorePatterns": [
+    "**/routeTree.gen.ts",
+    "**/worker-configuration.d.ts",
+    "**/migrations/**",
+    "apps/mobile/ios/**",
+    "apps/mobile/android/**"
+  ]
 }

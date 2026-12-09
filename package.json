@@ -11,6 +11,8 @@
     "dev": "bun --filter web dev",
     "build": "bun --filter web build",
     "deploy": "bun --filter web deploy",
+    "ios": "bun --filter mobile ios",
+    "android": "bun --filter mobile android",
     "typecheck": "bun --filter '*' typecheck",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
