@@ -18,7 +18,7 @@ join until the seats are filled.
 | UI         | shadcn/ui on Base UI (`base-nova`), Tailwind CSS 4, sonner                                        |
 | Tooling    | Bun 1.4 workspaces, oxlint, oxfmt, Lefthook, TypeScript strict                                    |
 | Tests      | Vitest in workerd with real D1 (`@cloudflare/vitest-plugin`), Playwright (desktop + mobile)       |
-| Auth       | Dev identity for now. Clerk is planned (see the hackathon doc)                                    |
+| Auth       | Clerk when its keys are set, dev identity otherwise                                               |
 
 ## Quick start
 
@@ -77,7 +77,7 @@ During SSR, `createRouterClient` calls procedures in-process, so there's no HTTP
 
 ## Local development
 
-**Dev identity.** Until Clerk is wired, the current user comes from one of these, in order:
+**Dev identity.** With no Clerk keys, the current user comes from one of these, in order:
 
 1. the `x-dev-user-id` header
 2. the `dev_user` cookie
@@ -85,6 +85,11 @@ During SSR, `createRouterClient` calls procedures in-process, so there's no HTTP
 
 Seeded users are `u_alice`, `u_bima`, `u_citra` and `u_dewa`. To switch user from the browser console, run
 `document.cookie = 'dev_user=u_bima; path=/'`.
+
+**Clerk.** Set `VITE_CLERK_PUBLISHABLE_KEY` in `apps/web/.env` (gitignored) and `CLERK_PUBLISHABLE_KEY` +
+`CLERK_SECRET_KEY` in `apps/web/.dev.vars`. Keys present = Clerk wins: the header shows Clerk's user button,
+`/me` and `/activities/new` redirect to `/sign-in`, and the first signed-in request creates the matching `users`
+row in D1. Keys absent = the dev identity above stays in charge and nothing redirects.
 
 **Mock API.** Set `API_MOCK=1` in `apps/web/.dev.vars` to serve the in-memory `mockRouter`. It implements the whole
 contract, so frontend work doesn't wait for the D1 implementation. Its state resets when the dev server restarts.
@@ -107,7 +112,8 @@ bun run deploy
 ```
 
 Set `API_MOCK` to `"0"` and `DEV_DEFAULT_USER` to `""` in production (the defaults in `wrangler.jsonc`). Add
-secrets (e.g. `CLERK_SECRET_KEY`) with `bunx wrangler secret put <NAME>`.
+secrets (e.g. `CLERK_SECRET_KEY`) with `bunx wrangler secret put <NAME>`. `VITE_CLERK_PUBLISHABLE_KEY` is inlined
+at build time, so it must be set in the build environment too.
 
 ## Contributing
 

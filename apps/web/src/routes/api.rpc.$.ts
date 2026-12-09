@@ -11,7 +11,7 @@ const handler = new RPCHandler(apiRouter, {
 async function handle({ request }: { request: Request }) {
   const { response } = await handler.handle(request, {
     prefix: '/api/rpc',
-    context: createRequestContext(request.headers),
+    context: await createRequestContext(request.headers),
   })
   return response ?? new Response('Not Found', { status: 404 })
 }

@@ -199,49 +199,42 @@ in the channel before merging. Renames and removals need all 4 people to agree. 
 
 ---
 
-## Clerk plan (stretch, not bootstrapped)
+## Clerk plan (wired, dormant until keys exist)
 
-Clerk is **deliberately not installed** in the bootstrap. Dev identity covers the hour: the `x-dev-user-id` header,
-the `dev_user` cookie, or `DEV_DEFAULT_USER`. Clerk is the Sprint 3 stretch goal and has a hard cut line.
+Clerk is installed and wired, but **dormant**: with no keys set, the dev identity covers the hour (`x-dev-user-id`
+header, `dev_user` cookie, or `DEV_DEFAULT_USER`) and nothing redirects.
 
-**H3a: FE-B, client + middleware (~5 min, merge ASAP so BE can start B3)**
+**In place**
 
-1. `bun add --cwd apps/web @clerk/tanstack-react-start`
-2. Keys: `VITE_CLERK_PUBLISHABLE_KEY` in `apps/web/.env`, and `CLERK_SECRET_KEY` + `CLERK_PUBLISHABLE_KEY` in
-   `apps/web/.dev.vars`. Never commit keys. Add the names (without values) to `.dev.vars.example`.
-3. Create `apps/web/src/start.ts`. Start skips its default CSRF middleware when this file exists, so add it back:
-   ```ts
-   import { clerkMiddleware } from '@clerk/tanstack-react-start/server'
-   import { createCsrfMiddleware, createStart } from '@tanstack/react-start'
+- `apps/web/src/start.ts`: `createStart` with the CSRF middleware (Start skips it once this file exists) plus
+  `clerkMiddleware()`, which is only registered when `CLERK_SECRET_KEY` is set.
+- `apps/web/src/routes/__root.tsx`: `<ClerkProvider>` wraps the body only when `VITE_CLERK_PUBLISHABLE_KEY` exists.
+- `AuthButtons.tsx`: `<Show>` + `<UserButton />` / `<SignInButton />` / `<SignUpButton />` when configured, the dev
+  identity (`current-user`) otherwise.
+- `/sign-in` and `/sign-up` (`sign-in.$.tsx`, `sign-up.$.tsx`): Clerk's components, or a "not set up yet" card
+  while the keys are missing.
+- `apps/web/src/orpc/identity.ts`: Clerk `userId` first, then the dev fallback, and the `users` row is created on
+  first sight so `me.get` stops throwing UNAUTHORIZED. `packages/api` stays auth-agnostic.
+- `/me` and `/activities/new`: `beforeLoad` + `createServerFn` calling `auth()` redirect to `/sign-in` when
+  configured and signed out.
 
-   const csrfMiddleware = createCsrfMiddleware({ filter: (ctx) => ctx.handlerType === 'serverFn' })
+**To turn it on**, add the keys to the two gitignored env files (names only in the `.example` files):
 
-   export const startInstance = createStart(() => ({
-     requestMiddleware: [csrfMiddleware, clerkMiddleware()],
-   }))
-   ```
-4. In `__root.tsx`, wrap `{children}` inside `<body>` with `<ClerkProvider>`.
+```env
+# apps/web/.env
+VITE_CLERK_PUBLISHABLE_KEY=pk_test_…   # same value as CLERK_PUBLISHABLE_KEY
 
-**H3b: FE-B, UI**
+# apps/web/.dev.vars
+CLERK_PUBLISHABLE_KEY=pk_test_…
+CLERK_SECRET_KEY=sk_test_…
+CLERK_SIGN_IN_URL=/sign-in
+CLERK_SIGN_UP_URL=/sign-up
+```
 
-- `AuthButtons.tsx`: `<Show when="signed-out"><SignInButton /></Show>` and `<Show when="signed-in"><UserButton /></Show>`.
-- Protect `/activities/new` and `/me` with `beforeLoad`, using a server function that calls `auth()` and
-  `throw redirect({ to: '/' })` when the user isn't authenticated.
+Restart `bun run dev`: Vite reads `.env` at startup and inlines the publishable key into the client bundle.
 
-**B3: BE, server identity**
-
-- `createContext` takes a resolved `userId` instead of reading headers. The api package stays auth-agnostic.
-- In `apps/web/src/orpc/server-context.ts`: `const { userId } = await auth()` from `@clerk/tanstack-react-start/server`.
-  Fall back to the dev header/cookie only when `DEV_DEFAULT_USER` is set (local only).
-- Lazy user sync: in the `authed` middleware, upsert `users` (`id` = Clerk `user_…` id). On first sight, fetch name and
-  avatar from Clerk's Backend API. Webhooks are post-hackathon.
-
-**Risks to check first (spend 2 minutes on these before writing code):** Clerk's server SDK runs in workerd
-(`nodejs_compat` is on), and the secret key reaches the SDK (`process.env` is populated from `.dev.vars` because
-`compatibility_date` ≥ 2025-04-01).
-
-**Cut line:** if sign-in doesn't work end to end by **minute 50**, revert H3/B3 and demo with the dev identity. It's
-a stretch goal, so it never blocks the demo.
+**Cut line:** if sign-in doesn't work end to end by **minute 50**, remove the keys and demo with the dev identity.
+That path is tested and stays green.
 
 ---
 
@@ -299,7 +292,7 @@ Never use `--no-verify` or `LEFTHOOK=0`. If a hook is wrong, fix the hook.
 | ---------------------------- | --------------------------------------------------------------------------------------------------- |
 | BE is behind at checkpoint 2 | FE stays on `API_MOCK=1` and the demo uses the mock. QA notes which procedures are still mock-only. |
 | A FE task slips              | Cut A3/H2-stretch first. The demo needs only A1, A2, H1 and H2.                                     |
-| Clerk fails                  | Revert at minute 50 and demo with the dev identity (see cut line).                                  |
+| Clerk fails                  | Remove the Clerk keys at minute 50 and demo with the dev identity (see cut line).                   |
 | CI is slow / flaky           | QA runs `bun run check && bun run e2e` locally on `main` as the gate.                               |
 
 ---
