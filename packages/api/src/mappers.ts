@@ -1,11 +1,41 @@
-import type { Activity, ActivityStatus, CategorySlug, User } from '@cabs/contract'
+import {
+  ageOn,
+  type Activity,
+  type ActivityStatus,
+  type CategorySlug,
+  type Me,
+  type PublicProfile,
+  type User,
+} from '@cabs/contract'
 import type { schema } from '@cabs/db'
 
 type UserRow = typeof schema.users.$inferSelect
 type ActivityRow = typeof schema.activities.$inferSelect
 
 export function toUser(row: UserRow): User {
-  return { id: row.id, name: row.name, avatarUrl: row.avatarUrl }
+  return { id: row.id, name: row.name, avatarEmoji: row.avatarEmoji, avatarUrl: row.avatarUrl }
+}
+
+export function toMe(row: UserRow): Me {
+  return {
+    ...toUser(row),
+    gender: row.gender,
+    birthPlace: row.birthPlace,
+    birthDate: row.birthDate,
+    bio: row.bio,
+    interests: row.interests as CategorySlug[],
+  }
+}
+
+/** What other users see: age instead of the birth place and date. */
+export function toPublicProfile(row: UserRow, now = new Date()): PublicProfile {
+  return {
+    ...toUser(row),
+    gender: row.gender,
+    age: ageOn(row.birthDate, now),
+    bio: row.bio,
+    interests: row.interests as CategorySlug[],
+  }
 }
 
 export function deriveStatus(

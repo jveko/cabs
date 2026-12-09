@@ -2,8 +2,11 @@ import { createDb, type Db } from '@cabs/db'
 
 export interface Context {
   db: Db
-  /** Authenticated user id, or null for anonymous requests. */
-  userId: string | null
+  /**
+   * Sign-in identity (`users.auth_id`), or null for anonymous requests. It is not the user's
+   * id: middleware in `base.ts` resolves it to `userId` (the UUID in `users.id`).
+   */
+  authId: string | null
 }
 
 export const DEV_USER_COOKIE = 'dev_user'
@@ -17,7 +20,10 @@ interface CreateContextOptions {
    * Must be false in production: any client can send these values.
    */
   allowDevIdentity?: boolean
-  /** Fallback user when no dev identity is sent. Only used when `allowDevIdentity` is true. */
+  /**
+   * Fallback dev identity (an `auth_id`, e.g. `u_alice`) when none is sent. Only used when
+   * `allowDevIdentity` is true.
+   */
   defaultUserId?: string | null
 }
 
@@ -33,7 +39,7 @@ export function createContext({
 }: CreateContextOptions): Context {
   return {
     db: createDb(d1),
-    userId: allowDevIdentity
+    authId: allowDevIdentity
       ? (headers.get(DEV_USER_HEADER) ?? readCookie(headers, DEV_USER_COOKIE) ?? defaultUserId)
       : null,
   }

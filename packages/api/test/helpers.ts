@@ -23,15 +23,28 @@ export function db() {
 /** D1 storage is isolated per test file, not per test, so reset between tests. */
 export async function resetDb() {
   const d = db()
+  await d.delete(schema.joinRequests)
   await d.delete(schema.participants)
   await d.delete(schema.activities)
   await d.delete(schema.users)
 }
 
+/** Users with a complete profile. `id` doubles as `auth_id`, so `clientAs(id)` signs in as them. */
 export async function seedUsers(...ids: string[]) {
   await db()
     .insert(schema.users)
-    .values(ids.map((id) => ({ id, name: id })))
+    .values(
+      ids.map((id) => ({
+        id,
+        authId: id,
+        name: id,
+        avatarEmoji: '🙂',
+        gender: 'male' as const,
+        birthPlace: 'Test',
+        birthDate: new Date('1990-01-01'),
+        interests: ['running'],
+      })),
+    )
 }
 
 export async function seedActivity(
