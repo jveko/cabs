@@ -8,7 +8,9 @@
   "vars": {
     // "1" serves the in-memory mock router from @cabs/api instead of D1.
     "API_MOCK": "0",
-    // Dev-only identity fallback. Must be empty in production.
+    // "1" trusts the x-dev-user-id header / dev_user cookie. Must stay "0" in production.
+    "DEV_AUTH": "0",
+    // Dev-only identity fallback, used only when DEV_AUTH is "1".
     "DEV_DEFAULT_USER": "",
   },
   "d1_databases": [

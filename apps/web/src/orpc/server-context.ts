@@ -8,6 +8,7 @@ export function createRequestContext(headers: Headers) {
   return createContext({
     d1: env.DB,
     headers,
+    allowDevIdentity: env.DEV_AUTH === '1',
     defaultUserId: env.DEV_DEFAULT_USER || null,
   })
 }

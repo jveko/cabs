@@ -12,22 +12,30 @@ export const DEV_USER_HEADER = 'x-dev-user-id'
 interface CreateContextOptions {
   d1: D1Database
   headers: Headers
-  /** Fallback user when no dev identity is sent. Leave unset to require one. */
+  /**
+   * Trust the dev identity (`x-dev-user-id` header, `dev_user` cookie, `defaultUserId`).
+   * Must be false in production: any client can send these values.
+   */
+  allowDevIdentity?: boolean
+  /** Fallback user when no dev identity is sent. Only used when `allowDevIdentity` is true. */
   defaultUserId?: string | null
 }
 
 /**
- * Dev-only identity: reads `x-dev-user-id` or the `dev_user` cookie.
- * Replace with real auth (e.g. Better Auth) before shipping.
+ * Dev-only identity: reads `x-dev-user-id` or the `dev_user` cookie when `allowDevIdentity`
+ * is set; otherwise every request is anonymous. Replace with Clerk (see docs/HACKATHON.md).
  */
 export function createContext({
   d1,
   headers,
+  allowDevIdentity = false,
   defaultUserId = null,
 }: CreateContextOptions): Context {
   return {
     db: createDb(d1),
-    userId: headers.get(DEV_USER_HEADER) ?? readCookie(headers, DEV_USER_COOKIE) ?? defaultUserId,
+    userId: allowDevIdentity
+      ? (headers.get(DEV_USER_HEADER) ?? readCookie(headers, DEV_USER_COOKIE) ?? defaultUserId)
+      : null,
   }
 }
 

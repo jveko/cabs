@@ -77,7 +77,8 @@ During SSR, `createRouterClient` calls procedures in-process, so there's no HTTP
 
 ## Local development
 
-**Dev identity.** Until Clerk is wired, the current user comes from one of these, in order:
+**Dev identity.** Until Clerk is wired, and only when `DEV_AUTH=1` (set in `.dev.vars.example`), the current user
+comes from one of these, in order:
 
 1. the `x-dev-user-id` header
 2. the `dev_user` cookie
@@ -106,7 +107,7 @@ bun run db:migrate:remote
 bun run deploy
 ```
 
-Set `API_MOCK` to `"0"` and `DEV_DEFAULT_USER` to `""` in production (the defaults in `wrangler.jsonc`). Add
+Keep `API_MOCK` and `DEV_AUTH` at `"0"` and `DEV_DEFAULT_USER` at `""` in production (the defaults in `wrangler.jsonc`). Add
 secrets (e.g. `CLERK_SECRET_KEY`) with `bunx wrangler secret put <NAME>`.
 
 ## Contributing

@@ -232,7 +232,7 @@ the `dev_user` cookie, or `DEV_DEFAULT_USER`. Clerk is the Sprint 3 stretch goal
 
 - `createContext` takes a resolved `userId` instead of reading headers. The api package stays auth-agnostic.
 - In `apps/web/src/orpc/server-context.ts`: `const { userId } = await auth()` from `@clerk/tanstack-react-start/server`.
-  Fall back to the dev header/cookie only when `DEV_DEFAULT_USER` is set (local only).
+  Fall back to the dev header/cookie only when `DEV_AUTH=1` (local only).
 - Lazy user sync: in the `authed` middleware, upsert `users` (`id` = Clerk `user_…` id). On first sight, fetch name and
   avatar from Clerk's Backend API. Webhooks are post-hackathon.
 
