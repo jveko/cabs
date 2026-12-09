@@ -11,7 +11,9 @@ export const inDays = (n: number) => new Date(Date.now() + n * day)
 /** Typed client for the D1 router, acting as `userId` (null = anonymous). */
 export function clientAs(userId: string | null) {
   const headers = new Headers(userId ? { 'x-dev-user-id': userId } : {})
-  return createRouterClient(router, { context: () => createContext({ d1: env.DB, headers }) })
+  return createRouterClient(router, {
+    context: () => createContext({ d1: env.DB, headers, allowDevIdentity: true }),
+  })
 }
 
 export function db() {

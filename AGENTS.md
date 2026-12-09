@@ -42,6 +42,7 @@ Running a single package: `bun --filter @cabs/api test`, `bun --filter web typec
 - Throw **declared** errors (`throw errors.ACTIVITY_FULL()`). Use bare `ORPCError` only for undeclared cases such as
   `NOT_IMPLEMENTED`. If you need a new error, declare it in the contract with an HTTP `status`.
 - Protected procedures use `authed` from `src/base.ts`. Never read identity from input.
+- Dev identity (header, cookie or default user) is trusted only when `DEV_AUTH=1`. Never enable it in production.
 - `participantCount` includes the host. Stored status is `open | cancelled`. `full` and `past` are derived in
   `mappers.ts`.
 

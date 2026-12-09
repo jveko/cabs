@@ -1,39 +1,150 @@
 $ vite dev --port 3000
-Default inspector port 9229 not available, using 9230 instead
-
 Using secrets defined in .dev.vars
 Using secrets defined in .dev.vars
-[2m9:25:04 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because vite config has changed
-Port 3000 is in use, trying another one...
+[2m9:37:22 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because vite config has changed
 
-  [32m[1mVITE[22m v8.4.2[39m  [2mready in [0m[1m47383[22m[2m[0m ms[22m
+  [32m[1mVITE[22m v8.4.2[39m  [2mready in [0m[1m9114[22m[2m[0m ms[22m
 
-  [32mΓ₧£[39m  [1mLocal[22m:   [36mhttp://localhost:[1m3001[22m/[39m
+  [32mΓ₧£[39m  [1mLocal[22m:   [36mhttp://localhost:[1m3000[22m/[39m
 [2m  [32mΓ₧£[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
-  [32mΓ₧£[39m  [1mDebug[22m:   [2m[33mhttp://localhost:[1m3001[22m[2m/__debug[39m[22m
+  [32mΓ₧£[39m  [1mDebug[22m:   [2m[33mhttp://localhost:[1m3000[22m[2m/__debug[39m[22m
 
 The Cloudflare Vite plugin detected this dev session is running in an AI agent.
-The Local Explorer API is available at http://localhost:3001/cdn-cgi/local/explorer/api
+The Local Explorer API is available at http://localhost:3000/cdn-cgi/local/explorer/api
 Useful routes:
-  GET http://localhost:3001/cdn-cgi/local/explorer/api/local/workers - local Workers and bindings
-  POST http://localhost:3001/cdn-cgi/local/explorer/api/local/scheduled?worker=<name> - invoke a Worker's scheduled handler; cron is required (see the OpenAPI schema for the full request)
-  GET http://localhost:3001/cdn-cgi/local/explorer/api/storage/kv/namespaces - KV namespaces
-  GET http://localhost:3001/cdn-cgi/local/explorer/api/d1/database - D1 databases
-  GET http://localhost:3001/cdn-cgi/local/explorer/api/r2/buckets - R2 buckets
-  GET http://localhost:3001/cdn-cgi/local/explorer/api/workers/durable_objects/namespaces - Durable Object namespaces
-  GET http://localhost:3001/cdn-cgi/local/explorer/api/workflows - Workflows
-  POST http://localhost:3001/cdn-cgi/local/explorer/api/local/observability/query - run a read-only SQL query (SELECT/WITH only) over captured request traces and console logs. Tables: spans, logs (read attributes via json(attributes)). Example:
-    curl -X POST http://localhost:3001/cdn-cgi/local/explorer/api/local/observability/query -H 'Content-Type: application/json' -d '{"sql":"SELECT service, name, outcome, duration_ms FROM spans WHERE parent_id IS NULL LIMIT 20"}'
-  POST http://localhost:3001/cdn-cgi/local/explorer/api/local/observability/clear - clear all captured traces and logs
+  GET http://localhost:3000/cdn-cgi/local/explorer/api/local/workers - local Workers and bindings
+  POST http://localhost:3000/cdn-cgi/local/explorer/api/local/scheduled?worker=<name> - invoke a Worker's scheduled handler; cron is required (see the OpenAPI schema for the full request)
+  GET http://localhost:3000/cdn-cgi/local/explorer/api/storage/kv/namespaces - KV namespaces
+  GET http://localhost:3000/cdn-cgi/local/explorer/api/d1/database - D1 databases
+  GET http://localhost:3000/cdn-cgi/local/explorer/api/r2/buckets - R2 buckets
+  GET http://localhost:3000/cdn-cgi/local/explorer/api/workers/durable_objects/namespaces - Durable Object namespaces
+  GET http://localhost:3000/cdn-cgi/local/explorer/api/workflows - Workflows
+  POST http://localhost:3000/cdn-cgi/local/explorer/api/local/observability/query - run a read-only SQL query (SELECT/WITH only) over captured request traces and console logs. Tables: spans, logs (read attributes via json(attributes)). Example:
+    curl -X POST http://localhost:3000/cdn-cgi/local/explorer/api/local/observability/query -H 'Content-Type: application/json' -d '{"sql":"SELECT service, name, outcome, duration_ms FROM spans WHERE parent_id IS NULL LIMIT 20"}'
+  POST http://localhost:3000/cdn-cgi/local/explorer/api/local/observability/clear - clear all captured traces and logs
 If the routes above don't cover what you need, fetch the full OpenAPI schema (large - use only as a last resort):
-  GET http://localhost:3001/cdn-cgi/local/explorer/api - OpenAPI schema
+  GET http://localhost:3000/cdn-cgi/local/explorer/api - OpenAPI schema
 
-[2m9:25:06 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [optimizer] bundling dependencies...
 Attention: Clerk collects telemetry data from its SDKs when connected to development instances.
 The data collected is used to inform Clerk's product roadmap.
 To learn more, including how to opt-out from the telemetry program, visit: https://clerk.com/docs/telemetry.
 
-9:26:24 PM [vite] (client) [console.error] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+9:37:34 PM [vite] (client) [console.error] Error: D1_ERROR: no such table: users: SQLITE_ERROR
+    at http://localhost:3000/:1:9053
+    at http://localhost:3000/:85:10
+
+The above error occurred in the <MatchInnerImpl> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, CatchBoundary.
+
+9:37:34 PM [vite] (client) [console.warn] Warning: The following error wasn't caught by any route! At the very least, consider setting an 'errorComponent' in your RootRoute!
+9:37:34 PM [vite] (client) [console.warn] Warning: Error: D1_ERROR: no such table: users: SQLITE_ERROR
+    at http://localhost:3000/:1:9053
+    at http://localhost:3000/:85:10
+9:37:34 PM [vite] (client) [console.error] Error: D1_ERROR: no such table: users: SQLITE_ERROR
+    at http://localhost:3000/:1:9053
+    at http://localhost:3000/:85:10
+
+The above error occurred in the <MatchInnerImpl> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, CatchBoundary.
+
+9:37:34 PM [vite] (client) [console.warn] Warning: The following error wasn't caught by any route! At the very least, consider setting an 'errorComponent' in your RootRoute!
+9:37:34 PM [vite] (client) [console.warn] Warning: Error: D1_ERROR: no such table: users: SQLITE_ERROR
+    at http://localhost:3000/:1:9053
+    at http://localhost:3000/:85:10
+[Client] %o
+
+%s
+
+%s
+ {
+  name: 'Error',
+  message: 'D1_ERROR: no such table: users: SQLITE_ERROR',
+  stack: 'Error: D1_ERROR: no such table: users: SQLITE_ERROR\n' +
+    '    at http://localhost:3000/:1:9053\n' +
+    '    at http://localhost:3000/:85:10'
+} The above error occurred in the <MatchInnerImpl> component. React will try to recreate this component tree from scratch using the error boundary you provided, CatchBoundary.
+[Client] Warning: The following error wasn't caught by any route! At the very least, consider setting an 'errorComponent' in your RootRoute!
+[Client] Warning: {
+  name: 'Error',
+  message: 'D1_ERROR: no such table: users: SQLITE_ERROR',
+  stack: 'Error: D1_ERROR: no such table: users: SQLITE_ERROR\n' +
+    '    at http://localhost:3000/:1:9053\n' +
+    '    at http://localhost:3000/:85:10'
+}
+9:37:34 PM [vite] (client) [console.warn] Clerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview
+[Client] %o
+
+%s
+
+%s
+ {
+  name: 'Error',
+  message: 'D1_ERROR: no such table: users: SQLITE_ERROR',
+  stack: 'Error: D1_ERROR: no such table: users: SQLITE_ERROR\n' +
+    '    at http://localhost:3000/:1:9053\n' +
+    '    at http://localhost:3000/:85:10'
+} The above error occurred in the <MatchInnerImpl> component. React will try to recreate this component tree from scratch using the error boundary you provided, CatchBoundary.
+[Client] Warning: The following error wasn't caught by any route! At the very least, consider setting an 'errorComponent' in your RootRoute!
+[Client] Warning: {
+  name: 'Error',
+  message: 'D1_ERROR: no such table: users: SQLITE_ERROR',
+  stack: 'Error: D1_ERROR: no such table: users: SQLITE_ERROR\n' +
+    '    at http://localhost:3000/:1:9053\n' +
+    '    at http://localhost:3000/:85:10'
+}
+[Client] Clerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview
+9:37:34 PM [vite] (client) [console.warn] Clerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview
+[Client] Clerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview
+9:37:37 PM [vite] (client) [console.error] Error: D1_ERROR: no such table: users: SQLITE_ERROR
+    at http://localhost:3000/:1:9053
+    at http://localhost:3000/:85:10
+
+The above error occurred in the <MatchInnerImpl> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, CatchBoundary.
+
+9:37:37 PM [vite] (client) [console.warn] Warning: The following error wasn't caught by any route! At the very least, consider setting an 'errorComponent' in your RootRoute!
+9:37:37 PM [vite] (client) [console.warn] Warning: Error: D1_ERROR: no such table: users: SQLITE_ERROR
+    at http://localhost:3000/:1:9053
+    at http://localhost:3000/:85:10
+[Client] %o
+
+%s
+
+%s
+ {
+  name: 'Error',
+  message: 'D1_ERROR: no such table: users: SQLITE_ERROR',
+  stack: 'Error: D1_ERROR: no such table: users: SQLITE_ERROR\n' +
+    '    at http://localhost:3000/:1:9053\n' +
+    '    at http://localhost:3000/:85:10'
+} The above error occurred in the <MatchInnerImpl> component. React will try to recreate this component tree from scratch using the error boundary you provided, CatchBoundary.
+[Client] Warning: The following error wasn't caught by any route! At the very least, consider setting an 'errorComponent' in your RootRoute!
+[Client] Warning: {
+  name: 'Error',
+  message: 'D1_ERROR: no such table: users: SQLITE_ERROR',
+  stack: 'Error: D1_ERROR: no such table: users: SQLITE_ERROR\n' +
+    '    at http://localhost:3000/:1:9053\n' +
+    '    at http://localhost:3000/:85:10'
+}
+9:37:37 PM [vite] (client) [console.warn] Clerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview
+[Client] Clerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview
+Error: D1_ERROR: no such table: users: SQLITE_ERROR
+    at D1DatabaseSessionAlwaysPrimary._sendOrThrow (cloudflare-internal:d1-api:191:19)
+    at async cloudflare-internal:d1-api:413:19
+    ... 3 lines matching cause stack trace ...
+    at handle (D:/dev/cabs/apps/web/src/routes/api.$.ts:35:1) {
+  [cause]: Error: no such table: users: SQLITE_ERROR
+      at D1DatabaseSessionAlwaysPrimary._sendOrThrow (cloudflare-internal:d1-api:192:24)
+      at async cloudflare-internal:d1-api:413:19
+      at syncUser (D:/dev/cabs/apps/web/src/orpc/identity.ts:29:20)
+      at resolveUserId (D:/dev/cabs/apps/web/src/orpc/identity.ts:18:7)
+      at createRequestContext (D:/dev/cabs/apps/web/src/orpc/server-context.ts:11:18)
+      at handle (D:/dev/cabs/apps/web/src/routes/api.$.ts:35:1)
+}
+9:37:50 PM [vite] (client) [console.error] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
 
 - A server/client branch `if (typeof window !== 'undefined')`.
 - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
@@ -60,55 +171,10 @@ https://react.dev/link/hydration-mismatch
                         <html lang="en" suppressHydrationWarning={true} data-tsd-source="/src/route...">
                           <head>
                           <body
-                            className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(79,184,178,0...."
-                            data-tsd-source="/src/routes/__root.tsx:75:7"
+                            className="antialiased [overflow-wrap:anywhere]"
+                            data-tsd-source="/src/routes/__root.tsx:97:7"
 -                           cz-shortcut-listen="true"
                           >
-
-9:26:24 PM [vite] (client) [Unhandled error] Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
-
-- A server/client branch `if (typeof window !== 'undefined')`.
-- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
-- Date formatting in a user's locale which doesn't match the server.
-- External changing data without sending a snapshot of it along with the HTML.
-- Invalid HTML tag nesting.
-
-It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
-
-https://react.dev/link/hydration-mismatch
-
-  ...
-    <Header>
-    <MatchInnerImpl match={{id:"__root__/", ...}}>
-      <OutletImpl>
-        <Suspense fallback={null}>
-          <MatchImpl routeId="/">
-            <MatchInnerImpl match={{id:"//",ssr:true, ...}}>
-              <Lazy>
-                <Home>
-                  <main className="page-wrap ..." data-tsd-source="/src/route...">
-                    <section>
-                    <ul className="m-0 grid l..." data-testid="activity-list" data-tsd-source="/src/route...">
-                      <li className="island-she..." data-testid="activity-card" data-tsd-source="/src/route...">
-                        <p>
-                        <h2>
-                        <p className="m-0 text-s..." data-tsd-source="/src/route...">
-+                         10/12/2026
--                         12/10/2026
-                        ...
-                      ...
-    ...
-
- > throwOnHydrationMismatch ../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.development.js:5547:10
- > completeWork ../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.development.js:13206:25
- > runWithFiberInDEV ../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.development.js:1045:29
- > completeUnitOfWork ../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.development.js:19320:18
- > performUnitOfWork ../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.development.js:19193:10
- > workLoopConcurrentByScheduler ../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.development.js:19170:8
- > renderRootConcurrent ../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.development.js:19152:14
- > performWorkOnRoot ../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.development.js:18014:10
- > performWorkOnRootViaSchedulerTask ../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.development.js:20665:6
- > MessagePort.performWorkUntilDeadline ../../node_modules/.bun/scheduler@0.28.0/node_modules/scheduler/cjs/scheduler.development.js:45:47
 
 [Client] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
 
@@ -137,1447 +203,17 @@ It can also happen if the client has a browser extension installed which messes 
                         <html lang="en" suppressHydrationWarning={true} data-tsd-source="/src/route...">
                           <head>
                           <body
-                            className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(79,184,178,0...."
-                            data-tsd-source="/src/routes/__root.tsx:75:7"
+                            className="antialiased [overflow-wrap:anywhere]"
+                            data-tsd-source="/src/routes/__root.tsx:97:7"
 -                           cz-shortcut-listen="true"
                           >
 
-9:26:26 PM [vite] (client) [console.warn] Clerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview
+9:37:50 PM [vite] (client) [console.warn] Clerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview
 [Client] Clerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview
-9:26:51 PM [vite] (client) [console.warn] Clerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview
-[Client] Clerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview
-Warning: A notFoundError was encountered on the route with ID "__root__", but a notFoundComponent option was not configured, nor was a router level defaultNotFoundComponent configured. Consider configuring at least one of these to avoid TanStack Router's overly generic defaultNotFoundComponent (<p>Not Found</p>)
-[2m9:31:45 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct[22m
-[2m9:31:45 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct[22m
-[2m9:31:45 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct, /src/components/Footer.tsx[22m
-[2m9:31:45 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[2m9:31:45 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct, /src/components/Header.tsx[22m
-[2m9:31:45 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[2m9:31:45 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct[22m
-[2m9:31:45 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[2m9:31:45 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct, /src/components/ThemeToggle.tsx[22m
-[2m9:31:45 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[2m9:31:45 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct, /src/routes/__root.tsx[22m
-[2m9:31:45 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-9:31:46 PM [vite] Internal server error: JSONError { path: "D:\\dev\\cabs\\apps\\web\\package.json", message: "key must be a string at line 26 column 1", line: 26, column: 1 }
-  Plugin: builtin:vite-resolve
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:30951:10)
-      at async file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:30963:11
-      at async file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:38522:12
-      at async file:///D:/dev/cabs/node_modules/.bun/@tailwindcss+vite@4.3.5+a73f34d26a5d6313/node_modules/@tailwindcss/vite/dist/index.mjs:1:1319
-      at async on (file:///D:/dev/cabs/node_modules/.bun/@tailwindcss+node@4.3.5/node_modules/@tailwindcss/node/dist/index.mjs:10:5084)
-      at async Pt (file:///D:/dev/cabs/node_modules/.bun/@tailwindcss+node@4.3.5/node_modules/@tailwindcss/node/dist/index.mjs:10:4244)
-      at async loadStylesheet (file:///D:/dev/cabs/node_modules/.bun/@tailwindcss+node@4.3.5/node_modules/@tailwindcss/node/dist/index.mjs:10:3084)
-      at async file:///D:/dev/cabs/node_modules/.bun/tailwindcss@4.3.5/node_modules/tailwindcss/dist/lib.mjs:21:2941
-      at async Promise.all (index 3)
-Error: Error transforming route file D:/dev/cabs/apps/web/src/routes/me.tsx: SyntaxError: Unexpected token (3:0),Error transforming route file D:/dev/cabs/apps/web/src/routes/activities/new.tsx: SyntaxError: Unexpected token (3:0)
-    at file:///D:/dev/cabs/node_modules/.bun/@tanstack+router-generator@1.169.1+2b91fc17bf64bdfd/node_modules/@tanstack/router-generator/dist/esm/generator.js:144:13
-Error: Error transforming route file D:/dev/cabs/apps/web/src/routes/me.tsx: SyntaxError: Unexpected token (3:0),Error transforming route file D:/dev/cabs/apps/web/src/routes/activities/new.tsx: SyntaxError: Unexpected token (3:0)
-    at file:///D:/dev/cabs/node_modules/.bun/@tanstack+router-generator@1.169.1+2b91fc17bf64bdfd/node_modules/@tanstack/router-generator/dist/esm/generator.js:144:13
-Error: Error transforming route file D:/dev/cabs/apps/web/src/routes/me.tsx: SyntaxError: Unexpected token (3:0),Error transforming route file D:/dev/cabs/apps/web/src/routes/activities/new.tsx: SyntaxError: Unexpected token (3:0)
-    at file:///D:/dev/cabs/node_modules/.bun/@tanstack+router-generator@1.169.1+2b91fc17bf64bdfd/node_modules/@tanstack/router-generator/dist/esm/generator.js:144:13
-Error: Error transforming route file D:/dev/cabs/apps/web/src/routes/me.tsx: SyntaxError: Unexpected token (3:0),Error transforming route file D:/dev/cabs/apps/web/src/routes/activities/new.tsx: SyntaxError: Unexpected token (3:0)
-    at file:///D:/dev/cabs/node_modules/.bun/@tanstack+router-generator@1.169.1+2b91fc17bf64bdfd/node_modules/@tanstack/router-generator/dist/esm/generator.js:144:13
-Error: Error transforming route file D:/dev/cabs/apps/web/src/routes/me.tsx: SyntaxError: Unexpected token (3:0),Error transforming route file D:/dev/cabs/apps/web/src/routes/activities/new.tsx: SyntaxError: Unexpected token (3:0)
-    at file:///D:/dev/cabs/node_modules/.bun/@tanstack+router-generator@1.169.1+2b91fc17bf64bdfd/node_modules/@tanstack/router-generator/dist/esm/generator.js:144:13
-Error: Error transforming route file D:/dev/cabs/apps/web/src/routes/me.tsx: SyntaxError: Unexpected token (3:0),Error transforming route file D:/dev/cabs/apps/web/src/routes/activities/new.tsx: SyntaxError: Unexpected token (3:0)
-    at file:///D:/dev/cabs/node_modules/.bun/@tanstack+router-generator@1.169.1+2b91fc17bf64bdfd/node_modules/@tanstack/router-generator/dist/esm/generator.js:144:13
-Error: Error transforming route file D:/dev/cabs/apps/web/src/routes/me.tsx: SyntaxError: Unexpected token (3:0),Error transforming route file D:/dev/cabs/apps/web/src/routes/activities/new.tsx: SyntaxError: Unexpected token (3:0)
-    at file:///D:/dev/cabs/node_modules/.bun/@tanstack+router-generator@1.169.1+2b91fc17bf64bdfd/node_modules/@tanstack/router-generator/dist/esm/generator.js:144:13
-Error: Error transforming route file D:/dev/cabs/apps/web/src/routes/me.tsx: SyntaxError: Unexpected token (3:0),Error transforming route file D:/dev/cabs/apps/web/src/routes/activities/new.tsx: SyntaxError: Unexpected token (3:0)
-    at file:///D:/dev/cabs/node_modules/.bun/@tanstack+router-generator@1.169.1+2b91fc17bf64bdfd/node_modules/@tanstack/router-generator/dist/esm/generator.js:144:13
-[2m9:31:46 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct, /src/routes/__root.tsx[22m
-[2m9:31:46 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[2m9:31:46 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct, /src/routes/activities/$activityId.tsx[22m
-[2m9:31:46 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[2m9:31:46 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct, /src/routes/index.tsx, /src/routes/index.tsx?tsr-split=component[22m
-[2m9:31:46 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[2m9:31:46 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct, /src/routes/me.tsx[22m
-[2m9:31:46 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[2m9:31:46 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct, /src/routes/activities/new.tsx[22m
-[2m9:31:46 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[Client] [vite] css hot updated: /src/styles.css
-9:31:46 PM [vite] Internal server error: JSONError { path: "D:/dev/cabs/apps/web\\package.json", message: "key must be a string at line 26 column 1", line: 26, column: 1 }
-  Plugin: builtin:vite-resolve
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async ResolveIdContext.resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8755:13)
-      at async resolveAgainstImporter (file:///D:/dev/cabs/node_modules/.bun/@tanstack+start-plugin-core@1.173.1+35b646ec97e031b8/node_modules/@tanstack/start-plugin-core/dist/esm/vite/import-protection-plugin/plugin.js:865:17)
-      at async ResolveIdContext.handler (file:///D:/dev/cabs/node_modules/.bun/@tanstack+start-plugin-core@1.173.1+35b646ec97e031b8/node_modules/@tanstack/start-plugin-core/dist/esm/vite/import-protection-plugin/plugin.js:924:25)
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async TransformPluginContext.resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8755:13)
-      at async resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27779:22)
-      at async file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27886:23
-      at async Promise.all (index 0)
-      at async TransformPluginContext.transform (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27859:4)
-9:31:46 PM [vite] (client) [console.error] [vite] Failed to reload /src/components/Footer.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-9:31:46 PM [vite] Internal server error: JSONError { path: "D:/dev/cabs/apps/web\\package.json", message: "key must be a string at line 26 column 1", line: 26, column: 1 }
-  Plugin: builtin:vite-resolve
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async ResolveIdContext.resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8755:13)
-      at async resolveAgainstImporter (file:///D:/dev/cabs/node_modules/.bun/@tanstack+start-plugin-core@1.173.1+35b646ec97e031b8/node_modules/@tanstack/start-plugin-core/dist/esm/vite/import-protection-plugin/plugin.js:865:17)
-      at async ResolveIdContext.handler (file:///D:/dev/cabs/node_modules/.bun/@tanstack+start-plugin-core@1.173.1+35b646ec97e031b8/node_modules/@tanstack/start-plugin-core/dist/esm/vite/import-protection-plugin/plugin.js:924:25)
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async TransformPluginContext.resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8755:13)
-      at async resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27779:22)
-      at async file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27886:23
-      at async Promise.all (index 0)
-      at async TransformPluginContext.transform (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27859:4)
-9:31:46 PM [vite] Internal server error: JSONError { path: "D:/dev/cabs/apps/web\\package.json", message: "key must be a string at line 26 column 1", line: 26, column: 1 }
-  Plugin: builtin:vite-resolve
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async ResolveIdContext.resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8755:13)
-      at async resolveAgainstImporter (file:///D:/dev/cabs/node_modules/.bun/@tanstack+start-plugin-core@1.173.1+35b646ec97e031b8/node_modules/@tanstack/start-plugin-core/dist/esm/vite/import-protection-plugin/plugin.js:865:17)
-      at async ResolveIdContext.handler (file:///D:/dev/cabs/node_modules/.bun/@tanstack+start-plugin-core@1.173.1+35b646ec97e031b8/node_modules/@tanstack/start-plugin-core/dist/esm/vite/import-protection-plugin/plugin.js:924:25)
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async TransformPluginContext.resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8755:13)
-      at async resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27779:22)
-      at async file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27886:23
-      at async Promise.all (index 2)
-      at async TransformPluginContext.transform (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27859:4)
-9:31:46 PM [vite] (client) [console.error] [vite] Failed to reload /src/components/Header.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-9:31:46 PM [vite] Internal server error: JSONError { path: "D:/dev/cabs/apps/web\\package.json", message: "key must be a string at line 26 column 1", line: 26, column: 1 }
-  Plugin: builtin:vite-resolve
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async ResolveIdContext.resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8755:13)
-      at async resolveAgainstImporter (file:///D:/dev/cabs/node_modules/.bun/@tanstack+start-plugin-core@1.173.1+35b646ec97e031b8/node_modules/@tanstack/start-plugin-core/dist/esm/vite/import-protection-plugin/plugin.js:865:17)
-      at async ResolveIdContext.handler (file:///D:/dev/cabs/node_modules/.bun/@tanstack+start-plugin-core@1.173.1+35b646ec97e031b8/node_modules/@tanstack/start-plugin-core/dist/esm/vite/import-protection-plugin/plugin.js:924:25)
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async TransformPluginContext.resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8755:13)
-      at async resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27779:22)
-      at async file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27886:23
-      at async Promise.all (index 0)
-      at async TransformPluginContext.transform (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27859:4)
-[vite] hot updated: virtual:cloudflare/worker-entry
-[vite] hot updated: virtual:cloudflare/worker-entry
-[vite] hot updated: virtual:cloudflare/worker-entry
-[vite] hot updated: virtual:cloudflare/worker-entry
-[vite] hot updated: virtual:cloudflare/worker-entry
-[vite] hot updated: virtual:cloudflare/worker-entry
-[vite] hot updated: virtual:cloudflare/worker-entry
-[vite] hot updated: virtual:cloudflare/worker-entry
-[vite] hot updated: virtual:cloudflare/worker-entry
-[vite] hot updated: virtual:cloudflare/worker-entry
-SyntaxError: Unexpected token (418:1)
-    at file:///bundle/workers/runner-worker/index.js:100:4 {
-  code: 'BABEL_PARSER_SYNTAX_ERROR',
-  reasonCode: 'UnexpectedToken',
-  loc: { line: 418, column: 1, index: 12904 },
-  pos: 12904,
-  plugin: 'tanstack-router:code-splitter:compile-reference-file',
-  hook: 'transform',
-  id: 'D:/dev/cabs/apps/web/src/routes/__root.tsx',
-  pluginCode: '\n' +
-    ';(function __tsdConsolePipe() {\n' +
-    '  // Detect environment\n' +
-    "  var isServer = typeof window === 'undefined';\n" +
-    "  var envKey = isServer ? '__TSD_SERVER_CONSOLE_PIPE_INITIALIZED__' : '__TSD_CONSOLE_PIPE_INITIALIZED__';\n" +
-    '  var globalObj = isServer ? globalThis : window;\n' +
-    '  \n' +
-    '  // Only run once per environment\n' +
-    '  if (globalObj[envKey]) return;\n' +
-    '  globalObj[envKey] = true;\n' +
-    '\n' +
-    '  var CONSOLE_LEVELS = ["log","warn","error","info","debug"];\n' +
-    '  var VITE_SERVER_URL = "http://localhost:3001";\n' +
-    '\n' +
-    '  // Store original console methods before we override them\n' +
-    '  var originalConsole = {};\n' +
-    '  for (var i = 0; i < CONSOLE_LEVELS.length; i++) {\n' +
-    '    var level = CONSOLE_LEVELS[i];\n' +
-    '    originalConsole[level] = console[level].bind(console);\n' +
-    '  }\n' +
-    '\n' +
-    '  // Simple inline batcher implementation\n' +
-    '  var batchedEntries = [];\n' +
-    '  var batchTimeout = null;\n' +
-    '  var BATCH_WAIT = isServer ? 50 : 100;\n' +
-    '  var BATCH_MAX_SIZE = isServer ? 20 : 50;\n' +
-    '\n' +
-    '  function flushBatch() {\n' +
-    '    if (batchedEntries.length === 0) return;\n' +
-    '    \n' +
-    '    var entries = batchedEntries;\n' +
-    '    batchedEntries = [];\n' +
-    '    batchTimeout = null;\n' +
-    '    \n' +
-    '    // Determine endpoint based on environment\n' +
-    '    var endpoint = isServer \n' +
-    "      ? VITE_SERVER_URL + '/__tsd/console-pipe/server'\n" +
-    "      : '/__tsd/console-pipe';\n" +
-    '    \n' +
-    '    // Send to Vite server via fetch\n' +
-    '    fetch(endpoint, {\n' +
-    "      method: 'POST',\n" +
-    "      headers: { 'Content-Type': 'application/json' },\n" +
-    '      body: JSON.stringify({ entries: entries }),\n' +
-    '    }).catch(function( ) {\n' +
-    '     // Swallow errors  \n' +
-    '    });\n' +
-    '  }\n' +
-    '\n' +
-    '  function addToBatch(entry) {\n' +
-    '    batchedEntries.push(entry);\n' +
-    '    \n' +
-    '    if (batchedEntries.length >= BATCH_MAX_SIZE) {\n' +
-    '      if (batchTimeout) {\n' +
-    '        clearTimeout(batchTimeout);\n' +
-    '        batchTimeout = null;\n' +
-    '      }\n' +
-    '      flushBatch();\n' +
-    '    } else if (!batchTimeout) {\n' +
-    '      batchTimeout = setTimeout(flushBatch, BATCH_WAIT);\n' +
-    '    }\n' +
-    '  }\n' +
-    '\n' +
-    '  var MAX_DEPTH = 6;\n' +
-    '  var MAX_ARRAY_LEN = 100;\n' +
-    '  var MAX_OBJECT_KEYS = 100;\n' +
-    '  var MAX_STRING_LENGTH = 10000;\n' +
-    '\n' +
-    '  function truncateString(value) {\n' +
-    '    if (value.length <= MAX_STRING_LENGTH) return value;\n' +
-    "    return value.slice(0, MAX_STRING_LENGTH) + '... (' + (value.length - MAX_STRING_LENGTH) + ' more chars)';\n" +
-    '  }\n' +
-    '\n' +
-    '  function formatDomElement(element) {\n' +
-    "    var tagName = element.tagName ? element.tagName.toLowerCase() : 'element';\n" +
-    "    var output = '<' + tagName;\n" +
-    "    var attrs = ['id', 'class', 'name', 'type', 'role', 'aria-label', 'data-testid'];\n" +
-    '\n' +
-    '    for (var attrIndex = 0; attrIndex < attrs.length; attrIndex++) {\n' +
-    '      var attrName = attrs[attrIndex];\n' +
-    '      var attrValue = element.getAttribute && element.getAttribute(attrName);\n' +
-    '      if (attrValue) {\n' +
-    `        output += ' ' + attrName + '="' + truncateString(String(attrValue)).replace(/"/g, '&quot;') + '"';\n` +
-    '      }\n' +
-    '    }\n' +
-    '\n' +
-    "    return output + '>';\n" +
-    '  }\n' +
-    '\n' +
-    '  function getObjectTypeName(arg) {\n' +
-    "    return arg && arg.constructor && arg.constructor.name ? arg.constructor.name : 'Object';\n" +
-    '  }\n' +
-    '\n' +
-    '  function formatArrayBufferView(arg) {\n' +
-    "    var length = typeof arg.length === 'number' ? arg.length : arg.byteLength;\n" +
-    "    return '[' + getObjectTypeName(arg) + '(' + length + ')]';\n" +
-    '  }\n' +
-    '\n' +
-    '  function serializeConsoleArg(arg, seen, depth) {\n' +
-    '    if (depth === undefined) depth = 0;\n' +
-    "    if (arg === undefined) return 'undefined';\n" +
-    '    if (arg === null) return null;\n' +
-    '\n' +
-    '    var argType = typeof arg;\n' +
-    '\n' +
-    "    if (argType === 'function') return '[Function' + (arg.name ? ': ' + arg.name : '') + ']';\n" +
-    "    if (argType === 'symbol') return arg.toString();\n" +
-    "    if (argType === 'bigint') return arg.toString() + 'n';\n" +
-    "    if (argType === 'string') return truncateString(arg);\n" +
-    "    if (argType !== 'object') return arg;\n" +
-    '\n' +
-    '    if (!isServer) {\n' +
-    '      if (\n' +
-    '        arg.nodeType === 1 &&\n' +
-    "        typeof arg.tagName === 'string' &&\n" +
-    "        typeof arg.getAttribute === 'function'\n" +
-    '      ) {\n' +
-    '        return formatDomElement(arg);\n' +
-    '      }\n' +
-    '      if (arg.nodeType === 9) {\n' +
-    "        return '[Document]';\n" +
-    '      }\n' +
-    "      if (typeof Window !== 'undefined' && arg instanceof Window) {\n" +
-    "        return '[Window]';\n" +
-    '      }\n' +
-    "      if (typeof Event !== 'undefined' && arg instanceof Event) {\n" +
-    '        return {\n' +
-    '          type: arg.type,\n' +
-    '          target: serializeConsoleArg(arg.target, seen, depth + 1),\n' +
-    '          currentTarget: serializeConsoleArg(arg.currentTarget, seen, depth + 1),\n' +
-    '          defaultPrevented: arg.defaultPrevented,\n' +
-    '        };\n' +
-    '      }\n' +
-    "      if (typeof Node !== 'undefined' && arg instanceof Node) {\n" +
-    "        return '[Node: ' + arg.nodeName + ']';\n" +
-    '      }\n' +
-    '    }\n' +
-    '\n' +
-    '    if (arg instanceof Error) {\n' +
-    '      return {\n' +
-    '        name: arg.name,\n' +
-    '        message: truncateString(arg.message),\n' +
-    '        stack: arg.stack ? truncateString(arg.stack) : arg.stack,\n' +
-    '      };\n' +
-    '    }\n' +
-    '\n' +
-    '    if (arg instanceof Date) {\n' +
-    '      return arg.toISOString();\n' +
-    '    }\n' +
-    '\n' +
-    '    if (arg instanceof RegExp) {\n' +
-    '      return arg.toString();\n' +
-    '    }\n' +
-    '\n' +
-    "    if (typeof ArrayBuffer !== 'undefined') {\n" +
-    '      if (ArrayBuffer.isView && ArrayBuffer.isView(arg)) {\n' +
-    '        return formatArrayBufferView(arg);\n' +
-    '      }\n' +
-    '      if (arg instanceof ArrayBuffer) {\n' +
-    "        return '[ArrayBuffer(' + arg.byteLength + ')]';\n" +
-    '      }\n' +
-    '    }\n' +
-    '\n' +
-    "    if (typeof SharedArrayBuffer !== 'undefined' && arg instanceof SharedArrayBuffer) {\n" +
-    "      return '[SharedArrayBuffer(' + arg.byteLength + ')]';\n" +
-    '    }\n' +
-    '\n' +
-    '    if (depth >= MAX_DEPTH) {\n' +
-    "      return '[MaxDepth]';\n" +
-    '    }\n' +
-    '\n' +
-    '    if (seen.indexOf(arg) !== -1) {\n' +
-    "      return '[Circular]';\n" +
-    '    }\n' +
-    '\n' +
-    '    seen.push(arg);\n' +
-    '\n' +
-    '    if (Array.isArray(arg)) {\n' +
-    '      var arrayResult = [];\n' +
-    '      var arrayLength = Math.min(arg.length, MAX_ARRAY_LEN);\n' +
-    '      for (var arrayIndex = 0; arrayIndex < arrayLength; arrayIndex++) {\n' +
-    '        arrayResult.push(serializeConsoleArg(arg[arrayIndex], seen, depth + 1));\n' +
-    '      }\n' +
-    '      if (arg.length > MAX_ARRAY_LEN) {\n' +
-    "        arrayResult.push('... (' + (arg.length - MAX_ARRAY_LEN) + ' more)');\n" +
-    '      }\n' +
-    '      seen.pop();\n' +
-    '      return arrayResult;\n' +
-    '    }\n' +
-    '\n' +
-    '    var objectResult = {};\n' +
-    '    var keys = Object.keys(arg);\n' +
-    '    var keyLength = Math.min(keys.length, MAX_OBJECT_KEYS);\n' +
-    '    for (var keyIndex = 0; keyIndex < keyLength; keyIndex++) {\n' +
-    '      var key = keys[keyIndex];\n' +
-    '      try {\n' +
-    '        objectResult[key] = serializeConsoleArg(arg[key], seen, depth + 1);\n' +
-    '      } catch (error) {\n' +
-    "        objectResult[key] = '[Thrown: ' + String(error) + ']';\n" +
-    '      }\n' +
-    '    }\n' +
-    '    if (keys.length > MAX_OBJECT_KEYS) {\n' +
-    "      objectResult['...'] = '(' + (keys.length - MAX_OBJECT_KEYS) + ' more keys)';\n" +
-    '    }\n' +
-    '    seen.pop();\n' +
-    '    return objectResult;\n' +
-    '  }\n' +
-    '\n' +
-    '  // Override global console methods\n' +
-    '  for (var j = 0; j < CONSOLE_LEVELS.length; j++) {\n' +
-    '    (function(level) {\n' +
-    '      var original = originalConsole[level];\n' +
-    '      console[level] = function() {\n' +
-    '        var args = Array.prototype.slice.call(arguments);\n' +
-    '        \n' +
-    '        // Always call original first so logs appear normally\n' +
-    '        original.apply(console, args);\n' +
-    '        \n' +
-    '        // Skip our own TSD Console Pipe logs to avoid recursion/noise\n' +
-    "        if (args.length > 0 && typeof args[0] === 'string' && \n" +
-    "            (args[0].indexOf('[TSD Console Pipe]') !== -1 || \n" +
-    "             args[0].indexOf('[@tanstack/devtools') !== -1)) {\n" +
-    '          return;\n' +
-    '        }\n' +
-    '\n' +
-    '        // Vite 8 `server.forwardConsole` prints browser console calls in the\n' +
-    '        // terminal as "<time> [vite] (client) [console.<level>] ...". Sending\n' +
-    '        // those back to the browser as server logs makes the browser log them\n' +
-    '        // again, and Vite forwards them again, without end.\n' +
-    "        if (isServer && args.length > 0 && typeof args[0] === 'string' &&\n" +
-    '            /\\[vite\\].*\\(client\\).*\\[console\\.[a-z]+\\] /.test(args[0])) {\n' +
-    '          return;\n' +
-    '        }\n' +
-    '\n' +
-    '        var safeArgs = args.map(function(arg) {\n' +
-    '          try {\n' +
-    '            return serializeConsoleArg(arg, [], 0);\n' +
-    '          } catch (e) {\n' +
-    '            return String(arg);\n' +
-    '          }\n' +
-    '        });\n' +
-    '\n' +
-    '        var entry = {\n' +
-    '          level: level,\n' +
-    '          args: safeArgs,\n' +
-    "          source: isServer ? 'server' : 'client',\n" +
-    '          timestamp: Date.now(),\n' +
-    '        };\n' +
-    '        \n' +
-    '        addToBatch(entry);\n' +
-    '      };\n' +
-    '    })(CONSOLE_LEVELS[j]);\n' +
-    '  }\n' +
-    '\n' +
-    '  // CLIENT ONLY: Listen for server console logs via SSE\n' +
-    '  if (!isServer) {\n' +
-    '    // Transform server log args - strip ANSI codes and convert source paths to clickable URLs\n' +
-    '    function transformServerLogArgs(args) {\n' +
-    '      var escChar = String.fromCharCode(27);\n' +
-    '      var transformed = [];\n' +
-    '      \n' +
-    '      for (var k = 0; k < args.length; k++) {\n' +
-    '        var arg = args[k];\n' +
-    "        if (typeof arg === 'string') {\n" +
-    '          // Strip ANSI escape sequences (ESC[...m patterns)\n' +
-    '          var cleaned = arg;\n' +
-    '          // Remove ESC character followed by [...m] - need to build regex dynamically\n' +
-    '          while (cleaned.indexOf(escChar) !== -1) {\n' +
-    "            cleaned = cleaned.split(escChar).join('');\n" +
-    '          }\n' +
-    '          // Also remove any leftover bracket codes like [35m\n' +
-    "          cleaned = cleaned.replace(/\\[[0-9;]*m/g, '');\n" +
-    '          \n' +
-    '          // Transform source paths to clickable URLs\n' +
-    '          // Match patterns like /src/components/Header.tsx:17:3\n' +
-    '          var sourceRegex = /(\\/[^\\s]+:\\d+:\\d+)/g;\n' +
-    '          cleaned = cleaned.replace(sourceRegex, function(match) {\n' +
-    "            return window.location.origin + '/__tsd/open-source?source=' + encodeURIComponent(match);\n" +
-    '          });\n' +
-    '          \n' +
-    '          if (cleaned.trim()) {\n' +
-    '            transformed.push(cleaned);\n' +
-    '          }\n' +
-    '        } else {\n' +
-    '          transformed.push(arg);\n' +
-    '        }\n' +
-    '      }\n' +
-    '      \n' +
-    '      return transformed;\n' +
-    '    }\n' +
-    '\n' +
-    "    var eventSource = new EventSource('/__tsd/console-pipe/sse');\n" +
-    '    \n' +
-    '    eventSource.onmessage = function(event) {\n' +
-    '      try {\n' +
-    '        var data = JSON.parse(event.data);\n' +
-    '        if (data.entries) {\n' +
-    '          for (var m = 0; m < data.entries.length; m++) {\n' +
-    '            var entry = data.entries[m];\n' +
-    '            var transformedArgs = transformServerLogArgs(entry.args);\n' +
-    "            var prefix = '%c[Server]%c';\n" +
-    "            var prefixStyle = 'color: #9333ea; font-weight: bold;';\n" +
-    "            var resetStyle = 'color: inherit;';\n" +
-    '            var logMethod = originalConsole[entry.level] || originalConsole.log;\n' +
-    '            logMethod.apply(console, [prefix, prefixStyle, resetStyle].concat(transfor'... 3796 more characters,
-  frame: '416 |          <HeadContent />\n' +
-    '417 |        </head>\n' +
-    '418 |  <<<<<<< HEAD\n' +
-    '    |   ^\n' +
-    '419 |        <body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(79,184,178,0.24)]">\n' +
-    '420 |          {/* Without a publishable key ClerkProvider throws, so fall back to plain children. */}',
-  runnerError: Error: RunnerError
-      at file:///bundle/workers/runner-worker/index.js:100:4,
-  remote: true
-}
-9:31:46 PM [vite] (client) [console.error] [vite] Failed to reload /src/components/ThemeToggle.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-9:31:46 PM [vite] Internal server error: Unexpected token (418:1)
-  Plugin: tanstack-router:code-splitter:compile-reference-file
-  File: D:/dev/cabs/apps/web/src/routes/__root.tsx:418:1
-  416 |          <HeadContent />
-  417 |        </head>
-  418 |  <<<<<<< HEAD
-      |   ^
-  419 |        <body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(79,184,178,0.24)]">
-  420 |          {/* Without a publishable key ClerkProvider throws, so fall back to plain children. */}
-      at constructor (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:369:19)
-      at TypeScriptParserMixin.raise (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:6613:19)
-      at TypeScriptParserMixin.unexpected (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:6633:16)
-      at TypeScriptParserMixin.jsxParseIdentifier (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4586:12)
-      at TypeScriptParserMixin.jsxParseNamespacedName (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4593:23)
-      at TypeScriptParserMixin.jsxParseElementName (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4602:21)
-      at TypeScriptParserMixin.jsxParseOpeningElementAt (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4678:22)
-      at TypeScriptParserMixin.jsxParseElementAt (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4703:33)
-      at TypeScriptParserMixin.jsxParseElementAt (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4715:32)
-      at TypeScriptParserMixin.jsxParseElement (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4766:17)
-9:31:46 PM [vite] (client) [console.error] [vite] Failed to reload /src/routes/__root.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-9:31:46 PM [vite] Internal server error: Unexpected token (418:1)
-  Plugin: tanstack-router:code-splitter:compile-reference-file
-  File: D:/dev/cabs/apps/web/src/routes/__root.tsx:418:1
-  416 |          <HeadContent />
-  417 |        </head>
-  418 |  <<<<<<< HEAD
-      |   ^
-  419 |        <body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(79,184,178,0.24)]">
-  420 |          {/* Without a publishable key ClerkProvider throws, so fall back to plain children. */}
-      at constructor (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:369:19)
-      at TypeScriptParserMixin.raise (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:6613:19)
-      at TypeScriptParserMixin.unexpected (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:6633:16)
-      at TypeScriptParserMixin.jsxParseIdentifier (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4586:12)
-      at TypeScriptParserMixin.jsxParseNamespacedName (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4593:23)
-      at TypeScriptParserMixin.jsxParseElementName (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4602:21)
-      at TypeScriptParserMixin.jsxParseOpeningElementAt (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4678:22)
-      at TypeScriptParserMixin.jsxParseElementAt (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4703:33)
-      at TypeScriptParserMixin.jsxParseElementAt (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4715:32)
-      at TypeScriptParserMixin.jsxParseElement (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4766:17)
-9:31:46 PM [vite] Internal server error: Unexpected token (418:1)
-  Plugin: tanstack-router:code-splitter:compile-reference-file
-  File: D:/dev/cabs/apps/web/src/routes/__root.tsx:418:1
-  416 |          <HeadContent />
-  417 |        </head>
-  418 |  <<<<<<< HEAD
-      |   ^
-  419 |        <body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(79,184,178,0.24)]">
-  420 |          {/* Without a publishable key ClerkProvider throws, so fall back to plain children. */}
-      at constructor (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:369:19)
-      at TypeScriptParserMixin.raise (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:6613:19)
-      at TypeScriptParserMixin.unexpected (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:6633:16)
-      at TypeScriptParserMixin.jsxParseIdentifier (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4586:12)
-      at TypeScriptParserMixin.jsxParseNamespacedName (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4593:23)
-      at TypeScriptParserMixin.jsxParseElementName (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4602:21)
-      at TypeScriptParserMixin.jsxParseOpeningElementAt (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4678:22)
-      at TypeScriptParserMixin.jsxParseElementAt (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4703:33)
-      at TypeScriptParserMixin.jsxParseElementAt (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4715:32)
-      at TypeScriptParserMixin.jsxParseElement (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4766:17)
-9:31:46 PM [vite] (client) [console.error] [vite] Failed to reload /src/routes/__root.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-9:31:46 PM [vite] Internal server error: Unexpected token (418:1)
-  Plugin: tanstack-router:code-splitter:compile-reference-file
-  File: D:/dev/cabs/apps/web/src/routes/__root.tsx:418:1
-  416 |          <HeadContent />
-  417 |        </head>
-  418 |  <<<<<<< HEAD
-      |   ^
-  419 |        <body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(79,184,178,0.24)]">
-  420 |          {/* Without a publishable key ClerkProvider throws, so fall back to plain children. */}
-      at constructor (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:369:19)
-      at TypeScriptParserMixin.raise (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:6613:19)
-      at TypeScriptParserMixin.unexpected (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:6633:16)
-      at TypeScriptParserMixin.jsxParseIdentifier (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4586:12)
-      at TypeScriptParserMixin.jsxParseNamespacedName (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4593:23)
-      at TypeScriptParserMixin.jsxParseElementName (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4602:21)
-      at TypeScriptParserMixin.jsxParseOpeningElementAt (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4678:22)
-      at TypeScriptParserMixin.jsxParseElementAt (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4703:33)
-      at TypeScriptParserMixin.jsxParseElementAt (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4715:32)
-      at TypeScriptParserMixin.jsxParseElement (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4766:17)
-SyntaxError: Unexpected token (418:1)
-    at file:///bundle/workers/runner-worker/index.js:100:4 {
-  code: 'BABEL_PARSER_SYNTAX_ERROR',
-  reasonCode: 'UnexpectedToken',
-  loc: { line: 418, column: 1, index: 12904 },
-  pos: 12904,
-  plugin: 'tanstack-router:code-splitter:compile-reference-file',
-  hook: 'transform',
-  id: 'D:/dev/cabs/apps/web/src/routes/__root.tsx',
-  pluginCode: '\n' +
-    ';(function __tsdConsolePipe() {\n' +
-    '  // Detect environment\n' +
-    "  var isServer = typeof window === 'undefined';\n" +
-    "  var envKey = isServer ? '__TSD_SERVER_CONSOLE_PIPE_INITIALIZED__' : '__TSD_CONSOLE_PIPE_INITIALIZED__';\n" +
-    '  var globalObj = isServer ? globalThis : window;\n' +
-    '  \n' +
-    '  // Only run once per environment\n' +
-    '  if (globalObj[envKey]) return;\n' +
-    '  globalObj[envKey] = true;\n' +
-    '\n' +
-    '  var CONSOLE_LEVELS = ["log","warn","error","info","debug"];\n' +
-    '  var VITE_SERVER_URL = "http://localhost:3001";\n' +
-    '\n' +
-    '  // Store original console methods before we override them\n' +
-    '  var originalConsole = {};\n' +
-    '  for (var i = 0; i < CONSOLE_LEVELS.length; i++) {\n' +
-    '    var level = CONSOLE_LEVELS[i];\n' +
-    '    originalConsole[level] = console[level].bind(console);\n' +
-    '  }\n' +
-    '\n' +
-    '  // Simple inline batcher implementation\n' +
-    '  var batchedEntries = [];\n' +
-    '  var batchTimeout = null;\n' +
-    '  var BATCH_WAIT = isServer ? 50 : 100;\n' +
-    '  var BATCH_MAX_SIZE = isServer ? 20 : 50;\n' +
-    '\n' +
-    '  function flushBatch() {\n' +
-    '    if (batchedEntries.length === 0) return;\n' +
-    '    \n' +
-    '    var entries = batchedEntries;\n' +
-    '    batchedEntries = [];\n' +
-    '    batchTimeout = null;\n' +
-    '    \n' +
-    '    // Determine endpoint based on environment\n' +
-    '    var endpoint = isServer \n' +
-    "      ? VITE_SERVER_URL + '/__tsd/console-pipe/server'\n" +
-    "      : '/__tsd/console-pipe';\n" +
-    '    \n' +
-    '    // Send to Vite server via fetch\n' +
-    '    fetch(endpoint, {\n' +
-    "      method: 'POST',\n" +
-    "      headers: { 'Content-Type': 'application/json' },\n" +
-    '      body: JSON.stringify({ entries: entries }),\n' +
-    '    }).catch(function( ) {\n' +
-    '     // Swallow errors  \n' +
-    '    });\n' +
-    '  }\n' +
-    '\n' +
-    '  function addToBatch(entry) {\n' +
-    '    batchedEntries.push(entry);\n' +
-    '    \n' +
-    '    if (batchedEntries.length >= BATCH_MAX_SIZE) {\n' +
-    '      if (batchTimeout) {\n' +
-    '        clearTimeout(batchTimeout);\n' +
-    '        batchTimeout = null;\n' +
-    '      }\n' +
-    '      flushBatch();\n' +
-    '    } else if (!batchTimeout) {\n' +
-    '      batchTimeout = setTimeout(flushBatch, BATCH_WAIT);\n' +
-    '    }\n' +
-    '  }\n' +
-    '\n' +
-    '  var MAX_DEPTH = 6;\n' +
-    '  var MAX_ARRAY_LEN = 100;\n' +
-    '  var MAX_OBJECT_KEYS = 100;\n' +
-    '  var MAX_STRING_LENGTH = 10000;\n' +
-    '\n' +
-    '  function truncateString(value) {\n' +
-    '    if (value.length <= MAX_STRING_LENGTH) return value;\n' +
-    "    return value.slice(0, MAX_STRING_LENGTH) + '... (' + (value.length - MAX_STRING_LENGTH) + ' more chars)';\n" +
-    '  }\n' +
-    '\n' +
-    '  function formatDomElement(element) {\n' +
-    "    var tagName = element.tagName ? element.tagName.toLowerCase() : 'element';\n" +
-    "    var output = '<' + tagName;\n" +
-    "    var attrs = ['id', 'class', 'name', 'type', 'role', 'aria-label', 'data-testid'];\n" +
-    '\n' +
-    '    for (var attrIndex = 0; attrIndex < attrs.length; attrIndex++) {\n' +
-    '      var attrName = attrs[attrIndex];\n' +
-    '      var attrValue = element.getAttribute && element.getAttribute(attrName);\n' +
-    '      if (attrValue) {\n' +
-    `        output += ' ' + attrName + '="' + truncateString(String(attrValue)).replace(/"/g, '&quot;') + '"';\n` +
-    '      }\n' +
-    '    }\n' +
-    '\n' +
-    "    return output + '>';\n" +
-    '  }\n' +
-    '\n' +
-    '  function getObjectTypeName(arg) {\n' +
-    "    return arg && arg.constructor && arg.constructor.name ? arg.constructor.name : 'Object';\n" +
-    '  }\n' +
-    '\n' +
-    '  function formatArrayBufferView(arg) {\n' +
-    "    var length = typeof arg.length === 'number' ? arg.length : arg.byteLength;\n" +
-    "    return '[' + getObjectTypeName(arg) + '(' + length + ')]';\n" +
-    '  }\n' +
-    '\n' +
-    '  function serializeConsoleArg(arg, seen, depth) {\n' +
-    '    if (depth === undefined) depth = 0;\n' +
-    "    if (arg === undefined) return 'undefined';\n" +
-    '    if (arg === null) return null;\n' +
-    '\n' +
-    '    var argType = typeof arg;\n' +
-    '\n' +
-    "    if (argType === 'function') return '[Function' + (arg.name ? ': ' + arg.name : '') + ']';\n" +
-    "    if (argType === 'symbol') return arg.toString();\n" +
-    "    if (argType === 'bigint') return arg.toString() + 'n';\n" +
-    "    if (argType === 'string') return truncateString(arg);\n" +
-    "    if (argType !== 'object') return arg;\n" +
-    '\n' +
-    '    if (!isServer) {\n' +
-    '      if (\n' +
-    '        arg.nodeType === 1 &&\n' +
-    "        typeof arg.tagName === 'string' &&\n" +
-    "        typeof arg.getAttribute === 'function'\n" +
-    '      ) {\n' +
-    '        return formatDomElement(arg);\n' +
-    '      }\n' +
-    '      if (arg.nodeType === 9) {\n' +
-    "        return '[Document]';\n" +
-    '      }\n' +
-    "      if (typeof Window !== 'undefined' && arg instanceof Window) {\n" +
-    "        return '[Window]';\n" +
-    '      }\n' +
-    "      if (typeof Event !== 'undefined' && arg instanceof Event) {\n" +
-    '        return {\n' +
-    '          type: arg.type,\n' +
-    '          target: serializeConsoleArg(arg.target, seen, depth + 1),\n' +
-    '          currentTarget: serializeConsoleArg(arg.currentTarget, seen, depth + 1),\n' +
-    '          defaultPrevented: arg.defaultPrevented,\n' +
-    '        };\n' +
-    '      }\n' +
-    "      if (typeof Node !== 'undefined' && arg instanceof Node) {\n" +
-    "        return '[Node: ' + arg.nodeName + ']';\n" +
-    '      }\n' +
-    '    }\n' +
-    '\n' +
-    '    if (arg instanceof Error) {\n' +
-    '      return {\n' +
-    '        name: arg.name,\n' +
-    '        message: truncateString(arg.message),\n' +
-    '        stack: arg.stack ? truncateString(arg.stack) : arg.stack,\n' +
-    '      };\n' +
-    '    }\n' +
-    '\n' +
-    '    if (arg instanceof Date) {\n' +
-    '      return arg.toISOString();\n' +
-    '    }\n' +
-    '\n' +
-    '    if (arg instanceof RegExp) {\n' +
-    '      return arg.toString();\n' +
-    '    }\n' +
-    '\n' +
-    "    if (typeof ArrayBuffer !== 'undefined') {\n" +
-    '      if (ArrayBuffer.isView && ArrayBuffer.isView(arg)) {\n' +
-    '        return formatArrayBufferView(arg);\n' +
-    '      }\n' +
-    '      if (arg instanceof ArrayBuffer) {\n' +
-    "        return '[ArrayBuffer(' + arg.byteLength + ')]';\n" +
-    '      }\n' +
-    '    }\n' +
-    '\n' +
-    "    if (typeof SharedArrayBuffer !== 'undefined' && arg instanceof SharedArrayBuffer) {\n" +
-    "      return '[SharedArrayBuffer(' + arg.byteLength + ')]';\n" +
-    '    }\n' +
-    '\n' +
-    '    if (depth >= MAX_DEPTH) {\n' +
-    "      return '[MaxDepth]';\n" +
-    '    }\n' +
-    '\n' +
-    '    if (seen.indexOf(arg) !== -1) {\n' +
-    "      return '[Circular]';\n" +
-    '    }\n' +
-    '\n' +
-    '    seen.push(arg);\n' +
-    '\n' +
-    '    if (Array.isArray(arg)) {\n' +
-    '      var arrayResult = [];\n' +
-    '      var arrayLength = Math.min(arg.length, MAX_ARRAY_LEN);\n' +
-    '      for (var arrayIndex = 0; arrayIndex < arrayLength; arrayIndex++) {\n' +
-    '        arrayResult.push(serializeConsoleArg(arg[arrayIndex], seen, depth + 1));\n' +
-    '      }\n' +
-    '      if (arg.length > MAX_ARRAY_LEN) {\n' +
-    "        arrayResult.push('... (' + (arg.length - MAX_ARRAY_LEN) + ' more)');\n" +
-    '      }\n' +
-    '      seen.pop();\n' +
-    '      return arrayResult;\n' +
-    '    }\n' +
-    '\n' +
-    '    var objectResult = {};\n' +
-    '    var keys = Object.keys(arg);\n' +
-    '    var keyLength = Math.min(keys.length, MAX_OBJECT_KEYS);\n' +
-    '    for (var keyIndex = 0; keyIndex < keyLength; keyIndex++) {\n' +
-    '      var key = keys[keyIndex];\n' +
-    '      try {\n' +
-    '        objectResult[key] = serializeConsoleArg(arg[key], seen, depth + 1);\n' +
-    '      } catch (error) {\n' +
-    "        objectResult[key] = '[Thrown: ' + String(error) + ']';\n" +
-    '      }\n' +
-    '    }\n' +
-    '    if (keys.length > MAX_OBJECT_KEYS) {\n' +
-    "      objectResult['...'] = '(' + (keys.length - MAX_OBJECT_KEYS) + ' more keys)';\n" +
-    '    }\n' +
-    '    seen.pop();\n' +
-    '    return objectResult;\n' +
-    '  }\n' +
-    '\n' +
-    '  // Override global console methods\n' +
-    '  for (var j = 0; j < CONSOLE_LEVELS.length; j++) {\n' +
-    '    (function(level) {\n' +
-    '      var original = originalConsole[level];\n' +
-    '      console[level] = function() {\n' +
-    '        var args = Array.prototype.slice.call(arguments);\n' +
-    '        \n' +
-    '        // Always call original first so logs appear normally\n' +
-    '        original.apply(console, args);\n' +
-    '        \n' +
-    '        // Skip our own TSD Console Pipe logs to avoid recursion/noise\n' +
-    "        if (args.length > 0 && typeof args[0] === 'string' && \n" +
-    "            (args[0].indexOf('[TSD Console Pipe]') !== -1 || \n" +
-    "             args[0].indexOf('[@tanstack/devtools') !== -1)) {\n" +
-    '          return;\n' +
-    '        }\n' +
-    '\n' +
-    '        // Vite 8 `server.forwardConsole` prints browser console calls in the\n' +
-    '        // terminal as "<time> [vite] (client) [console.<level>] ...". Sending\n' +
-    '        // those back to the browser as server logs makes the browser log them\n' +
-    '        // again, and Vite forwards them again, without end.\n' +
-    "        if (isServer && args.length > 0 && typeof args[0] === 'string' &&\n" +
-    '            /\\[vite\\].*\\(client\\).*\\[console\\.[a-z]+\\] /.test(args[0])) {\n' +
-    '          return;\n' +
-    '        }\n' +
-    '\n' +
-    '        var safeArgs = args.map(function(arg) {\n' +
-    '          try {\n' +
-    '            return serializeConsoleArg(arg, [], 0);\n' +
-    '          } catch (e) {\n' +
-    '            return String(arg);\n' +
-    '          }\n' +
-    '        });\n' +
-    '\n' +
-    '        var entry = {\n' +
-    '          level: level,\n' +
-    '          args: safeArgs,\n' +
-    "          source: isServer ? 'server' : 'client',\n" +
-    '          timestamp: Date.now(),\n' +
-    '        };\n' +
-    '        \n' +
-    '        addToBatch(entry);\n' +
-    '      };\n' +
-    '    })(CONSOLE_LEVELS[j]);\n' +
-    '  }\n' +
-    '\n' +
-    '  // CLIENT ONLY: Listen for server console logs via SSE\n' +
-    '  if (!isServer) {\n' +
-    '    // Transform server log args - strip ANSI codes and convert source paths to clickable URLs\n' +
-    '    function transformServerLogArgs(args) {\n' +
-    '      var escChar = String.fromCharCode(27);\n' +
-    '      var transformed = [];\n' +
-    '      \n' +
-    '      for (var k = 0; k < args.length; k++) {\n' +
-    '        var arg = args[k];\n' +
-    "        if (typeof arg === 'string') {\n" +
-    '          // Strip ANSI escape sequences (ESC[...m patterns)\n' +
-    '          var cleaned = arg;\n' +
-    '          // Remove ESC character followed by [...m] - need to build regex dynamically\n' +
-    '          while (cleaned.indexOf(escChar) !== -1) {\n' +
-    "            cleaned = cleaned.split(escChar).join('');\n" +
-    '          }\n' +
-    '          // Also remove any leftover bracket codes like [35m\n' +
-    "          cleaned = cleaned.replace(/\\[[0-9;]*m/g, '');\n" +
-    '          \n' +
-    '          // Transform source paths to clickable URLs\n' +
-    '          // Match patterns like /src/components/Header.tsx:17:3\n' +
-    '          var sourceRegex = /(\\/[^\\s]+:\\d+:\\d+)/g;\n' +
-    '          cleaned = cleaned.replace(sourceRegex, function(match) {\n' +
-    "            return window.location.origin + '/__tsd/open-source?source=' + encodeURIComponent(match);\n" +
-    '          });\n' +
-    '          \n' +
-    '          if (cleaned.trim()) {\n' +
-    '            transformed.push(cleaned);\n' +
-    '          }\n' +
-    '        } else {\n' +
-    '          transformed.push(arg);\n' +
-    '        }\n' +
-    '      }\n' +
-    '      \n' +
-    '      return transformed;\n' +
-    '    }\n' +
-    '\n' +
-    "    var eventSource = new EventSource('/__tsd/console-pipe/sse');\n" +
-    '    \n' +
-    '    eventSource.onmessage = function(event) {\n' +
-    '      try {\n' +
-    '        var data = JSON.parse(event.data);\n' +
-    '        if (data.entries) {\n' +
-    '          for (var m = 0; m < data.entries.length; m++) {\n' +
-    '            var entry = data.entries[m];\n' +
-    '            var transformedArgs = transformServerLogArgs(entry.args);\n' +
-    "            var prefix = '%c[Server]%c';\n" +
-    "            var prefixStyle = 'color: #9333ea; font-weight: bold;';\n" +
-    "            var resetStyle = 'color: inherit;';\n" +
-    '            var logMethod = originalConsole[entry.level] || originalConsole.log;\n' +
-    '            logMethod.apply(console, [prefix, prefixStyle, resetStyle].concat(transfor'... 3796 more characters,
-  frame: '416 |          <HeadContent />\n' +
-    '417 |        </head>\n' +
-    '418 |  <<<<<<< HEAD\n' +
-    '    |   ^\n' +
-    '419 |        <body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(79,184,178,0.24)]">\n' +
-    '420 |          {/* Without a publishable key ClerkProvider throws, so fall back to plain children. */}',
-  runnerError: Error: RunnerError
-      at file:///bundle/workers/runner-worker/index.js:100:4,
-  remote: true
-}
-9:31:47 PM [vite] Internal server error: JSONError { path: "D:/dev/cabs/apps/web\\package.json", message: "key must be a string at line 26 column 1", line: 26, column: 1 }
-  Plugin: builtin:vite-resolve
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async ResolveIdContext.resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8755:13)
-      at async resolveAgainstImporter (file:///D:/dev/cabs/node_modules/.bun/@tanstack+start-plugin-core@1.173.1+35b646ec97e031b8/node_modules/@tanstack/start-plugin-core/dist/esm/vite/import-protection-plugin/plugin.js:865:17)
-      at async ResolveIdContext.handler (file:///D:/dev/cabs/node_modules/.bun/@tanstack+start-plugin-core@1.173.1+35b646ec97e031b8/node_modules/@tanstack/start-plugin-core/dist/esm/vite/import-protection-plugin/plugin.js:924:25)
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async TransformPluginContext.resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8755:13)
-      at async resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27779:22)
-      at async file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27886:23
-      at async Promise.all (index 1)
-      at async TransformPluginContext.transform (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27859:4)
-9:31:47 PM [vite] (client) [console.error] [vite] Failed to reload /src/routes/activities/$activityId.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-[Client] [vite] css hot updated: /src/styles.css
-[Client] [vite] Failed to reload /src/components/Footer.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-[Client] [vite] css hot updated: /src/styles.css
-[Client] [vite] hot updated: /src/components/Footer.tsx
-[Client] [vite] css hot updated: /src/styles.css
-[Client] [vite] hot updated: /src/components/Header.tsx
+[2m9:37:56 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct[22m
+[2m9:37:56 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
 [Client] [vite] css hot updated: /src/styles.css
 [Client] [vite] css hot updated: /src/styles.css
-[Client] [vite] hot updated: /src/components/ThemeToggle.tsx
 [Client] [vite] css hot updated: /src/styles.css
-[Client] [vite] hot updated: /src/routes/__root.tsx
-[Client] [vite] css hot updated: /src/styles.css
-[Client] [vite] hot updated: /src/routes/__root.tsx
-[Client] [vite] css hot updated: /src/styles.css
-[Client] [vite] hot updated: /src/routes/activities/$activityId.tsx
-[Client] [vite] css hot updated: /src/styles.css
-[Client] [vite] Failed to reload /src/components/Header.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-[Client] [vite] Failed to reload /src/components/ThemeToggle.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-[Client] [vite] Failed to reload /src/routes/__root.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-[Client] [vite] Failed to reload /src/routes/__root.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-[Client] [vite] Failed to reload /src/routes/activities/$activityId.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-9:31:47 PM [vite] Internal server error: JSONError { path: "D:/dev/cabs/apps/web\\package.json", message: "key must be a string at line 26 column 1", line: 26, column: 1 }
-  Plugin: builtin:vite-resolve
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async ResolveIdContext.resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8755:13)
-      at async resolveAgainstImporter (file:///D:/dev/cabs/node_modules/.bun/@tanstack+start-plugin-core@1.173.1+35b646ec97e031b8/node_modules/@tanstack/start-plugin-core/dist/esm/vite/import-protection-plugin/plugin.js:865:17)
-      at async ResolveIdContext.handler (file:///D:/dev/cabs/node_modules/.bun/@tanstack+start-plugin-core@1.173.1+35b646ec97e031b8/node_modules/@tanstack/start-plugin-core/dist/esm/vite/import-protection-plugin/plugin.js:924:25)
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async TransformPluginContext.resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8755:13)
-      at async resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27779:22)
-      at async file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27886:23
-      at async Promise.all (index 0)
-      at async TransformPluginContext.transform (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27859:4)
-9:31:47 PM [vite] (client) [console.error] [vite] Failed to reload /src/routes/index.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-9:31:47 PM [vite] Internal server error: JSONError { path: "D:/dev/cabs/apps/web\\package.json", message: "key must be a string at line 26 column 1", line: 26, column: 1 }
-  Plugin: builtin:vite-resolve
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async ResolveIdContext.resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8755:13)
-      at async resolveAgainstImporter (file:///D:/dev/cabs/node_modules/.bun/@tanstack+start-plugin-core@1.173.1+35b646ec97e031b8/node_modules/@tanstack/start-plugin-core/dist/esm/vite/import-protection-plugin/plugin.js:865:17)
-      at async ResolveIdContext.handler (file:///D:/dev/cabs/node_modules/.bun/@tanstack+start-plugin-core@1.173.1+35b646ec97e031b8/node_modules/@tanstack/start-plugin-core/dist/esm/vite/import-protection-plugin/plugin.js:924:25)
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async TransformPluginContext.resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8755:13)
-      at async resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27779:22)
-      at async file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27886:23
-      at async Promise.all (index 1)
-      at async TransformPluginContext.transform (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27859:4)
-9:31:47 PM [vite] Internal server error: JSONError { path: "D:/dev/cabs/apps/web\\package.json", message: "key must be a string at line 26 column 1", line: 26, column: 1 }
-  Plugin: builtin:vite-resolve
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async ResolveIdContext.resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8755:13)
-      at async resolveAgainstImporter (file:///D:/dev/cabs/node_modules/.bun/@tanstack+start-plugin-core@1.173.1+35b646ec97e031b8/node_modules/@tanstack/start-plugin-core/dist/esm/vite/import-protection-plugin/plugin.js:865:17)
-      at async ResolveIdContext.handler (file:///D:/dev/cabs/node_modules/.bun/@tanstack+start-plugin-core@1.173.1+35b646ec97e031b8/node_modules/@tanstack/start-plugin-core/dist/esm/vite/import-protection-plugin/plugin.js:924:25)
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async TransformPluginContext.resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8755:13)
-      at async resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27779:22)
-      at async file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27886:23
-      at async Promise.all (index 0)
-      at async TransformPluginContext.transform (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27859:4)
-9:31:47 PM [vite] (client) [console.error] [vite] Failed to reload /src/routes/index.tsx?tsr-split=component. This could be due to syntax errors or importing non-existent modules. (see errors above)
-9:31:47 PM [vite] Internal server error: JSONError { path: "D:/dev/cabs/apps/web\\package.json", message: "key must be a string at line 26 column 1", line: 26, column: 1 }
-  Plugin: builtin:vite-resolve
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async ResolveIdContext.resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8755:13)
-      at async resolveAgainstImporter (file:///D:/dev/cabs/node_modules/.bun/@tanstack+start-plugin-core@1.173.1+35b646ec97e031b8/node_modules/@tanstack/start-plugin-core/dist/esm/vite/import-protection-plugin/plugin.js:865:17)
-      at async ResolveIdContext.handler (file:///D:/dev/cabs/node_modules/.bun/@tanstack+start-plugin-core@1.173.1+35b646ec97e031b8/node_modules/@tanstack/start-plugin-core/dist/esm/vite/import-protection-plugin/plugin.js:924:25)
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async TransformPluginContext.resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8755:13)
-      at async resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27779:22)
-      at async file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27886:23
-      at async Promise.all (index 0)
-      at async TransformPluginContext.transform (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27859:4)
-9:31:47 PM [vite] Internal server error: Unexpected token (3:0)
-  Plugin: tanstack-router:code-splitter:compile-reference-file
-  File: D:/dev/cabs/apps/web/src/routes/me.tsx:3:0
-  1  |  import { createFileRoute } from '@tanstack/react-router'
-  2  |  
-  3  |  <<<<<<< HEAD
-     |  ^
-  4  |  import { requireSignedIn } from '#/lib/auth-guard'
-  5  |  
-      at constructor (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:369:19)
-      at TypeScriptParserMixin.raise (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:6613:19)
-      at TypeScriptParserMixin.unexpected (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:6633:16)
-      at TypeScriptParserMixin.parseExprAtom (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:8436:22)
-      at TypeScriptParserMixin.parseExprAtom (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4781:20)
-      at TypeScriptParserMixin.parseExprSubscripts (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:8058:23)
-      at TypeScriptParserMixin.parseUpdate (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:8043:21)
-      at TypeScriptParserMixin.parseMaybeUnary (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:8023:23)
-      at TypeScriptParserMixin.parseMaybeUnary (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:13901:18)
-      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:7860:61)
-9:31:47 PM [vite] (client) [console.error] [vite] Failed to reload /src/routes/me.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-9:31:47 PM [vite] Internal server error: Unexpected token (3:0)
-  Plugin: tanstack-router:code-splitter:compile-reference-file
-  File: D:/dev/cabs/apps/web/src/routes/activities/new.tsx:3:0
-  1  |  import { createFileRoute } from '@tanstack/react-router'
-  2  |  
-  3  |  <<<<<<< HEAD
-     |  ^
-  4  |  import { requireSignedIn } from '#/lib/auth-guard'
-  5  |  
-      at constructor (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:369:19)
-      at TypeScriptParserMixin.raise (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:6613:19)
-      at TypeScriptParserMixin.unexpected (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:6633:16)
-      at TypeScriptParserMixin.parseExprAtom (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:8436:22)
-      at TypeScriptParserMixin.parseExprAtom (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4781:20)
-      at TypeScriptParserMixin.parseExprSubscripts (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:8058:23)
-      at TypeScriptParserMixin.parseUpdate (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:8043:21)
-      at TypeScriptParserMixin.parseMaybeUnary (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:8023:23)
-      at TypeScriptParserMixin.parseMaybeUnary (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:13901:18)
-      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:7860:61)
-9:31:47 PM [vite] (client) [console.error] [vite] Failed to reload /src/routes/activities/new.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-9:31:47 PM [vite] Internal server error: Unexpected token (3:0)
-  Plugin: tanstack-router:code-splitter:compile-reference-file
-  File: D:/dev/cabs/apps/web/src/routes/activities/new.tsx:3:0
-  1  |  import { createFileRoute } from '@tanstack/react-router'
-  2  |  
-  3  |  <<<<<<< HEAD
-     |  ^
-  4  |  import { requireSignedIn } from '#/lib/auth-guard'
-  5  |  
-      at constructor (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:369:19)
-      at TypeScriptParserMixin.raise (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:6613:19)
-      at TypeScriptParserMixin.unexpected (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:6633:16)
-      at TypeScriptParserMixin.parseExprAtom (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:8436:22)
-      at TypeScriptParserMixin.parseExprAtom (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4781:20)
-      at TypeScriptParserMixin.parseExprSubscripts (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:8058:23)
-      at TypeScriptParserMixin.parseUpdate (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:8043:21)
-      at TypeScriptParserMixin.parseMaybeUnary (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:8023:23)
-      at TypeScriptParserMixin.parseMaybeUnary (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:13901:18)
-      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:7860:61)
-9:31:47 PM [vite] Internal server error: JSONError { path: "D:/dev/cabs/apps/web\\package.json", message: "key must be a string at line 26 column 1", line: 26, column: 1 }
-  Plugin: builtin:vite-resolve
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async ResolveIdContext.resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8755:13)
-      at async resolveAgainstImporter (file:///D:/dev/cabs/node_modules/.bun/@tanstack+start-plugin-core@1.173.1+35b646ec97e031b8/node_modules/@tanstack/start-plugin-core/dist/esm/vite/import-protection-plugin/plugin.js:865:17)
-      at async ResolveIdContext.handler (file:///D:/dev/cabs/node_modules/.bun/@tanstack+start-plugin-core@1.173.1+35b646ec97e031b8/node_modules/@tanstack/start-plugin-core/dist/esm/vite/import-protection-plugin/plugin.js:924:25)
-      at async EnvironmentPluginContainer.resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8504:19)
-      at async TransformPluginContext.resolve (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8755:13)
-      at async resolveId (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27779:22)
-      at async file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27886:23
-      at async Promise.all (index 0)
-      at async TransformPluginContext.transform (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:27859:4)
-[Client] [vite] Failed to reload /src/routes/index.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-[Client] [vite] hot updated: /src/routes/index.tsx
-[Client] [vite] Failed to reload /src/routes/index.tsx?tsr-split=component. This could be due to syntax errors or importing non-existent modules. (see errors above)
-[Client] [vite] hot updated: /src/routes/index.tsx?tsr-split=component
-[Client] [vite] css hot updated: /src/styles.css
-[Client] [vite] Failed to reload /src/routes/me.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-[Client] [vite] hot updated: /src/routes/me.tsx
-[Client] [vite] css hot updated: /src/styles.css
-[Client] [vite] Failed to reload /src/routes/activities/new.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-[Client] [vite] hot updated: /src/routes/activities/new.tsx
-[2m9:31:57 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct[22m
-[2m9:31:57 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[2m9:31:57 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct[22m
 [vite] hot updated: virtual:cloudflare/worker-entry
-[Client] [vite] css hot updated: /src/styles.css
-[Client] [vite] css hot updated: /src/styles.css
-Error: Error transforming route file D:/dev/cabs/apps/web/src/routes/me.tsx: SyntaxError: Unexpected token (3:0),Error transforming route file D:/dev/cabs/apps/web/src/routes/activities/new.tsx: SyntaxError: Unexpected token (3:0)
-    at file:///D:/dev/cabs/node_modules/.bun/@tanstack+router-generator@1.169.1+2b91fc17bf64bdfd/node_modules/@tanstack/router-generator/dist/esm/generator.js:144:13
-    at async generate (file:///D:/dev/cabs/node_modules/.bun/@tanstack+router-plugin@1.170.1+35b646ec97e031b8/node_modules/@tanstack/router-plugin/dist/esm/core/router-generator-plugin.js:46:4)
-    at async PluginContext.watchChange (file:///D:/dev/cabs/node_modules/.bun/@tanstack+router-plugin@1.170.1+35b646ec97e031b8/node_modules/@tanstack/router-plugin/dist/esm/core/router-generator-plugin.js:56:4)
-    at async Promise.all (index 2)
-    at async EnvironmentPluginContainer.hookParallel (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8436:5)
-    at async EnvironmentPluginContainer.watchChange (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:8622:3)
-    at async Promise.all (index 0)
-    at async onFileChange (file:///D:/dev/cabs/node_modules/.bun/vite@8.4.2+a4041b8cd26d2744/node_modules/vite/dist/node/chunks/node.js:26085:3)
-[2m9:32:06 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct, /src/routes/__root.tsx[22m
-[2m9:32:06 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-9:32:06 PM [vite] Internal server error: Unexpected token (418:1)
-  Plugin: tanstack-router:code-splitter:compile-reference-file
-  File: D:/dev/cabs/apps/web/src/routes/__root.tsx:418:1
-  416 |          <HeadContent />
-  417 |        </head>
-  418 |  <<<<<<< HEAD
-      |   ^
-  419 |        <body className="antialiased [overflow-wrap:anywhere]">
-  420 |          {/* Without a publishable key ClerkProvider throws, so fall back to plain children. */}
-      at constructor (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:369:19)
-      at TypeScriptParserMixin.raise (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:6613:19)
-      at TypeScriptParserMixin.unexpected (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:6633:16)
-      at TypeScriptParserMixin.jsxParseIdentifier (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4586:12)
-      at TypeScriptParserMixin.jsxParseNamespacedName (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4593:23)
-      at TypeScriptParserMixin.jsxParseElementName (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4602:21)
-      at TypeScriptParserMixin.jsxParseOpeningElementAt (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4678:22)
-      at TypeScriptParserMixin.jsxParseElementAt (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4703:33)
-      at TypeScriptParserMixin.jsxParseElementAt (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4715:32)
-      at TypeScriptParserMixin.jsxParseElement (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4766:17)
-9:32:06 PM [vite] (client) [console.error] [vite] Failed to reload /src/routes/__root.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-9:32:06 PM [vite] Internal server error: Unexpected token (418:1)
-  Plugin: tanstack-router:code-splitter:compile-reference-file
-  File: D:/dev/cabs/apps/web/src/routes/__root.tsx:418:1
-  416 |          <HeadContent />
-  417 |        </head>
-  418 |  <<<<<<< HEAD
-      |   ^
-  419 |        <body className="antialiased [overflow-wrap:anywhere]">
-  420 |          {/* Without a publishable key ClerkProvider throws, so fall back to plain children. */}
-      at constructor (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:369:19)
-      at TypeScriptParserMixin.raise (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:6613:19)
-      at TypeScriptParserMixin.unexpected (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:6633:16)
-      at TypeScriptParserMixin.jsxParseIdentifier (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4586:12)
-      at TypeScriptParserMixin.jsxParseNamespacedName (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4593:23)
-      at TypeScriptParserMixin.jsxParseElementName (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4602:21)
-      at TypeScriptParserMixin.jsxParseOpeningElementAt (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4678:22)
-      at TypeScriptParserMixin.jsxParseElementAt (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4703:33)
-      at TypeScriptParserMixin.jsxParseElementAt (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4715:32)
-      at TypeScriptParserMixin.jsxParseElement (D:\dev\cabs\node_modules\.bun\@babel+parser@7.29.18\node_modules\@babel\parser\lib\index.js:4766:17)
-[vite] hot updated: virtual:cloudflare/worker-entry
-[Client] [vite] Failed to reload /src/routes/__root.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-[Client] [vite] hot updated: /src/routes/__root.tsx
-[Client] [vite] css hot updated: /src/styles.css
-[2m9:32:14 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct, /src/routes/me.tsx[22m
-[2m9:32:14 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[2m9:32:14 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct, /src/routes/activities/new.tsx[22m
-[2m9:32:14 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[2m9:32:14 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/routeTree.gen.ts[22m
-[2m9:32:14 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[vite] hot updated: virtual:cloudflare/worker-entry
-[vite] hot updated: virtual:cloudflare/worker-entry
-[vite] hot updated: virtual:cloudflare/worker-entry
-9:32:14 PM [vite] (client) [console.warn] [Server] Warning: A notFoundError was encountered on the route with ID "__root__", but a notFoundComponent option was not configured, nor was a router level defaultNotFoundComponent configured. Consider configuring at least one of these to avoid TanStack Router's overly generic defaultNotFoundComponent (<p>Not Found</p>)
-9:32:14 PM [vite] (client) [console.error] [Server] { name: "SyntaxError", message: "Unexpected token (418:1)", stack: "SyntaxError: Unexpected token (418:1)\n    at file:///bundle/workers/runner-worker/index.js:100:4" }
-9:32:14 PM [vite] (client) [console.error] [Server] { name: "SyntaxError", message: "Unexpected token (418:1)", stack: "SyntaxError: Unexpected token (418:1)\n    at file:///bundle/workers/runner-worker/index.js:100:4" }
-[Client] [vite] css hot updated: /src/styles.css
-[2m9:32:15 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mdependencies optimized: [33m@base-ui/react/alert-dialog, @base-ui/react/tabs, class-variance-authority, cn[32m[39m
-[2m9:32:15 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32moptimized dependencies changed. reloading[39m
-9:32:15 PM [vite] (client) [console.error] [vite] Failed to reload /src/routes/me.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-[Client] [vite] Failed to reload /src/routes/me.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
-[Client] [vite] hot updated: /src/routes/me.tsx
-[Client] [vite] css hot updated: /src/styles.css
-[Client] [vite] hot updated: /src/routes/activities/new.tsx
-SyntaxError: Unexpected token (418:1)
-    at file:///bundle/workers/runner-worker/index.js:100:4 {
-  code: 'BABEL_PARSER_SYNTAX_ERROR',
-  reasonCode: 'UnexpectedToken',
-  loc: { line: 418, column: 1, index: 12904 },
-  pos: 12904,
-  plugin: 'tanstack-router:code-splitter:compile-reference-file',
-  hook: 'transform',
-  id: 'D:/dev/cabs/apps/web/src/routes/__root.tsx',
-  pluginCode: '\n' +
-    ';(function __tsdConsolePipe() {\n' +
-    '  // Detect environment\n' +
-    "  var isServer = typeof window === 'undefined';\n" +
-    "  var envKey = isServer ? '__TSD_SERVER_CONSOLE_PIPE_INITIALIZED__' : '__TSD_CONSOLE_PIPE_INITIALIZED__';\n" +
-    '  var globalObj = isServer ? globalThis : window;\n' +
-    '  \n' +
-    '  // Only run once per environment\n' +
-    '  if (globalObj[envKey]) return;\n' +
-    '  globalObj[envKey] = true;\n' +
-    '\n' +
-    '  var CONSOLE_LEVELS = ["log","warn","error","info","debug"];\n' +
-    '  var VITE_SERVER_URL = "http://localhost:3001";\n' +
-    '\n' +
-    '  // Store original console methods before we override them\n' +
-    '  var originalConsole = {};\n' +
-    '  for (var i = 0; i < CONSOLE_LEVELS.length; i++) {\n' +
-    '    var level = CONSOLE_LEVELS[i];\n' +
-    '    originalConsole[level] = console[level].bind(console);\n' +
-    '  }\n' +
-    '\n' +
-    '  // Simple inline batcher implementation\n' +
-    '  var batchedEntries = [];\n' +
-    '  var batchTimeout = null;\n' +
-    '  var BATCH_WAIT = isServer ? 50 : 100;\n' +
-    '  var BATCH_MAX_SIZE = isServer ? 20 : 50;\n' +
-    '\n' +
-    '  function flushBatch() {\n' +
-    '    if (batchedEntries.length === 0) return;\n' +
-    '    \n' +
-    '    var entries = batchedEntries;\n' +
-    '    batchedEntries = [];\n' +
-    '    batchTimeout = null;\n' +
-    '    \n' +
-    '    // Determine endpoint based on environment\n' +
-    '    var endpoint = isServer \n' +
-    "      ? VITE_SERVER_URL + '/__tsd/console-pipe/server'\n" +
-    "      : '/__tsd/console-pipe';\n" +
-    '    \n' +
-    '    // Send to Vite server via fetch\n' +
-    '    fetch(endpoint, {\n' +
-    "      method: 'POST',\n" +
-    "      headers: { 'Content-Type': 'application/json' },\n" +
-    '      body: JSON.stringify({ entries: entries }),\n' +
-    '    }).catch(function( ) {\n' +
-    '     // Swallow errors  \n' +
-    '    });\n' +
-    '  }\n' +
-    '\n' +
-    '  function addToBatch(entry) {\n' +
-    '    batchedEntries.push(entry);\n' +
-    '    \n' +
-    '    if (batchedEntries.length >= BATCH_MAX_SIZE) {\n' +
-    '      if (batchTimeout) {\n' +
-    '        clearTimeout(batchTimeout);\n' +
-    '        batchTimeout = null;\n' +
-    '      }\n' +
-    '      flushBatch();\n' +
-    '    } else if (!batchTimeout) {\n' +
-    '      batchTimeout = setTimeout(flushBatch, BATCH_WAIT);\n' +
-    '    }\n' +
-    '  }\n' +
-    '\n' +
-    '  var MAX_DEPTH = 6;\n' +
-    '  var MAX_ARRAY_LEN = 100;\n' +
-    '  var MAX_OBJECT_KEYS = 100;\n' +
-    '  var MAX_STRING_LENGTH = 10000;\n' +
-    '\n' +
-    '  function truncateString(value) {\n' +
-    '    if (value.length <= MAX_STRING_LENGTH) return value;\n' +
-    "    return value.slice(0, MAX_STRING_LENGTH) + '... (' + (value.length - MAX_STRING_LENGTH) + ' more chars)';\n" +
-    '  }\n' +
-    '\n' +
-    '  function formatDomElement(element) {\n' +
-    "    var tagName = element.tagName ? element.tagName.toLowerCase() : 'element';\n" +
-    "    var output = '<' + tagName;\n" +
-    "    var attrs = ['id', 'class', 'name', 'type', 'role', 'aria-label', 'data-testid'];\n" +
-    '\n' +
-    '    for (var attrIndex = 0; attrIndex < attrs.length; attrIndex++) {\n' +
-    '      var attrName = attrs[attrIndex];\n' +
-    '      var attrValue = element.getAttribute && element.getAttribute(attrName);\n' +
-    '      if (attrValue) {\n' +
-    `        output += ' ' + attrName + '="' + truncateString(String(attrValue)).replace(/"/g, '&quot;') + '"';\n` +
-    '      }\n' +
-    '    }\n' +
-    '\n' +
-    "    return output + '>';\n" +
-    '  }\n' +
-    '\n' +
-    '  function getObjectTypeName(arg) {\n' +
-    "    return arg && arg.constructor && arg.constructor.name ? arg.constructor.name : 'Object';\n" +
-    '  }\n' +
-    '\n' +
-    '  function formatArrayBufferView(arg) {\n' +
-    "    var length = typeof arg.length === 'number' ? arg.length : arg.byteLength;\n" +
-    "    return '[' + getObjectTypeName(arg) + '(' + length + ')]';\n" +
-    '  }\n' +
-    '\n' +
-    '  function serializeConsoleArg(arg, seen, depth) {\n' +
-    '    if (depth === undefined) depth = 0;\n' +
-    "    if (arg === undefined) return 'undefined';\n" +
-    '    if (arg === null) return null;\n' +
-    '\n' +
-    '    var argType = typeof arg;\n' +
-    '\n' +
-    "    if (argType === 'function') return '[Function' + (arg.name ? ': ' + arg.name : '') + ']';\n" +
-    "    if (argType === 'symbol') return arg.toString();\n" +
-    "    if (argType === 'bigint') return arg.toString() + 'n';\n" +
-    "    if (argType === 'string') return truncateString(arg);\n" +
-    "    if (argType !== 'object') return arg;\n" +
-    '\n' +
-    '    if (!isServer) {\n' +
-    '      if (\n' +
-    '        arg.nodeType === 1 &&\n' +
-    "        typeof arg.tagName === 'string' &&\n" +
-    "        typeof arg.getAttribute === 'function'\n" +
-    '      ) {\n' +
-    '        return formatDomElement(arg);\n' +
-    '      }\n' +
-    '      if (arg.nodeType === 9) {\n' +
-    "        return '[Document]';\n" +
-    '      }\n' +
-    "      if (typeof Window !== 'undefined' && arg instanceof Window) {\n" +
-    "        return '[Window]';\n" +
-    '      }\n' +
-    "      if (typeof Event !== 'undefined' && arg instanceof Event) {\n" +
-    '        return {\n' +
-    '          type: arg.type,\n' +
-    '          target: serializeConsoleArg(arg.target, seen, depth + 1),\n' +
-    '          currentTarget: serializeConsoleArg(arg.currentTarget, seen, depth + 1),\n' +
-    '          defaultPrevented: arg.defaultPrevented,\n' +
-    '        };\n' +
-    '      }\n' +
-    "      if (typeof Node !== 'undefined' && arg instanceof Node) {\n" +
-    "        return '[Node: ' + arg.nodeName + ']';\n" +
-    '      }\n' +
-    '    }\n' +
-    '\n' +
-    '    if (arg instanceof Error) {\n' +
-    '      return {\n' +
-    '        name: arg.name,\n' +
-    '        message: truncateString(arg.message),\n' +
-    '        stack: arg.stack ? truncateString(arg.stack) : arg.stack,\n' +
-    '      };\n' +
-    '    }\n' +
-    '\n' +
-    '    if (arg instanceof Date) {\n' +
-    '      return arg.toISOString();\n' +
-    '    }\n' +
-    '\n' +
-    '    if (arg instanceof RegExp) {\n' +
-    '      return arg.toString();\n' +
-    '    }\n' +
-    '\n' +
-    "    if (typeof ArrayBuffer !== 'undefined') {\n" +
-    '      if (ArrayBuffer.isView && ArrayBuffer.isView(arg)) {\n' +
-    '        return formatArrayBufferView(arg);\n' +
-    '      }\n' +
-    '      if (arg instanceof ArrayBuffer) {\n' +
-    "        return '[ArrayBuffer(' + arg.byteLength + ')]';\n" +
-    '      }\n' +
-    '    }\n' +
-    '\n' +
-    "    if (typeof SharedArrayBuffer !== 'undefined' && arg instanceof SharedArrayBuffer) {\n" +
-    "      return '[SharedArrayBuffer(' + arg.byteLength + ')]';\n" +
-    '    }\n' +
-    '\n' +
-    '    if (depth >= MAX_DEPTH) {\n' +
-    "      return '[MaxDepth]';\n" +
-    '    }\n' +
-    '\n' +
-    '    if (seen.indexOf(arg) !== -1) {\n' +
-    "      return '[Circular]';\n" +
-    '    }\n' +
-    '\n' +
-    '    seen.push(arg);\n' +
-    '\n' +
-    '    if (Array.isArray(arg)) {\n' +
-    '      var arrayResult = [];\n' +
-    '      var arrayLength = Math.min(arg.length, MAX_ARRAY_LEN);\n' +
-    '      for (var arrayIndex = 0; arrayIndex < arrayLength; arrayIndex++) {\n' +
-    '        arrayResult.push(serializeConsoleArg(arg[arrayIndex], seen, depth + 1));\n' +
-    '      }\n' +
-    '      if (arg.length > MAX_ARRAY_LEN) {\n' +
-    "        arrayResult.push('... (' + (arg.length - MAX_ARRAY_LEN) + ' more)');\n" +
-    '      }\n' +
-    '      seen.pop();\n' +
-    '      return arrayResult;\n' +
-    '    }\n' +
-    '\n' +
-    '    var objectResult = {};\n' +
-    '    var keys = Object.keys(arg);\n' +
-    '    var keyLength = Math.min(keys.length, MAX_OBJECT_KEYS);\n' +
-    '    for (var keyIndex = 0; keyIndex < keyLength; keyIndex++) {\n' +
-    '      var key = keys[keyIndex];\n' +
-    '      try {\n' +
-    '        objectResult[key] = serializeConsoleArg(arg[key], seen, depth + 1);\n' +
-    '      } catch (error) {\n' +
-    "        objectResult[key] = '[Thrown: ' + String(error) + ']';\n" +
-    '      }\n' +
-    '    }\n' +
-    '    if (keys.length > MAX_OBJECT_KEYS) {\n' +
-    "      objectResult['...'] = '(' + (keys.length - MAX_OBJECT_KEYS) + ' more keys)';\n" +
-    '    }\n' +
-    '    seen.pop();\n' +
-    '    return objectResult;\n' +
-    '  }\n' +
-    '\n' +
-    '  // Override global console methods\n' +
-    '  for (var j = 0; j < CONSOLE_LEVELS.length; j++) {\n' +
-    '    (function(level) {\n' +
-    '      var original = originalConsole[level];\n' +
-    '      console[level] = function() {\n' +
-    '        var args = Array.prototype.slice.call(arguments);\n' +
-    '        \n' +
-    '        // Always call original first so logs appear normally\n' +
-    '        original.apply(console, args);\n' +
-    '        \n' +
-    '        // Skip our own TSD Console Pipe logs to avoid recursion/noise\n' +
-    "        if (args.length > 0 && typeof args[0] === 'string' && \n" +
-    "            (args[0].indexOf('[TSD Console Pipe]') !== -1 || \n" +
-    "             args[0].indexOf('[@tanstack/devtools') !== -1)) {\n" +
-    '          return;\n' +
-    '        }\n' +
-    '\n' +
-    '        // Vite 8 `server.forwardConsole` prints browser console calls in the\n' +
-    '        // terminal as "<time> [vite] (client) [console.<level>] ...". Sending\n' +
-    '        // those back to the browser as server logs makes the browser log them\n' +
-    '        // again, and Vite forwards them again, without end.\n' +
-    "        if (isServer && args.length > 0 && typeof args[0] === 'string' &&\n" +
-    '            /\\[vite\\].*\\(client\\).*\\[console\\.[a-z]+\\] /.test(args[0])) {\n' +
-    '          return;\n' +
-    '        }\n' +
-    '\n' +
-    '        var safeArgs = args.map(function(arg) {\n' +
-    '          try {\n' +
-    '            return serializeConsoleArg(arg, [], 0);\n' +
-    '          } catch (e) {\n' +
-    '            return String(arg);\n' +
-    '          }\n' +
-    '        });\n' +
-    '\n' +
-    '        var entry = {\n' +
-    '          level: level,\n' +
-    '          args: safeArgs,\n' +
-    "          source: isServer ? 'server' : 'client',\n" +
-    '          timestamp: Date.now(),\n' +
-    '        };\n' +
-    '        \n' +
-    '        addToBatch(entry);\n' +
-    '      };\n' +
-    '    })(CONSOLE_LEVELS[j]);\n' +
-    '  }\n' +
-    '\n' +
-    '  // CLIENT ONLY: Listen for server console logs via SSE\n' +
-    '  if (!isServer) {\n' +
-    '    // Transform server log args - strip ANSI codes and convert source paths to clickable URLs\n' +
-    '    function transformServerLogArgs(args) {\n' +
-    '      var escChar = String.fromCharCode(27);\n' +
-    '      var transformed = [];\n' +
-    '      \n' +
-    '      for (var k = 0; k < args.length; k++) {\n' +
-    '        var arg = args[k];\n' +
-    "        if (typeof arg === 'string') {\n" +
-    '          // Strip ANSI escape sequences (ESC[...m patterns)\n' +
-    '          var cleaned = arg;\n' +
-    '          // Remove ESC character followed by [...m] - need to build regex dynamically\n' +
-    '          while (cleaned.indexOf(escChar) !== -1) {\n' +
-    "            cleaned = cleaned.split(escChar).join('');\n" +
-    '          }\n' +
-    '          // Also remove any leftover bracket codes like [35m\n' +
-    "          cleaned = cleaned.replace(/\\[[0-9;]*m/g, '');\n" +
-    '          \n' +
-    '          // Transform source paths to clickable URLs\n' +
-    '          // Match patterns like /src/components/Header.tsx:17:3\n' +
-    '          var sourceRegex = /(\\/[^\\s]+:\\d+:\\d+)/g;\n' +
-    '          cleaned = cleaned.replace(sourceRegex, function(match) {\n' +
-    "            return window.location.origin + '/__tsd/open-source?source=' + encodeURIComponent(match);\n" +
-    '          });\n' +
-    '          \n' +
-    '          if (cleaned.trim()) {\n' +
-    '            transformed.push(cleaned);\n' +
-    '          }\n' +
-    '        } else {\n' +
-    '          transformed.push(arg);\n' +
-    '        }\n' +
-    '      }\n' +
-    '      \n' +
-    '      return transformed;\n' +
-    '    }\n' +
-    '\n' +
-    "    var eventSource = new EventSource('/__tsd/console-pipe/sse');\n" +
-    '    \n' +
-    '    eventSource.onmessage = function(event) {\n' +
-    '      try {\n' +
-    '        var data = JSON.parse(event.data);\n' +
-    '        if (data.entries) {\n' +
-    '          for (var m = 0; m < data.entries.length; m++) {\n' +
-    '            var entry = data.entries[m];\n' +
-    '            var transformedArgs = transformServerLogArgs(entry.args);\n' +
-    "            var prefix = '%c[Server]%c';\n" +
-    "            var prefixStyle = 'color: #9333ea; font-weight: bold;';\n" +
-    "            var resetStyle = 'color: inherit;';\n" +
-    '            var logMethod = originalConsole[entry.level] || originalConsole.log;\n' +
-    '            logMethod.apply(console, [prefix, prefixStyle, resetStyle].concat(transfor'... 3266 more characters,
-  frame: '416 |          <HeadContent />\n' +
-    '417 |        </head>\n' +
-    '418 |  <<<<<<< HEAD\n' +
-    '    |   ^\n' +
-    '419 |        <body className="antialiased [overflow-wrap:anywhere]">\n' +
-    '420 |          {/* Without a publishable key ClerkProvider throws, so fall back to plain children. */}',
-  runnerError: Error: RunnerError
-      at file:///bundle/workers/runner-worker/index.js:100:4,
-  remote: true
-}
-[2m9:32:51 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct, /src/components/Header.tsx[22m
-[2m9:32:51 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[2m9:32:51 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct, /src/routes/__root.tsx[22m
-[2m9:32:51 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[vite] hot updated: virtual:cloudflare/worker-entry
-[vite] hot updated: virtual:cloudflare/worker-entry
-[2m9:32:56 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct, /src/components/AuthButtons.tsx[22m
-[2m9:32:56 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[vite] hot updated: virtual:cloudflare/worker-entry
-[2m9:33:01 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct, /src/components/AuthButtons.tsx[22m
-[2m9:33:01 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[2m9:33:01 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct[22m
-[2m9:33:01 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[2m9:33:01 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct, /src/routes/me.tsx[22m
-[2m9:33:01 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[2m9:33:01 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css?direct, /src/routes/activities/new.tsx[22m
-[2m9:33:01 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[vite] hot updated: virtual:cloudflare/worker-entry
-[vite] hot updated: virtual:cloudflare/worker-entry
-[vite] hot updated: virtual:cloudflare/worker-entry
-[vite] hot updated: virtual:cloudflare/worker-entry
-[2m9:33:11 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/routeTree.gen.ts[22m
-[2m9:33:11 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[2m9:33:11 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/routeTree.gen.ts[22m
-[2m9:33:11 PM[22m [36m[1m[vite][22m[39m [34m[2m(ssr)[22m[39m [32mhmr update [39m[2mvirtual:cloudflare/worker-entry[22m
-[vite] hot updated: virtual:cloudflare/worker-entry
-[vite] hot updated: virtual:cloudflare/worker-entry
+error: script "dev" exited with code 255

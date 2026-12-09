@@ -10,7 +10,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "deploy": "bun run build && wrangler deploy",
-    "cf-typegen": "wrangler types > /dev/null",
+    "cf-typegen": "wrangler types --strict-vars=false > /dev/null",
     "routes": "tsr generate",
     "typecheck": "bun run cf-typegen && bun run routes && tsc",
     "e2e": "playwright test",

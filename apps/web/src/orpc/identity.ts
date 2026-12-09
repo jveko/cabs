@@ -13,15 +13,25 @@ import { isClerkServerEnabled } from '#/lib/clerk-server'
  */
 export async function resolveUserId(headers: Headers): Promise<string | null> {
   if (isClerkServerEnabled()) {
-    const { userId } = await auth()
-    if (userId) {
-      await syncUser(userId)
-      return userId
+    try {
+      const { userId } = await auth()
+      if (userId) {
+        // Mirroring is best-effort: a D1 hiccup must not take the whole API down.
+        await syncUser(userId).catch((error) => console.error('clerk user sync failed', error))
+        return userId
+      }
+    } catch (error) {
+      console.error('clerk identity failed, falling back to the dev identity', error)
     }
   }
 
-  const devUserId = headers.get(DEV_USER_HEADER) ?? readCookie(headers, DEV_USER_COOKIE)
-  return devUserId ?? (env.DEV_DEFAULT_USER || null)
+  // Dev identity is only trusted when DEV_AUTH=1; in production any client could send these.
+  if (env.DEV_AUTH === '1') {
+    const devUserId = headers.get(DEV_USER_HEADER) ?? readCookie(headers, DEV_USER_COOKIE)
+    return devUserId ?? (env.DEV_DEFAULT_USER || null)
+  }
+
+  return null
 }
 
 /** Inserts the Clerk user once, then does nothing. */
