@@ -4,6 +4,7 @@
 @import 'shadcn/tailwind.css';
 
 @import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/dm-sans';
 @import '@fontsource-variable/fraunces';
 @import '@fontsource-variable/space-grotesk';
 
@@ -33,6 +34,20 @@
   --purple: #7950a1;
 
   --danger: #c13b2f;
+
+  /* Card surfaces, wash tints and quiet grounds from the canvas. */
+  --cardline: transparent;
+  --cardfooter: #ffffff;
+  --skywash: #dbeafe;
+  --honeywash: #ffe8b7;
+  --rosewash: #fadce9;
+  --sagewash: #d9eee7;
+  --plumwash: #ebe0ff;
+  --creamwash: #fcf0de;
+  --coolground: #edf2fa;
+  --warmground: #f5f0eb;
+  --greenground: #edf4f0;
+  --violetground: #f2eff9;
 
   /* shadcn bridge */
   --background: var(--canvas);
@@ -99,7 +114,7 @@
   --color-ring: var(--ring);
 
   /* interface font for chrome and body, playful display for headings */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display:
     'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
   /* hero decoration only */
