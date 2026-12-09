@@ -8,22 +8,22 @@ type Variant = 'primary' | 'dark' | 'outline' | 'ghost'
 type Size = 'sm' | 'md' | 'lg'
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-pill font-bold text-nowrap no-underline ' +
-  'transition-[background-color,color,box-shadow] duration-150 ' +
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-pill font-[650] text-nowrap no-underline ' +
+  'transition-[filter,background-color,color,box-shadow,transform] duration-150 ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ' +
-  'disabled:pointer-events-none disabled:opacity-50'
+  'active:scale-[.97] disabled:pointer-events-none disabled:opacity-50'
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-primary text-primary-foreground hover:opacity-90',
+  primary: 'bg-primary text-primary-foreground hover:brightness-[.92]',
   dark: 'bg-text text-surface hover:bg-primary',
   outline: 'border border-line bg-surface text-text hover:bg-tint',
   ghost: 'text-primary hover:bg-tint',
 }
 
 const sizes: Record<Size, string> = {
-  sm: 'px-3.5 py-2.5 text-[13px]',
-  md: 'px-4 py-2.5 text-sm',
-  lg: 'px-5 py-3 text-[15px]',
+  sm: 'px-4 py-2.5 text-[13px]',
+  md: 'px-5 py-3 text-[14px]',
+  lg: 'px-6 py-3.5 text-[15px]',
 }
 
 export function actionClass(options: { variant?: Variant; size?: Size; className?: string } = {}) {

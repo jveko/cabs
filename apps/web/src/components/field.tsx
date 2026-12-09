@@ -3,9 +3,9 @@ import type { ComponentProps, ReactNode } from 'react'
 import { cn } from '#/lib/utils'
 
 const control =
-  'w-full rounded-[12px] border border-line bg-surface px-3 py-3 text-[15px] text-text ' +
-  'placeholder:text-body/70 accent-primary ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ' +
+  'w-full rounded-[12px] border border-line bg-surface px-3 py-3 text-[18px] text-text ' +
+  'placeholder:text-body accent-primary ' +
+  'focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary ' +
   'disabled:cursor-not-allowed disabled:opacity-60'
 
 interface FieldProps {
@@ -21,7 +21,7 @@ interface FieldProps {
 export function Field({ label, hint, error, htmlFor, className, children }: FieldProps) {
   return (
     <div className={cn('flex flex-col gap-2', className)}>
-      <label htmlFor={htmlFor} className="text-[13px] font-bold text-text">
+      <label htmlFor={htmlFor} className="text-[14px] font-bold text-text">
         {label}
       </label>
       {children}

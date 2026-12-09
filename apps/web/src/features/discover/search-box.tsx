@@ -29,7 +29,7 @@ export function SearchBox({ value }: { value: string }) {
 
   return (
     <label className="flex flex-col gap-2" htmlFor={id}>
-      <span className="text-[13px] font-bold text-text">Search by name or location</span>
+      <span className="text-[14px] font-bold text-text">Search by name or location</span>
       <TextInput
         id={id}
         type="search"
