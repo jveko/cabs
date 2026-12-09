@@ -41,7 +41,7 @@ function ClerkProfile() {
   if (!isLoaded) {
     return (
       <Page>
-        <PageHeading kicker="Profile" title="Your profile" />
+        <PageHeading title="Your profile" />
         <div className="h-[148px] w-full max-w-[560px] animate-pulse rounded-panel border border-line bg-surface" />
       </Page>
     )
@@ -58,7 +58,6 @@ function ClerkProfile() {
   return (
     <Page>
       <PageHeading
-        kicker="Profile"
         title={name}
         description="Signed in with Clerk. Your hosted and joined plans appear once the API knows this account."
       />
@@ -100,7 +99,6 @@ function GuestProfile() {
   return (
     <Page>
       <PageHeading
-        kicker="Profile"
         title="Sign in to see your profile."
         description="Your hosted and joined plans are attached to your account."
       />
@@ -164,7 +162,7 @@ function Profile() {
   if (me.isPending) {
     return (
       <Page>
-        <PageHeading kicker="Profile" title="Your profile" />
+        <PageHeading title="Your profile" />
         <div className="h-[148px] w-full max-w-[560px] animate-pulse rounded-panel border border-line bg-surface" />
       </Page>
     )
@@ -175,11 +173,7 @@ function Profile() {
 
   return (
     <Page>
-      <PageHeading
-        kicker="Profile"
-        title="Your profile"
-        description="Who you are, and what is coming up next."
-      />
+      <PageHeading title="Your profile" description="Who you are, and what is coming up next." />
 
       <Panel className="flex flex-wrap items-center gap-5">
         {me.data.avatarUrl ? (

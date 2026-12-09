@@ -23,7 +23,7 @@ export const Route = createFileRoute('/me')({
 function MyActivitiesPending() {
   return (
     <Page>
-      <PageHeading kicker="Your plans" title="My activities" />
+      <PageHeading title="My activities" />
       <div className="grid gap-6 min-[900px]:grid-cols-2">
         {Array.from({ length: 2 }, (_, index) => (
           <div

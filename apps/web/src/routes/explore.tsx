@@ -62,18 +62,15 @@ function Explore() {
 /** The canvas wraps the Explore heading in a lilac→mint band, not a plain heading. */
 function ExploreHero() {
   return (
-    <section className="view-head mb-[26px] flex flex-wrap items-end justify-between gap-5 rounded-panel px-[22px] py-[26px] sm:rounded-[28px] sm:px-10 sm:py-[38px]">
-      <div className="max-w-[640px]">
-        <p className="m-0 mb-2 text-[12px] font-bold tracking-[0.14em] text-primary uppercase">
-          Explore
-        </p>
-        <h1 className="m-0 text-[clamp(32px,6vw,48px)]">Find your people.</h1>
+    <>
+      <section className="view-head mb-6 rounded-panel px-[22px] py-[26px] sm:rounded-[28px] sm:px-10 sm:py-[38px]">
+        <h1 className="m-0 max-w-[640px] text-[clamp(32px,6vw,48px)]">Find your people.</h1>
         <p className="m-0 mt-3 text-[15px] text-body">Browse upcoming meetups in Jakarta.</p>
+      </section>
+      <div className="mb-7">
+        <ActionAnchor href="#explore-filters">Search &amp; filters</ActionAnchor>
       </div>
-      <ActionAnchor href="#explore-filters" variant="outline">
-        Search &amp; filters
-      </ActionAnchor>
-    </section>
+    </>
   )
 }
 

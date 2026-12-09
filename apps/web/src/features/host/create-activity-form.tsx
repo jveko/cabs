@@ -87,7 +87,6 @@ export function CreateActivityForm() {
   return (
     <Page>
       <PageHeading
-        kicker="Host"
         title="Create an activity"
         description="Add enough detail for people to decide if they can join."
       />

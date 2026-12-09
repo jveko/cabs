@@ -6,7 +6,7 @@ import { ActivityCard } from '#/components/activity-card'
 import { ActivityList } from '#/components/activity-list'
 import { SectionTitle } from '#/components/page'
 import { CategoryRail } from '#/features/discover/category-rail'
-import { categoryLabel, formatWhenShort } from '#/features/discover/format'
+import { categoryLabel, formatWhenShort, statusLine } from '#/features/discover/format'
 import { orpc } from '#/orpc/client'
 
 const featured = orpc.activities.list.queryOptions({ input: { limit: 3, includeFull: true } })
@@ -22,46 +22,40 @@ function Home() {
 
   return (
     <main>
-      <section className="mx-auto w-full max-w-[1180px] px-5 pt-8 sm:px-8 sm:pt-10">
-        <div className="overflow-hidden rounded-panel border border-line bg-surface shadow-card lg:grid lg:grid-cols-[1.05fr_1fr]">
-          <div className="px-6 py-10 sm:px-10 sm:py-14 lg:py-[76px]">
-            <p className="m-0 mb-4 text-[12px] font-bold tracking-[0.14em] text-primary uppercase">
-              Meetups in Jakarta
-            </p>
-            <h1 className="m-0 font-hero text-[clamp(42px,7vw,76px)] leading-[0.98] font-black tracking-[-0.045em]">
+      <section className="hero-band overflow-hidden border-b border-line">
+        <div className="mx-auto grid w-full max-w-[1180px] items-center lg:grid-cols-[1.02fr_1fr]">
+          <div className="px-5 pt-12 pb-6 sm:px-8 sm:pt-16 lg:py-[80px]">
+            <h1 className="m-0 text-[clamp(44px,7.2vw,76px)] leading-[1.02] font-extrabold tracking-[-0.055em]">
               Make a plan.
               <br />
-              <em className="text-purple">
-                Find your
-                <br />
-                people.
-              </em>
+              <span className="text-primary">Find your</span>
+              <br />
+              <span className="font-hero text-primary italic">people.</span>
             </h1>
-            <p className="mt-5 mb-8 max-w-[380px] text-[16px] text-body">
+            <p className="mt-5 mb-8 max-w-[400px] text-[18px] text-body">
               Find someone to run a 5K with, meet up before a gig, or get a group together for a
               sunrise hike.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <ActionLink to="/explore" size="lg">
-                See what&apos;s on
-              </ActionLink>
-              <ActionLink to="/activities/new" variant="outline" size="lg">
-                Host an activity
-              </ActionLink>
-            </div>
+            <ActionLink to="/explore" size="lg">
+              See what&apos;s on
+            </ActionLink>
           </div>
 
-          <div className="relative grid min-h-[470px] place-items-center overflow-hidden bg-pink lg:min-h-[594px]">
-            <div className="checker absolute inset-x-0 bottom-0 h-10" aria-hidden="true" />
+          <div className="relative grid min-h-[430px] place-items-center px-5 pb-10 lg:min-h-[594px]">
+            <div
+              className="pointer-events-none absolute top-[16%] left-[16%] hidden h-[330px] w-[330px] rotate-[-25deg] scale-x-[1.32] rounded-full border border-primary/20 lg:block"
+              aria-hidden="true"
+            />
 
-            <div className="relative z-10 mt-6 w-[290px] rotate-[7deg] rounded-[34px] bg-ink p-[9px] shadow-[9px_9px_0_var(--ink)]">
-              <div className="rounded-[26px] bg-paper px-3 py-4">
-                <p className="m-0 font-grotesk text-[26px] leading-none font-black italic">
+            <div className="relative z-10 mt-6 w-[320px] rotate-[5deg] rounded-[40px] bg-ink p-[10px] shadow-[0_24px_54px_rgba(25,34,53,0.28)]">
+              <div className="rounded-[32px] bg-surface px-3.5 py-4">
+                <p className="m-0 font-display text-[24px] leading-none font-extrabold tracking-[-0.03em]">
                   cabss.
                 </p>
-                <div className="my-3 rounded-card border-2 border-ink bg-sun px-3 py-4">
-                  <p className="m-0 text-[13px] font-bold tracking-wide">JAKARTA</p>
-                  <p className="m-0 font-grotesk text-[25px] leading-[1.05] font-black">
+
+                <div className="my-3 rounded-[18px] bg-tint px-3.5 py-4">
+                  <p className="m-0 text-[12px] font-bold tracking-wide">JAKARTA</p>
+                  <p className="m-0 text-[24px] leading-[1.06] font-extrabold tracking-[-0.03em]">
                     Coming up
                     <br />
                     this weekend
@@ -72,21 +66,20 @@ function Home() {
                   {upcoming.slice(0, 2).map((activity) => (
                     <div
                       key={activity.id}
-                      className="rounded-card border-2 border-ink bg-cream px-3 py-2"
+                      className="rounded-[16px] border border-line bg-surface px-3 py-2.5"
                     >
-                      <p className="m-0 text-[11px] font-bold">
-                        {categoryLabel(activity.category)} · {activity.participantCount} going
+                      <p className="m-0 text-[11px] font-bold text-primary">
+                        {categoryLabel(activity.category)} · {statusLine(activity)}
                       </p>
-                      <p className="m-0 font-grotesk text-[14px] font-extrabold">
-                        {activity.title}
-                      </p>
-                      <p className="m-0 text-[11px]">
+                      <p className="m-0 text-[14px] leading-tight font-bold">{activity.title}</p>
+                      <p className="m-0 text-[11px] text-body">
                         {formatWhenShort(activity.startsAt)} · {activity.locationName}
                       </p>
+                      <p className="m-0 text-[11px] text-body">Organized by {activity.host.name}</p>
                     </div>
                   ))}
                   {upcoming.length === 0 ? (
-                    <p className="m-0 rounded-card border-2 border-dashed border-ink/40 px-3 py-4 text-center text-[12px]">
+                    <p className="m-0 rounded-[16px] border border-dashed border-line px-3 py-4 text-center text-[12px] text-body">
                       No plans yet. Be the first.
                     </p>
                   ) : null}
@@ -95,7 +88,7 @@ function Home() {
             </div>
 
             <div
-              className="absolute bottom-[110px] left-[42px] z-20 hidden h-[101px] w-[101px] -rotate-[19deg] place-items-center rounded-full border-[3px] border-ink bg-sun shadow-[5px_5px_0_var(--ink)] sm:grid"
+              className="absolute bottom-[92px] left-[34px] z-20 hidden h-[96px] w-[96px] -rotate-[16deg] place-items-center rounded-full border-[3px] border-ink bg-sun shadow-[4px_4px_0_var(--ink)] sm:grid"
               aria-hidden="true"
             >
               <span className="face">
@@ -104,7 +97,7 @@ function Home() {
             </div>
 
             <div
-              className="absolute right-[26px] bottom-[99px] z-20 hidden h-[76px] w-[115px] rotate-[15deg] place-items-center rounded-[12px] border-[3px] border-ink bg-sun shadow-[5px_5px_0_var(--ink)] sm:grid"
+              className="absolute right-[18px] bottom-[104px] z-20 hidden h-[68px] w-[104px] rotate-[14deg] place-items-center rounded-[12px] border-[3px] border-ink bg-sun shadow-[4px_4px_0_var(--ink)] sm:grid"
               aria-hidden="true"
             >
               <span className="face">
@@ -112,7 +105,7 @@ function Home() {
               </span>
             </div>
 
-            <p className="absolute top-[70px] left-[26px] z-20 hidden max-w-[170px] -rotate-[9deg] rounded-card border-2 border-ink bg-cream p-3 font-grotesk text-[16px] leading-tight font-extrabold shadow-[4px_4px_0_var(--ink)] sm:block">
+            <p className="absolute top-[62px] left-[24px] z-20 hidden max-w-[168px] -rotate-[6deg] rounded-[18px] border border-line bg-surface p-3 text-[14px] leading-tight font-bold shadow-panel sm:block">
               Easy 5K.
               <br />
               Coffee after?
@@ -127,12 +120,7 @@ function Home() {
 
       <section className="mx-auto w-full max-w-[1180px] px-5 py-12 sm:px-8 sm:py-14">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="m-0 mb-1 text-[12px] font-bold tracking-[0.14em] text-primary uppercase">
-              This week
-            </p>
-            <SectionTitle className="mb-0">Find a meetup</SectionTitle>
-          </div>
+          <SectionTitle className="mb-0">Find a meetup</SectionTitle>
           <ActionLink to="/explore" variant="outline" size="sm">
             See all activities
           </ActionLink>

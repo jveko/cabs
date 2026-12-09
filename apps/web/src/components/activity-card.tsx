@@ -33,18 +33,16 @@ export function ActivityCard({ activity }: { activity: Activity }) {
       data-testid="activity-card"
       data-status={activity.status}
     >
-      <div className="p-3 pb-0">
-        <div className="overflow-hidden rounded-[17px]">
-          <img
-            src={coverFor(activity.category)}
-            alt=""
-            loading="lazy"
-            className={cn(
-              'h-[155px] w-full object-cover [object-position:center_37%] transition-transform duration-300 group-hover:scale-[1.03]',
-              closed && 'opacity-[.62] grayscale contrast-[.92]',
-            )}
-          />
-        </div>
+      <div className="overflow-hidden">
+        <img
+          src={coverFor(activity.category)}
+          alt=""
+          loading="lazy"
+          className={cn(
+            'h-[155px] w-full object-cover [object-position:center_37%] transition-transform duration-300 group-hover:scale-[1.03]',
+            closed && 'opacity-[.62] grayscale contrast-[.92]',
+          )}
+        />
       </div>
 
       <div className="px-[15px] pt-3 pb-1">
@@ -72,9 +70,9 @@ export function ActivityCard({ activity }: { activity: Activity }) {
 
       <div className="mt-auto flex items-center justify-between px-[13px] pt-[7px] pb-3">
         <div className="flex items-center">
-          <Face name={activity.host.name} tone="mint" />
+          <Face name={activity.host.name} tone="lilac" />
           {others > 0 ? (
-            <span className="grid size-[29px] shrink-0 place-items-center rounded-full bg-lilac text-[10px] font-bold text-text ring-2 ring-surface -ml-[7px]">
+            <span className="grid size-[29px] shrink-0 place-items-center rounded-full bg-mint text-[10px] font-bold text-text ring-2 ring-surface -ml-[7px]">
               +{others}
             </span>
           ) : null}

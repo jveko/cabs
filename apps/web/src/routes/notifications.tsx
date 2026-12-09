@@ -14,11 +14,7 @@ export const Route = createFileRoute('/notifications')({
 function Notifications() {
   return (
     <Page>
-      <PageHeading
-        kicker="Inbox"
-        title="Notifications"
-        description="Updates about the plans you host or join."
-      />
+      <PageHeading title="Notifications" description="Updates about the plans you host or join." />
 
       <Panel className="px-6 py-14 text-center sm:px-10">
         <span
