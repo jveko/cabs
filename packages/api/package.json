@@ -1,0 +1,25 @@
+{
+  "name": "@cabs/api",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc && tsc -p test",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@cabs/contract": "workspace:*",
+    "@cabs/db": "workspace:*",
+    "@orpc/client": "^1.17.3",
+    "@orpc/server": "^1.17.3",
+    "drizzle-orm": "^0.45.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.11.1",
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "vitest": "^5.1.2"
+  }
+}
