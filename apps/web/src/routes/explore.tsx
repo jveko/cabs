@@ -38,6 +38,7 @@ function Explore() {
       <PageHeading
         kicker="Explore"
         title="Find your people."
+        titleClassName="text-primary"
         description="Browse upcoming meetups in Jakarta."
       />
 
@@ -48,7 +49,7 @@ function Explore() {
           <CategoryFilter active={category} />
           {filtered ? (
             <ActionButton
-              variant="plain"
+              variant="ghost"
               size="sm"
               onClick={() => void navigate({ to: '/explore', search: {} })}
             >
@@ -69,6 +70,7 @@ function ExplorePending() {
       <PageHeading
         kicker="Explore"
         title="Find your people."
+        titleClassName="text-primary"
         description="Browse upcoming meetups in Jakarta."
       />
       <ActivityList className="mt-4">

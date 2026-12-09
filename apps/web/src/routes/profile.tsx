@@ -5,7 +5,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { ActionAnchor, ActionLink } from '#/components/action'
 import { ActivityCard } from '#/components/activity-card'
 import { Page, PageHeading, Panel, SectionTitle } from '#/components/page'
-import { Avatar, AvatarFallback, AvatarImage } from '#/components/ui/avatar'
+import { initials } from '#/lib/initials'
 import { orpc } from '#/orpc/client'
 
 const meOptions = orpc.me.get.queryOptions({ retry: false })
@@ -27,15 +27,6 @@ export const Route = createFileRoute('/profile')({
   component: Profile,
 })
 
-function initials(name: string) {
-  return name
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? '')
-    .join('')
-}
-
 /** Cancelled and past plans stay on /me; the profile only shows what is still coming up. */
 function upcoming(activities: Activity[] | undefined) {
   return (activities ?? []).filter((a) => a.status === 'open' || a.status === 'full')
@@ -54,17 +45,17 @@ function PlanList({
 }) {
   return (
     <section className="mt-10">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <SectionTitle className="mb-0">{title}</SectionTitle>
         {action}
       </div>
 
       {activities.length === 0 ? (
-        <p className="m-0 mt-4 rounded-card border-2 border-dashed border-ink/40 bg-cream/60 px-5 py-8 text-center text-[15px] text-ink-soft">
+        <p className="m-0 rounded-panel border border-dashed border-line bg-surface px-5 py-8 text-center text-[14px] text-body">
           {empty}
         </p>
       ) : (
-        <ul className="m-0 mt-5 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {activities.slice(0, 3).map((activity) => (
             <li key={activity.id}>
               <ActivityCard activity={activity} />
@@ -91,7 +82,7 @@ function Profile() {
         />
         <div className="flex flex-wrap gap-3">
           <ActionAnchor href="/sign-in">Sign in</ActionAnchor>
-          <ActionLink to="/explore" variant="cream">
+          <ActionLink to="/explore" variant="outline">
             Explore meetups
           </ActionLink>
         </div>
@@ -103,7 +94,7 @@ function Profile() {
     return (
       <Page>
         <PageHeading kicker="Profile" title="Your profile" />
-        <div className="h-[140px] w-full max-w-[520px] animate-pulse rounded-card border-2 border-ink/20 bg-cream/70" />
+        <div className="h-[148px] w-full max-w-[560px] animate-pulse rounded-panel border border-line bg-surface" />
       </Page>
     )
   }
@@ -119,23 +110,31 @@ function Profile() {
         description="Who you are, and what is coming up next."
       />
 
-      <Panel className="flex flex-wrap items-center gap-5 bg-pink">
-        <Avatar className="size-20 border-[3px] border-ink shadow-[4px_4px_0_var(--ink)]">
-          <AvatarImage src={me.data.avatarUrl ?? undefined} alt="" />
-          <AvatarFallback className="bg-sun font-display text-[28px] font-black">
+      <Panel className="flex flex-wrap items-center gap-5">
+        {me.data.avatarUrl ? (
+          <img
+            src={me.data.avatarUrl}
+            alt=""
+            className="size-16 rounded-full border border-line object-cover"
+          />
+        ) : (
+          <span
+            className="grid size-16 shrink-0 place-items-center rounded-full bg-lilac font-display text-[22px] font-extrabold text-text"
+            aria-hidden="true"
+          >
             {initials(me.data.name)}
-          </AvatarFallback>
-        </Avatar>
+          </span>
+        )}
 
         <div className="min-w-0">
-          <p className="m-0 font-display text-[clamp(26px,4vw,36px)] leading-tight font-black">
+          <p className="m-0 font-display text-[26px] leading-tight font-extrabold tracking-[-0.03em]">
             {me.data.name}
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
-            <span className="rounded-pill border-2 border-ink bg-cream px-3 py-1 text-[13px] font-bold">
+            <span className="rounded-pill bg-tint px-3 py-1 text-[13px] font-semibold text-text">
               {hosting.data?.length ?? 0} hosted
             </span>
-            <span className="rounded-pill border-2 border-ink bg-cream px-3 py-1 text-[13px] font-bold">
+            <span className="rounded-pill bg-mint px-3 py-1 text-[13px] font-semibold text-text">
               {joined.data?.length ?? 0} joined
             </span>
           </div>
@@ -147,7 +146,7 @@ function Profile() {
         activities={hosted}
         empty="Nothing on your calendar. Make a plan and invite people along."
         action={
-          <ActionLink to="/activities/new" variant="cream" size="sm">
+          <ActionLink to="/activities/new" variant="outline" size="sm">
             Create activity
           </ActionLink>
         }
@@ -158,15 +157,15 @@ function Profile() {
         activities={going}
         empty="You haven't taken a spot on anything yet."
         action={
-          <ActionLink to="/explore" variant="cream" size="sm">
+          <ActionLink to="/explore" variant="outline" size="sm">
             Explore meetups
           </ActionLink>
         }
       />
 
-      <p className="mt-8 text-[14px] text-ink-soft">
+      <p className="mt-8 text-[14px] text-body">
         Want the full list, including cancelled plans?{' '}
-        <ActionLink to="/me" variant="plain" size="sm" className="px-2 py-1">
+        <ActionLink to="/me" variant="ghost" size="sm" className="px-2 py-1">
           My activities
         </ActionLink>
       </p>

@@ -11,6 +11,9 @@ export function CategoryFilter({ active }: { active?: CategorySlug }) {
     void navigate({ to: '/explore', search: (previous) => ({ ...previous, category }) })
   }
 
+  const chip =
+    'rounded-pill border px-3.5 py-2 text-[13px] font-semibold transition-colors duration-150'
+
   return (
     <div className="flex flex-wrap items-center gap-2" data-testid="category-filter">
       <button
@@ -19,8 +22,10 @@ export function CategoryFilter({ active }: { active?: CategorySlug }) {
         aria-pressed={!active}
         data-testid="category-all"
         className={cn(
-          'rounded-pill border-2 border-ink px-3.5 py-1.5 text-[13px] font-bold transition-transform',
-          active ? 'bg-cream hover:bg-pink' : 'bg-sun pop-sm',
+          chip,
+          active
+            ? 'border-line bg-surface text-body hover:bg-tint hover:text-text'
+            : 'border-primary bg-primary text-primary-foreground',
         )}
       >
         All
@@ -36,8 +41,10 @@ export function CategoryFilter({ active }: { active?: CategorySlug }) {
             aria-pressed={isActive}
             data-testid={`category-${category.slug}`}
             className={cn(
-              'rounded-pill border-2 border-ink px-3.5 py-1.5 text-[13px] font-bold transition-transform',
-              isActive ? 'bg-sun pop-sm' : 'bg-cream hover:bg-pink',
+              chip,
+              isActive
+                ? 'border-primary bg-primary text-primary-foreground'
+                : 'border-line bg-surface text-body hover:bg-tint hover:text-text',
             )}
           >
             {category.label}

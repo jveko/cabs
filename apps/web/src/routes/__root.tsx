@@ -55,7 +55,7 @@ function NotFound() {
       />
       <div className="flex flex-wrap items-center gap-4">
         <ActionLink to="/explore">Explore meetups</ActionLink>
-        <Link to="/" className="text-[14px] font-bold underline">
+        <Link to="/" className="text-[14px] font-semibold text-body hover:text-text">
           Back home
         </Link>
       </div>
@@ -70,7 +70,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <HeadContent />
       </head>
-      <body className="font-sans text-ink antialiased [overflow-wrap:anywhere]">
+      <body className="antialiased [overflow-wrap:anywhere]">
         <Header />
         {children}
         <Footer />

@@ -33,9 +33,9 @@ export function ActivityFeed({ filters }: { filters: ActivityFilters }) {
 
   if (items.length === 0) {
     return (
-      <div className="rounded-card border-2 border-dashed border-ink/40 bg-cream/60 px-6 py-12 text-center">
-        <p className="m-0 font-display text-[24px] font-black">No activities here yet.</p>
-        <p className="m-0 mt-1 mb-5 text-ink-soft">
+      <div className="rounded-panel border border-dashed border-line bg-surface px-6 py-12 text-center">
+        <p className="m-0 font-display text-[20px] font-extrabold">No activities here yet.</p>
+        <p className="m-0 mt-1 mb-5 text-body">
           Nothing matches that search. Clear the filters, or make the first plan.
         </p>
         <ActionLink to="/activities/new">Host an activity</ActionLink>
@@ -56,7 +56,7 @@ export function ActivityFeed({ filters }: { filters: ActivityFilters }) {
       {hasNextPage ? (
         <div className="mt-8 flex justify-center">
           <ActionButton
-            variant="cream"
+            variant="outline"
             onClick={() => fetchNextPage()}
             disabled={isFetchingNextPage}
           >

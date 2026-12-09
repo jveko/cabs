@@ -39,11 +39,15 @@ function CancelActivityButton({ activity }: { activity: Activity }) {
       description="Everyone who joined will be notified that the meetup is cancelled. This cannot be undone."
       confirmLabel="Cancel activity"
       cancelLabel="Keep activity"
-      tone="danger"
       pending={cancel.isPending}
       onConfirm={() => cancel.mutate({ id: activity.id })}
       trigger={
-        <ActionButton variant="cream" size="sm" data-testid="cancel-button">
+        <ActionButton
+          variant="outline"
+          size="sm"
+          className="self-start"
+          data-testid="cancel-button"
+        >
           Cancel activity
         </ActionButton>
       }
@@ -55,7 +59,7 @@ function CardGrid({ activities, host }: { activities: Activity[]; host?: boolean
   return (
     <ul className="m-0 grid list-none gap-5 p-0 pt-5 sm:grid-cols-2 lg:grid-cols-3">
       {activities.map((activity) => (
-        <li key={activity.id} className="flex flex-col gap-2.5">
+        <li key={activity.id} className="flex flex-col gap-3">
           <ActivityCard activity={activity} />
           {host ? <CancelActivityButton activity={activity} /> : null}
         </li>
@@ -74,9 +78,9 @@ function EmptyPanel({
   action: React.ReactNode
 }) {
   return (
-    <div className="mt-5 rounded-card border-2 border-dashed border-ink/40 bg-cream/60 px-6 py-10 text-center">
-      <p className="m-0 font-display text-[22px] font-black">{title}</p>
-      <p className="m-0 mt-1 mb-4 text-[15px] text-ink-soft">{description}</p>
+    <div className="mt-5 rounded-panel border border-dashed border-line bg-surface px-6 py-10 text-center">
+      <p className="m-0 font-display text-[20px] font-extrabold">{title}</p>
+      <p className="m-0 mt-1 mb-4 text-[14px] text-body">{description}</p>
       {action}
     </div>
   )
@@ -84,14 +88,14 @@ function EmptyPanel({
 
 function SignedOutPanel() {
   return (
-    <div className="mt-5 rounded-card border-2 border-ink bg-cream p-6 pop-sm sm:p-8">
-      <p className="m-0 font-display text-[24px] font-black">Sign in to see your activities.</p>
-      <p className="m-0 mt-1 mb-5 text-[15px] text-ink-soft">
+    <div className="mt-5 rounded-panel border border-line bg-surface p-6 shadow-panel sm:p-8">
+      <p className="m-0 font-display text-[22px] font-extrabold">Sign in to see your activities.</p>
+      <p className="m-0 mt-1 mb-5 text-[15px] text-body">
         Your hosted and joined plans live behind your account.
       </p>
       <div className="flex flex-wrap gap-3">
         <ActionAnchor href="/sign-in">Sign in</ActionAnchor>
-        <ActionLink to="/explore" variant="cream">
+        <ActionLink to="/explore" variant="outline">
           Explore meetups
         </ActionLink>
       </div>
@@ -121,17 +125,17 @@ export function MyActivities() {
         <Tabs defaultValue="hosting" className="gap-2">
           <TabsList
             variant="default"
-            className="h-auto w-fit gap-1 rounded-pill border-2 border-ink bg-cream p-1 pop-sm"
+            className="h-auto w-fit gap-1 rounded-pill border border-line bg-surface p-1 shadow-card"
           >
             <TabsTrigger
               value="hosting"
-              className="rounded-pill px-4 py-1.5 text-[14px] font-bold data-active:bg-sun data-active:text-ink"
+              className="rounded-pill px-4 py-2 text-[13px] font-semibold text-body data-active:bg-text data-active:text-surface"
             >
               Organizing ({hostingList.length})
             </TabsTrigger>
             <TabsTrigger
               value="joined"
-              className="rounded-pill px-4 py-1.5 text-[14px] font-bold data-active:bg-sun data-active:text-ink data-active:border-ink"
+              className="rounded-pill px-4 py-2 text-[13px] font-semibold text-body data-active:bg-text data-active:text-surface"
             >
               Going ({joinedList.length})
             </TabsTrigger>

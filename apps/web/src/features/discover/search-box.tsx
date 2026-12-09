@@ -28,8 +28,8 @@ export function SearchBox({ value }: { value: string }) {
   }, [draft, navigate])
 
   return (
-    <label className="flex flex-col gap-1.5" htmlFor={id}>
-      <span className="text-sm font-bold">Search by name or location</span>
+    <label className="flex flex-col gap-2" htmlFor={id}>
+      <span className="text-[13px] font-bold text-text">Search by name or location</span>
       <TextInput
         id={id}
         type="search"

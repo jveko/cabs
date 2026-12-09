@@ -95,55 +95,53 @@ export function CreateActivityForm() {
       <form
         data-testid="create-form"
         noValidate
+        className="max-w-[560px]"
         onSubmit={(event) => {
           event.preventDefault()
           void form.handleSubmit()
         }}
       >
         <Panel className="grid gap-5">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <form.Field
-              name="title"
-              validators={{ onChange: CreateActivityInputSchema.shape.title }}
-            >
-              {(field) => (
-                <Field
-                  label="Activity name"
-                  htmlFor={field.name}
-                  error={firstError(field.state.meta.errors)}
+          <form.Field name="title" validators={{ onChange: CreateActivityInputSchema.shape.title }}>
+            {(field) => (
+              <Field
+                label="Activity name"
+                htmlFor={field.name}
+                error={firstError(field.state.meta.errors)}
+              >
+                <TextInput
+                  id={field.name}
+                  name={field.name}
+                  value={field.state.value}
+                  onBlur={field.handleBlur}
+                  onChange={(event) => field.handleChange(event.target.value)}
+                  placeholder="Saturday Shakeout"
+                  autoComplete="off"
+                />
+              </Field>
+            )}
+          </form.Field>
+
+          <form.Field name="category">
+            {(field) => (
+              <Field label="Category" htmlFor={field.name}>
+                <SelectInput
+                  id={field.name}
+                  name={field.name}
+                  value={field.state.value}
+                  onChange={(event) => field.handleChange(event.target.value as CategorySlug)}
                 >
-                  <TextInput
-                    id={field.name}
-                    name={field.name}
-                    value={field.state.value}
-                    onBlur={field.handleBlur}
-                    onChange={(event) => field.handleChange(event.target.value)}
-                    placeholder="Saturday Shakeout"
-                    autoComplete="off"
-                  />
-                </Field>
-              )}
-            </form.Field>
+                  {CATEGORIES.map((category) => (
+                    <option key={category.slug} value={category.slug}>
+                      {category.label}
+                    </option>
+                  ))}
+                </SelectInput>
+              </Field>
+            )}
+          </form.Field>
 
-            <form.Field name="category">
-              {(field) => (
-                <Field label="Category" htmlFor={field.name}>
-                  <SelectInput
-                    id={field.name}
-                    name={field.name}
-                    value={field.state.value}
-                    onChange={(event) => field.handleChange(event.target.value as CategorySlug)}
-                  >
-                    {CATEGORIES.map((category) => (
-                      <option key={category.slug} value={category.slug}>
-                        {category.label}
-                      </option>
-                    ))}
-                  </SelectInput>
-                </Field>
-              )}
-            </form.Field>
-
+          <div className="grid gap-5 sm:grid-cols-2">
             <form.Field name="startsAt">
               {(field) => (
                 <Field
@@ -184,7 +182,7 @@ export function CreateActivityForm() {
             </form.Field>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-[1fr_180px]">
+          <div className="grid gap-5 sm:grid-cols-[1fr_140px]">
             <form.Field
               name="locationName"
               validators={{ onChange: CreateActivityInputSchema.shape.locationName }}
@@ -211,7 +209,7 @@ export function CreateActivityForm() {
             <form.Field name="capacity" validators={{ onChange: capacitySchema }}>
               {(field) => (
                 <Field
-                  label="Participant spots"
+                  label="Spots"
                   htmlFor={field.name}
                   hint="Includes you"
                   error={firstError(field.state.meta.errors)}
@@ -255,7 +253,7 @@ export function CreateActivityForm() {
             )}
           </form.Field>
 
-          <div className="flex flex-wrap items-center gap-3 border-t-2 border-dashed border-ink/20 pt-5">
+          <div className="flex flex-wrap items-center gap-3 border-t border-line pt-5">
             <form.Subscribe selector={(state) => [state.canSubmit, state.isSubmitting] as const}>
               {([canSubmit, isSubmitting]) => (
                 <ActionButton type="submit" disabled={!canSubmit || isSubmitting}>
@@ -263,7 +261,7 @@ export function CreateActivityForm() {
                 </ActionButton>
               )}
             </form.Subscribe>
-            <ActionButton variant="cream" onClick={() => void navigate({ to: '/me' })}>
+            <ActionButton variant="outline" onClick={() => void navigate({ to: '/me' })}>
               Back to my activities
             </ActionButton>
           </div>
