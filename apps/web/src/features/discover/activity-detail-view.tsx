@@ -7,37 +7,17 @@ import { toast } from 'sonner'
 import { ActionAnchor, ActionButton, ActionLink } from '#/components/action'
 import { ConfirmDialog } from '#/components/confirm-dialog'
 import { Page, Panel } from '#/components/page'
+import { Person } from '#/components/person'
 import { coverFor } from '#/features/discover/cover'
 import { categoryLabel, formatWhenLong, seatsLabel, statusLine } from '#/features/discover/format'
-import { initials } from '#/lib/initials'
 import { cn } from '#/lib/utils'
 import { orpc } from '#/orpc/client'
 
-function Person({ name, tag }: { name: string; tag: 'Host' | 'Going' }) {
-  return (
-    <li className="flex items-center gap-3">
-      <span
-        className={cn(
-          'grid size-[34px] shrink-0 place-items-center rounded-full text-[11px] font-bold text-text',
-          tag === 'Host' ? 'bg-mint' : 'bg-lilac',
-        )}
-        aria-hidden="true"
-      >
-        {initials(name)}
-      </span>
-      <div className="min-w-0">
-        <p className="m-0 truncate text-[14px] font-bold">{name}</p>
-        <p className="m-0 text-[12px] text-body">{tag === 'Host' ? 'Organizer' : 'Going'}</p>
-      </div>
-    </li>
-  )
-}
-
 function DetailRow({ term, children }: { term: string; children: React.ReactNode }) {
   return (
-    <div className="grid gap-1 border-b border-line py-3 last:border-0 sm:grid-cols-[130px_1fr] sm:gap-3">
-      <dt className="m-0 text-[12px] font-bold tracking-[0.1em] text-body uppercase">{term}</dt>
-      <dd className="m-0 text-[15px] font-medium">{children}</dd>
+    <div>
+      <dt className="m-0 text-[14px] font-bold text-body">{term}</dt>
+      <dd className="m-0 text-[15px] text-text">{children}</dd>
     </div>
   )
 }
@@ -110,33 +90,45 @@ export function ActivityDetailView({ activityId }: { activityId: string }) {
     <Page>
       <Link
         to="/explore"
-        className="mb-6 inline-block text-[13px] font-semibold text-body no-underline hover:text-primary"
+        className="mb-5 inline-block text-[13px] font-semibold text-body no-underline hover:text-primary"
       >
         ← Back to explore
       </Link>
 
-      <div className="mb-8">
-        <h1 className="m-0 text-[clamp(32px,6vw,48px)]">{activity.title}</h1>
-        <p className="m-0 mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] text-body">
-          <span>{categoryLabel(activity.category)}</span>
-          <span aria-hidden="true">·</span>
-          <span
-            className={cn('font-semibold', closed ? 'text-body' : 'text-text')}
-            data-testid="seats-left"
-          >
-            {statusLine(activity)}
-          </span>
-          {joined ? (
-            <span className="rounded-pill bg-mint px-2.5 py-1 text-[12px] font-bold text-text">
-              You&apos;re going
+      <div className="relative mb-6 flex min-h-[229px] flex-col justify-end overflow-hidden rounded-[26px]">
+        <img
+          src={coverFor(activity.category)}
+          alt=""
+          className={cn(
+            'absolute inset-0 size-full object-cover [object-position:center_37%]',
+            closed && 'opacity-70 grayscale',
+          )}
+        />
+        <span
+          className="absolute inset-0 bg-[linear-gradient(0deg,rgba(25,34,53,0.92),transparent_88%)]"
+          aria-hidden="true"
+        />
+
+        <div className="relative px-[22px] py-6 sm:px-7 sm:py-[26px]">
+          <h1 className="m-0 text-[clamp(30px,5vw,44px)] text-surface">{activity.title}</h1>
+          <p className="m-0 mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[14px] text-surface/85">
+            <span>{categoryLabel(activity.category)}</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-semibold text-surface" data-testid="seats-left">
+              {statusLine(activity)}
             </span>
-          ) : null}
-          {activity.viewerIsHost ? (
-            <span className="rounded-pill bg-tint px-2.5 py-1 text-[12px] font-bold text-text">
-              You&apos;re hosting
-            </span>
-          ) : null}
-        </p>
+            {joined ? (
+              <span className="rounded-pill bg-mint px-2.5 py-1 text-[12px] font-bold text-text">
+                You&apos;re going
+              </span>
+            ) : null}
+            {activity.viewerIsHost ? (
+              <span className="rounded-pill bg-tint px-2.5 py-1 text-[12px] font-bold text-text">
+                You&apos;re hosting
+              </span>
+            ) : null}
+          </p>
+        </div>
       </div>
 
       {activity.status === 'cancelled' ? (
@@ -157,15 +149,9 @@ export function ActivityDetailView({ activityId }: { activityId: string }) {
         </Banner>
       ) : null}
 
-      <div className="grid items-start gap-6 lg:grid-cols-[1.3fr_1fr]">
-        <Panel className="p-4 sm:p-5">
-          <img
-            src={coverFor(activity.category)}
-            alt=""
-            className="h-[175px] w-full rounded-[17px] object-cover [object-position:center_38%]"
-          />
-
-          <dl className="m-0 mt-5">
+      <div className="grid items-start gap-[18px] lg:grid-cols-[1.3fr_1fr]">
+        <Panel className="p-5 sm:px-[23px] sm:py-5">
+          <dl className="m-0 grid grid-cols-2 gap-x-3 gap-y-3">
             <DetailRow term="Activity">{categoryLabel(activity.category)}</DetailRow>
             <DetailRow term="When">{formatWhenLong(activity.startsAt)}</DetailRow>
             <DetailRow term="Meeting point">{activity.locationName}</DetailRow>
@@ -183,18 +169,29 @@ export function ActivityDetailView({ activityId }: { activityId: string }) {
           </div>
         </Panel>
 
-        <Panel className="lg:sticky lg:top-28">
-          <h2 className="m-0 text-[20px]">Who&apos;s going</h2>
+        <Panel className="p-5 sm:px-[23px] sm:py-5 lg:sticky lg:top-28">
+          <h2 className="m-0 text-[23px] font-[720]">Who&apos;s going</h2>
           <p className="m-0 mt-1 mb-4 text-[13px] text-body">
             {activity.participantCount === 1
               ? 'No one has joined yet — you could be the first.'
               : `${activity.participantCount} people are in, including the organizer.`}
           </p>
 
-          <ul className="m-0 flex list-none flex-col gap-3 p-0" data-testid="participant-list">
-            <Person name={activity.host.name} tag="Host" />
-            {activity.participants.map((participant) => (
-              <Person key={participant.user.id} name={participant.user.name} tag="Going" />
+          <ul
+            className="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(130px,1fr))]"
+            data-testid="participant-list"
+          >
+            <li>
+              <Person name={activity.host.name} tag="Organizer" tone="mint" />
+            </li>
+            {activity.participants.map((participant, index) => (
+              <li key={participant.user.id}>
+                <Person
+                  name={participant.user.name}
+                  tag="Going"
+                  tone={index % 2 === 0 ? 'lilac' : 'peach'}
+                />
+              </li>
             ))}
           </ul>
 
