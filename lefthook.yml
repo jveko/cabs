@@ -1,0 +1,25 @@
+# Git hooks for every teammate. Installed by `bun install` (prepare script).
+# Never bypass with --no-verify; fix the issue or the hook config instead.
+pre-commit:
+  parallel: true
+  jobs:
+    - name: format
+      glob: '*.{ts,tsx,js,mjs,json,jsonc,css,md,yml,yaml}'
+      run: bunx oxfmt {staged_files}
+      stage_fixed: true
+    - name: lint
+      glob: '*.{ts,tsx,js,mjs}'
+      run: bunx oxlint --deny-warnings {staged_files}
+
+commit-msg:
+  jobs:
+    - name: conventional-commit
+      run: bun scripts/check-commit-msg.ts {1}
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: typecheck
+      run: bun run typecheck
+    - name: test
+      run: bun run test
