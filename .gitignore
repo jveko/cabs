@@ -16,5 +16,6 @@ test-results
 playwright-report
 *.tsbuildinfo
 .playwright-mcp/
-*.log/cabs-*.png
+*.log
+/cabs-*.png
 /review/
