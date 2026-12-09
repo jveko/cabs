@@ -76,45 +76,49 @@ function Home() {
             ) : null}
           </div>
 
-          <div className="relative hidden min-h-[420px] place-items-center px-5 pb-10 lg:grid lg:min-h-[560px]">
+          <div className="relative hidden min-h-[420px] place-items-center px-5 lg:grid lg:min-h-[640px]">
             <div
               className="pointer-events-none absolute top-[16%] left-[16%] hidden h-[330px] w-[330px] rotate-[-25deg] scale-x-[1.32] rounded-full border border-primary/20 lg:block"
               aria-hidden="true"
             />
 
-            <div className="relative z-10 mt-6 w-[352px] rotate-[4deg] rounded-[44px] bg-ink p-[11px] shadow-[0_24px_54px_rgba(25,34,53,0.28)]">
-              <div className="rounded-[34px] bg-surface px-4 py-5">
-                <p className="m-0 font-display text-[28px] leading-none font-extrabold tracking-[-0.035em]">
+            <div className="relative z-10 w-[290px] rotate-[5deg] rounded-[34px] bg-ink p-[9px] shadow-[0_24px_54px_rgba(25,34,53,0.28)]">
+              <div className="rounded-[26px] bg-canvas px-3 py-5">
+                <p className="m-0 font-sans text-[28px] leading-none font-extrabold tracking-[-0.04em]">
                   cabss.
                 </p>
 
-                <div className="my-4 rounded-[18px] bg-tint px-4 py-4">
-                  <p className="m-0 text-[12px] font-bold tracking-wide">JAKARTA</p>
-                  <p className="m-0 text-[29px] leading-[1.05] font-extrabold tracking-[-0.035em]">
+                <div className="my-3 rounded-card border border-line bg-tint px-3 py-5">
+                  <p className="m-0 text-[14px] font-bold">JAKARTA</p>
+                  <p className="m-0 text-[28px] leading-[1.05] font-[750] tracking-[-0.04em]">
                     Coming up
                     <br />
                     this weekend
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-2.5">
-                  {upcoming.slice(0, 2).map((activity) => (
-                    <div
-                      key={activity.id}
-                      className="rounded-[16px] border border-line bg-surface px-3.5 py-3"
-                    >
-                      <p className="m-0 text-[12px] font-bold text-primary">
-                        {categoryLabel(activity.category)} · {statusLine(activity)}
-                      </p>
-                      <p className="m-0 text-[17px] leading-tight font-bold">{activity.title}</p>
-                      <p className="m-0 text-[12px] text-body">
-                        {formatWhenShort(activity.startsAt)} · {activity.locationName}
-                      </p>
-                      <p className="m-0 text-[12px] text-body">Organized by {activity.host.name}</p>
+                <div className="flex flex-col">
+                  {upcoming.slice(0, 2).map((activity, index) => (
+                    <div key={activity.id}>
+                      {index > 0 ? <div className="h-2" /> : null}
+                      <div className="rounded-card bg-surface p-5 shadow-[0_3px_9px_rgba(25,34,53,0.04)]">
+                        <p className="m-0 text-[14px] font-semibold text-primary">
+                          {categoryLabel(activity.category)} · {statusLine(activity)}
+                        </p>
+                        <p className="mt-2 mb-1 text-[18px] leading-tight font-[720] tracking-[-0.02em]">
+                          {activity.title}
+                        </p>
+                        <p className="m-0 text-[14px] text-body">
+                          {formatWhenShort(activity.startsAt)} · {activity.locationName}
+                        </p>
+                        <p className="m-0 text-[14px] text-body">
+                          Organized by {activity.host.name}
+                        </p>
+                      </div>
                     </div>
                   ))}
                   {upcoming.length === 0 ? (
-                    <p className="m-0 rounded-[16px] border border-dashed border-line px-3 py-4 text-center text-[12px] text-body">
+                    <p className="m-0 rounded-card border border-dashed border-line px-3 py-4 text-center text-[13px] text-body">
                       No plans yet. Be the first.
                     </p>
                   ) : null}
@@ -123,7 +127,7 @@ function Home() {
             </div>
 
             <div
-              className="absolute bottom-[86px] left-[22px] z-20 hidden h-[120px] w-[120px] -rotate-[16deg] place-items-center rounded-full border-[3px] border-ink bg-sun shadow-[4px_4px_0_var(--ink)] sm:grid"
+              className="absolute bottom-[110px] left-[34px] z-20 hidden h-[101px] w-[101px] -rotate-[19deg] place-items-center rounded-full border-[3px] border-ink bg-sun shadow-[3px_3px_0_var(--ink)] sm:grid"
               aria-hidden="true"
             >
               <span className="face">
@@ -132,7 +136,7 @@ function Home() {
             </div>
 
             <div
-              className="absolute right-[18px] bottom-[104px] z-20 hidden h-[68px] w-[104px] rotate-[14deg] place-items-center rounded-[12px] border-[3px] border-ink bg-sun shadow-[4px_4px_0_var(--ink)] sm:grid"
+              className="absolute right-[26px] bottom-[99px] z-20 hidden h-[76px] w-[115px] rotate-[15deg] place-items-center rounded-[12px] border-[3px] border-ink bg-sun shadow-[3px_3px_0_var(--ink)] sm:grid"
               aria-hidden="true"
             >
               <span className="face">
@@ -140,7 +144,7 @@ function Home() {
               </span>
             </div>
 
-            <p className="absolute top-[56px] left-[10px] z-20 hidden max-w-[172px] -rotate-[6deg] rounded-[18px] border border-line bg-surface p-3 text-[15px] leading-[1.25] font-bold shadow-panel sm:block">
+            <p className="absolute top-[82px] left-[8px] z-20 hidden max-w-[170px] -rotate-[6deg] rounded-card border-2 border-ink bg-cream p-3 text-[14px] leading-tight font-extrabold shadow-[3px_3px_0_var(--ink)] sm:block">
               Easy 5K.
               <br />
               Coffee after?
