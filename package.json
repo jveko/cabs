@@ -1,0 +1,37 @@
+{
+  "name": "cabs",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "prepare": "lefthook install",
+    "dev": "bun --filter web dev",
+    "build": "bun --filter web build",
+    "deploy": "bun --filter web deploy",
+    "typecheck": "bun --filter '*' typecheck",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "test": "bun --filter '*' test",
+    "e2e": "bun --filter web e2e",
+    "db:generate": "bun --filter @cabs/db generate",
+    "db:migrate": "bun --filter web db:migrate",
+    "db:seed": "bun --filter web db:seed",
+    "db:reset": "bun --filter web db:reset",
+    "check": "bun run fmt:check && bun run lint && bun run typecheck && bun run test"
+  },
+  "devDependencies": {
+    "lefthook": "^2.3.2",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "bun": ">=1.4.5"
+  },
+  "packageManager": "bun@1.4.5"
+}

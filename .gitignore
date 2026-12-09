@@ -1,0 +1,17 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+.env
+.dev.vars
+!.dev.vars.example
+.wrangler
+.tanstack
+.output
+.nitro
+routeTree.gen.ts
+worker-configuration.d.ts
+test-results
+playwright-report
+*.tsbuildinfo
