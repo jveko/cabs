@@ -12,7 +12,17 @@ beforeEach(resetDb)
 describe('me.get', () => {
   it('returns the current user', async () => {
     await seedUsers('bob')
-    expect(await clientAs('bob').me.get()).toEqual({ id: 'bob', name: 'bob', avatarUrl: null })
+    expect(await clientAs('bob').me.get()).toEqual({
+      id: 'bob',
+      name: 'bob',
+      avatarEmoji: '🙂',
+      avatarUrl: null,
+      gender: 'male',
+      birthPlace: 'Test',
+      birthDate: new Date('1990-01-01'),
+      bio: '',
+      interests: ['running'],
+    })
   })
 
   it('rejects anonymous callers with UNAUTHORIZED', async () => {

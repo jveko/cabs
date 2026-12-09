@@ -1,11 +1,12 @@
-import { schema } from '@cabs/db'
+import type { ActivityDetail } from '@cabs/contract'
+import { schema, type Db } from '@cabs/db'
 import { ORPCError } from '@orpc/server'
 import { and, asc, eq, gt, gte, like, ne, or, sql } from 'drizzle-orm'
 
-import { authed, os } from '../base'
+import { authed, os, withViewer } from '../base'
 import { toActivity, toUser } from '../mappers'
 
-const { activities, participants, users } = schema
+const { activities, joinRequests, participants, users } = schema
 
 /** Attendee count including the host. */
 const participantCount = sql<number>`(
@@ -62,19 +63,10 @@ export const activitiesRouter = os.activities.router({
     }
   }),
 
-  get: os.activities.get.handler(async ({ input, context, errors }) => {
-    const row = await context.db.query.activities.findFirst({
-      where: eq(activities.id, input.id),
-      with: { host: true, participants: { with: { user: true } } },
-    })
-    if (!row) throw errors.NOT_FOUND()
-
-    return {
-      ...toActivity(row, row.host, row.participants.length + 1),
-      participants: row.participants.map((p) => ({ user: toUser(p.user), joinedAt: p.joinedAt })),
-      viewerIsHost: row.hostId === context.userId,
-      viewerHasJoined: row.participants.some((p) => p.userId === context.userId),
-    }
+  get: withViewer.activities.get.handler(async ({ input, context, errors }) => {
+    const detail = await loadActivityDetail(context.db, input.id, context.userId)
+    if (!detail) throw errors.NOT_FOUND()
+    return detail
   }),
 
   // TODO(backend): implement the procedures below against D1.
@@ -93,4 +85,44 @@ export const activitiesRouter = os.activities.router({
   leave: authed.activities.leave.handler(() => {
     throw new ORPCError('NOT_IMPLEMENTED')
   }),
+  requests: authed.activities.requests.handler(() => {
+    throw new ORPCError('NOT_IMPLEMENTED')
+  }),
+  approve: authed.activities.approve.handler(() => {
+    throw new ORPCError('NOT_IMPLEMENTED')
+  }),
+  reject: authed.activities.reject.handler(() => {
+    throw new ORPCError('NOT_IMPLEMENTED')
+  }),
+  kick: authed.activities.kick.handler(() => {
+    throw new ORPCError('NOT_IMPLEMENTED')
+  }),
 })
+
+/** Activity with participants and the viewer's flags, or null when it does not exist. */
+export async function loadActivityDetail(
+  db: Db,
+  id: string,
+  viewerId: string | null,
+): Promise<ActivityDetail | null> {
+  const row = await db.query.activities.findFirst({
+    where: eq(activities.id, id),
+    with: { host: true, participants: { with: { user: true } } },
+  })
+  if (!row) return null
+
+  const request = viewerId
+    ? await db.query.joinRequests.findFirst({
+        columns: { status: true, createdAt: true },
+        where: and(eq(joinRequests.activityId, id), eq(joinRequests.userId, viewerId)),
+      })
+    : undefined
+
+  return {
+    ...toActivity(row, row.host, row.participants.length + 1),
+    participants: row.participants.map((p) => ({ user: toUser(p.user), joinedAt: p.joinedAt })),
+    viewerIsHost: row.hostId === viewerId,
+    viewerHasJoined: row.participants.some((p) => p.userId === viewerId),
+    viewerRequest: request ?? null,
+  }
+}

@@ -29,12 +29,74 @@ export const CategorySchema = z.object({
 })
 export type Category = z.infer<typeof CategorySchema>
 
+const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+
+/** One emoji, including skin tones, ZWJ sequences (👨‍👩‍👧) and flags (🇮🇩). */
+const isSingleEmoji = (value: string) =>
+  [...graphemes.segment(value)].length === 1 &&
+  (/^\p{Extended_Pictographic}/u.test(value) || /^\p{Regional_Indicator}{2}$/u.test(value))
+
+export const EmojiSchema = z.string().max(32).refine(isSingleEmoji, { message: 'Pick one emoji' })
+
+/**
+ * Minimal user shape, embedded wherever a person is shown (activity host, participants).
+ * `id` is a server-generated UUID. It is not the sign-in provider's id, which the server keeps
+ * as `auth_id` and never exposes.
+ */
 export const UserSchema = z.object({
   id: z.string(),
-  name: z.string().min(1).max(80),
+  name: z.string().trim().min(1).max(80),
+  /** The avatar for now. */
+  avatarEmoji: EmojiSchema,
+  /** Reserved for uploaded avatars later. */
   avatarUrl: z.url().nullable(),
 })
 export type User = z.infer<typeof UserSchema>
+
+export const GenderSchema = z.enum(['male', 'female'])
+export type Gender = z.infer<typeof GenderSchema>
+
+export const InterestsSchema = z
+  .array(CategorySlugSchema)
+  .min(1)
+  .max(5)
+  .refine((v) => new Set(v).size === v.length, { message: 'Interests must be unique' })
+
+const BirthPlaceSchema = z.string().trim().min(2).max(100)
+const BioSchema = z.string().trim().max(500)
+
+/** Everything is required except `bio`. Saving it the first time creates the user. */
+export const SaveProfileInputSchema = z.object({
+  name: UserSchema.shape.name,
+  avatarEmoji: EmojiSchema,
+  gender: GenderSchema,
+  birthPlace: BirthPlaceSchema,
+  birthDate: z.coerce
+    .date()
+    .refine((d) => d < new Date(), { message: 'Birth date must be in the past' }),
+  bio: BioSchema.default(''),
+  interests: InterestsSchema,
+})
+export type SaveProfileInput = z.input<typeof SaveProfileInputSchema>
+
+/** The signed-in user's own, complete profile. */
+export const MeSchema = UserSchema.extend({
+  gender: GenderSchema,
+  birthPlace: BirthPlaceSchema,
+  birthDate: z.date(),
+  bio: BioSchema,
+  interests: InterestsSchema,
+})
+export type Me = z.infer<typeof MeSchema>
+
+/** What other users see. Shows `age` and never the birth place or birth date. */
+export const PublicProfileSchema = UserSchema.extend({
+  gender: GenderSchema,
+  age: z.int().min(0),
+  bio: BioSchema,
+  interests: InterestsSchema,
+})
+export type PublicProfile = z.infer<typeof PublicProfileSchema>
 
 /** `open` and `cancelled` are stored; `full` and `past` are derived when reading. */
 export const ActivityStatusSchema = z.enum(['open', 'full', 'past', 'cancelled'])
@@ -64,13 +126,46 @@ export const ParticipantSchema = z.object({
 })
 export type Participant = z.infer<typeof ParticipantSchema>
 
+/**
+ * Every join is a request the host decides on. `rejected` also covers participants the host
+ * kicked. Rejected users cannot request the same activity again.
+ */
+export const JoinRequestStatusSchema = z.enum(['pending', 'approved', 'rejected'])
+export type JoinRequestStatus = z.infer<typeof JoinRequestStatusSchema>
+
+export const ViewerRequestSchema = z.object({
+  status: JoinRequestStatusSchema,
+  createdAt: z.date(),
+})
+export type ViewerRequest = z.infer<typeof ViewerRequestSchema>
+
 export const ActivityDetailSchema = ActivitySchema.extend({
   participants: z.array(ParticipantSchema),
-  /** Whether the current user has joined (false when the current user is the host). */
+  /** Whether the current user is a participant (false when the current user is the host). */
   viewerHasJoined: z.boolean(),
   viewerIsHost: z.boolean(),
+  /** The current user's join request, or null when they have none (or are anonymous). */
+  viewerRequest: ViewerRequestSchema.nullable(),
 })
 export type ActivityDetail = z.infer<typeof ActivityDetailSchema>
+
+/** A request as the host sees it, with the requester's public profile. */
+export const JoinRequestSchema = z.object({
+  user: PublicProfileSchema,
+  status: JoinRequestStatusSchema,
+  message: z.string().nullable(),
+  createdAt: z.date(),
+  decidedAt: z.date().nullable(),
+})
+export type JoinRequest = z.infer<typeof JoinRequestSchema>
+
+/** A request as the requester sees it, in `me.requests`. */
+export const MyRequestSchema = z.object({
+  activity: ActivitySchema,
+  status: JoinRequestStatusSchema,
+  createdAt: z.date(),
+})
+export type MyRequest = z.infer<typeof MyRequestSchema>
 
 const ActivityFieldsSchema = z.object({
   title: ActivitySchema.shape.title,
@@ -114,3 +209,18 @@ export const ActivityPageSchema = z.object({
 export type ActivityPage = z.infer<typeof ActivityPageSchema>
 
 export const IdInputSchema = z.object({ id: z.string() })
+
+export const JoinInputSchema = IdInputSchema.extend({
+  /** Optional note to the host. */
+  message: z.string().trim().max(500).optional(),
+})
+export type JoinInput = z.input<typeof JoinInputSchema>
+
+export const ListRequestsInputSchema = IdInputSchema.extend({
+  status: JoinRequestStatusSchema.default('pending'),
+})
+export type ListRequestsInput = z.input<typeof ListRequestsInputSchema>
+
+/** `id` is the activity, `userId` is the requester or participant the host acts on. */
+export const MemberInputSchema = IdInputSchema.extend({ userId: z.string() })
+export type MemberInput = z.input<typeof MemberInputSchema>
