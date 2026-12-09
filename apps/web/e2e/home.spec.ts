@@ -4,7 +4,8 @@ test('landing page pitches the product and shows featured meetups', async ({ pag
   await page.goto('/')
 
   await expect(page.getByRole('heading', { name: /Make a plan/ })).toBeVisible()
-  await expect(page.getByRole('link', { name: "See what's on" })).toBeVisible()
+  // The canvas uses a shorter label on the mobile hero.
+  await expect(page.getByRole('link', { name: /See what's on|Explore activities/ })).toBeVisible()
   await expect(page.getByTestId('activity-card')).toHaveCount(3)
 })
 
