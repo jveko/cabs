@@ -28,7 +28,11 @@ export default function Header({ variant }: { variant?: 'app' | 'public' }) {
 
 function Brand({ large = false }: { large?: boolean }) {
   return (
-    <Link to="/" className="flex items-center gap-2.5 no-underline" aria-label="Cabss home">
+    <Link
+      to="/"
+      className="flex shrink-0 items-center gap-2.5 no-underline"
+      aria-label="Cabss home"
+    >
       <span
         className="relative block size-7 rotate-[-9deg] rounded-[10px_10px_10px_4px] bg-linear-to-br from-mint to-lilac"
         aria-hidden="true"
@@ -101,12 +105,12 @@ function AppHeader({ pathname }: { pathname: string }) {
 function PublicHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface">
-      <div className="mx-auto flex h-[72px] w-full max-w-[1180px] items-center gap-3 px-5 sm:gap-6 sm:px-8">
+      <div className="mx-auto flex h-[72px] w-full max-w-[1180px] items-center gap-2 px-5 sm:gap-6 sm:px-8">
         <Brand large />
 
         <Link
           to="/explore"
-          className="flex h-full items-center text-[14px] font-[650] text-body no-underline transition-colors hover:text-text"
+          className="flex h-full shrink-0 items-center text-[14px] font-[650] whitespace-nowrap text-body no-underline transition-colors hover:text-text"
         >
           Explore
         </Link>

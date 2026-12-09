@@ -7,10 +7,10 @@ import { initials } from '#/lib/initials'
 import { orpc } from '#/orpc/client'
 
 const quiet =
-  'rounded-pill px-2.5 py-2 text-[14px] font-[650] text-body no-underline transition-colors hover:text-text sm:px-3'
+  'rounded-pill px-2.5 py-2 text-[14px] font-[650] whitespace-nowrap text-body no-underline transition-colors hover:text-text sm:px-3'
 
 const loud =
-  'inline-flex min-h-11 items-center rounded-pill bg-primary px-4 text-[14px] font-[650] text-primary-foreground no-underline transition duration-150 hover:brightness-[.92] active:scale-[.97]'
+  'inline-flex min-h-11 items-center rounded-pill bg-primary px-4 text-[14px] font-[650] whitespace-nowrap text-primary-foreground no-underline transition duration-150 hover:brightness-[.92] active:scale-[.97]'
 
 /**
  * Signed-in: Clerk's avatar menu (`current-user`). Signed-out: a quiet sign-in
