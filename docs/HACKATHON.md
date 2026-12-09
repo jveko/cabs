@@ -199,10 +199,13 @@ in the channel before merging. Renames and removals need all 4 people to agree. 
 
 ---
 
-## Clerk plan (stretch, not bootstrapped)
+## Clerk plan (stretch, wired on `feat/auth-clerk`)
 
-Clerk is **deliberately not installed** in the bootstrap. Dev identity covers the hour: the `x-dev-user-id` header,
-the `dev_user` cookie, or `DEV_DEFAULT_USER`. Clerk is the Sprint 3 stretch goal and has a hard cut line.
+Clerk is **optional**: without keys the app keeps working on the dev identity — the `x-dev-user-id` header,
+the `dev_user` cookie, or `DEV_DEFAULT_USER`. Set `VITE_CLERK_PUBLISHABLE_KEY` in `apps/web/.env.local` and
+`CLERK_PUBLISHABLE_KEY` + `CLERK_SECRET_KEY` in `apps/web/.dev.vars` to turn it on. When Clerk is configured,
+`/activities/new` and `/me` redirect signed-out visitors to `/sign-in`, and Clerk users are mirrored into D1
+on first sight.
 
 **H3a: FE-B, client + middleware (~5 min, merge ASAP so BE can start B3)**
 

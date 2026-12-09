@@ -18,7 +18,7 @@ join until the seats are filled.
 | UI         | shadcn/ui on Base UI (`base-nova`), Tailwind CSS 4, sonner                                        |
 | Tooling    | Bun 1.4 workspaces, oxlint, oxfmt, Lefthook, TypeScript strict                                    |
 | Tests      | Vitest in workerd with real D1 (`@cloudflare/vitest-plugin`), Playwright (desktop + mobile)       |
-| Auth       | Dev identity for now. Clerk is planned (see the hackathon doc)                                    |
+| Auth       | Clerk (optional; falls back to the dev identity when no keys are set)                             |
 
 ## Quick start
 
@@ -77,7 +77,7 @@ During SSR, `createRouterClient` calls procedures in-process, so there's no HTTP
 
 ## Local development
 
-**Dev identity.** Until Clerk is wired, the current user comes from one of these, in order:
+**Dev identity.** Without Clerk keys the current user comes from one of these, in order:
 
 1. the `x-dev-user-id` header
 2. the `dev_user` cookie
