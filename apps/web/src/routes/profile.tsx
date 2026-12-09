@@ -1,10 +1,12 @@
 import type { Activity } from '@cabs/contract'
+import { useUser } from '@clerk/tanstack-react-start'
 import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 
 import { ActionAnchor, ActionLink } from '#/components/action'
 import { ActivityCard } from '#/components/activity-card'
 import { Page, PageHeading, Panel, SectionTitle } from '#/components/page'
+import { isClerkConfigured } from '#/lib/clerk-config'
 import { initials } from '#/lib/initials'
 import { orpc } from '#/orpc/client'
 
@@ -27,7 +29,90 @@ export const Route = createFileRoute('/profile')({
   component: Profile,
 })
 
-/** Cancelled and past plans stay on /me; the profile only shows what is still coming up. */
+/** Signed out, or signed in with Clerk but the API does not have the user row yet. */
+function ProfileFallback() {
+  return isClerkConfigured ? <ClerkProfile /> : <GuestProfile />
+}
+
+/** Clerk owns the identity here, so show it even when the API has no row yet. */
+function ClerkProfile() {
+  const { user, isLoaded } = useUser()
+
+  if (!isLoaded) {
+    return (
+      <Page>
+        <PageHeading kicker="Profile" title="Your profile" />
+        <div className="h-[148px] w-full max-w-[560px] animate-pulse rounded-panel border border-line bg-surface" />
+      </Page>
+    )
+  }
+
+  if (!user) return <GuestProfile />
+
+  const name =
+    user.fullName ||
+    user.username ||
+    user.primaryEmailAddress?.emailAddress.split('@')[0] ||
+    'Your profile'
+
+  return (
+    <Page>
+      <PageHeading
+        kicker="Profile"
+        title={name}
+        description="Signed in with Clerk. Your hosted and joined plans appear once the API knows this account."
+      />
+      <Panel className="flex flex-wrap items-center gap-5">
+        {user.imageUrl ? (
+          <img
+            src={user.imageUrl}
+            alt=""
+            className="size-16 rounded-full border border-line object-cover"
+          />
+        ) : (
+          <span
+            className="grid size-16 shrink-0 place-items-center rounded-full bg-lilac font-display text-[22px] font-extrabold text-text"
+            aria-hidden="true"
+          >
+            {initials(name)}
+          </span>
+        )}
+        <div className="min-w-0">
+          <p className="m-0 font-display text-[26px] leading-tight font-extrabold tracking-[-0.03em]">
+            {name}
+          </p>
+          <p className="m-0 mt-1 text-[14px] text-body">
+            {user.primaryEmailAddress?.emailAddress ?? 'Clerk account'}
+          </p>
+        </div>
+      </Panel>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <ActionLink to="/me">My activities</ActionLink>
+        <ActionLink to="/explore" variant="outline">
+          Explore meetups
+        </ActionLink>
+      </div>
+    </Page>
+  )
+}
+
+function GuestProfile() {
+  return (
+    <Page>
+      <PageHeading
+        kicker="Profile"
+        title="Sign in to see your profile."
+        description="Your hosted and joined plans are attached to your account."
+      />
+      <div className="flex flex-wrap gap-3">
+        <ActionAnchor href="/sign-in">Sign in</ActionAnchor>
+        <ActionLink to="/explore" variant="outline">
+          Explore meetups
+        </ActionLink>
+      </div>
+    </Page>
+  )
+}
 function upcoming(activities: Activity[] | undefined) {
   return (activities ?? []).filter((a) => a.status === 'open' || a.status === 'full')
 }
@@ -73,21 +158,7 @@ function Profile() {
   const joined = useQuery({ ...joinedOptions, enabled: Boolean(me.data) })
 
   if (me.isError) {
-    return (
-      <Page>
-        <PageHeading
-          kicker="Profile"
-          title="Sign in to see your profile."
-          description="Your hosted and joined plans are attached to your account."
-        />
-        <div className="flex flex-wrap gap-3">
-          <ActionAnchor href="/sign-in">Sign in</ActionAnchor>
-          <ActionLink to="/explore" variant="outline">
-            Explore meetups
-          </ActionLink>
-        </div>
-      </Page>
-    )
+    return <ProfileFallback />
   }
 
   if (me.isPending) {
